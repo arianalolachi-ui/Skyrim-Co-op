@@ -1,0 +1,95 @@
+# Skyrim Co-op: how to play
+
+This folder is a complete co-op Skyrim setup for two players, built around
+**Skyrim Together Reborn 1.8.4** (STR). Everything here was set up for game
+version **1.6.1170** with 1.7.104 data, which is the layout Lexy's guide uses.
+Both players must end up byte-for-byte identical on anything that has gameplay
+effect. [CHANGE_PROCESS.md](CHANGE_PROCESS.md) explains how that is enforced.
+
+## Folder map
+
+| Path | What it is |
+|---|---|
+| `MO2\` | Mod Organizer 2 (portable). Launch the game from here. |
+| `MO2\Stock Game\` | Your private copy of Skyrim (1.6.1170 exe). Steam updates can't touch it. |
+| `Server\` | The Skyrim Together server. Host only. Password in `Server\config\STServer.ini`. |
+| `Tools\` | Pandora, SSEEdit, the loot patchers (`LootPatchers`, built from source). Host only: the friend kit ships their outputs pre-built. |
+| `modlist\` | The rules (`manifest.json`), install recipes (`install.json`), download list. |
+| `research\RESEARCH_REPORT.md` | Why every mod was picked, and what does or doesn't work in co-op. |
+| `tools\skymod.py` | Checks the setup (`check`) and prints the co-op fingerprint (`fingerprint`). |
+
+## Every session (host = you)
+
+1. **Start Steam** and leave it running. Do **not** press Play in Steam, and never use *Verify integrity of game files*.
+2. **Start the server.** In this folder run `pwsh -File tools\start-server.ps1`. It opens two console windows: the server, and the Mantella voice relay that sends AI NPC voice lines to your friend. The first time, Windows Firewall asks about each one: allow it on **Private networks**. Leave both open.
+3. **Open Mod Organizer**: `MO2\ModOrganizer.exe`. Profile **Coop**. In the executable dropdown at the top right choose **Skyrim Together Reborn** and press **Run**.
+4. In game, press **F2** (or Right Ctrl), choose **Connect**, enter `127.0.0.1:10578` and the password.
+5. **Party**: F2 > Player Manager > Launch Party (your friend joins automatically).
+
+Your friend does steps 1, 3 and 4, but connects to **your** address (see Networking). Before step 3 they also run `python -I tools\mantella_mirror.py join <your-address>` and leave that window open, so they hear Mantella's AI voices. See [MANTELLA.md](MANTELLA.md).
+
+### Networking (pick one)
+
+- **ZeroTier (easiest, no router changes):** both install ZeroTier One, the host creates a network at my.zerotier.com, both join it, and the host ticks "Auth" for the friend. The friend connects to the host's ZeroTier IP, for example `10.147.x.x:10578`.
+- **Port forward:** forward **TCP and UDP 10578** (the server), plus **TCP 10579** (the Mantella voice relay), on your router to this PC. The friend connects to your public IP.
+
+## Starting a new game
+
+1. Make your character offline first: RaceMenu, CBBE/HIMBO bodies, KS Hairdos, Eyes of Beauty, Brows. **Body sliders** sync to your partner through MorphSync Together. **Face sculpting, tattoos/overlays and custom RGB hair colors do not sync**, so your partner sees the vanilla-style face. Keep height at default.
+2. The start is **Alternate Perspective** (no Helgen cart). Both players start the same way and **finish the start before connecting**.
+3. Connect, form the party, and keep the **same party leader for the whole playthrough**.
+
+## House rules (these prevent desync and crashes)
+
+- The **leader** talks to quest NPCs, picks up quest items, and enters quest areas first.
+- **Never double-mount** a horse (two players on one horse permanently breaks the second rider). Each player rides their own.
+- **No sleeping/waiting**: STR controls time. Save often, and **disconnect before loading a save**.
+- **Followers and pets**: only the leader owns them, one or two at most, and tell them to wait before you connect.
+- **Magic**: don't cast Apocalypse's *Prepare for Adventure* or *Ocato's Recital*. Don't stack summon perks or use Ordinator's *Simulacrum*. Heal your partner with *Grand Healing* (other vanilla heals don't affect players).
+- **Appearance changes**: disconnect, use `showracemenu`, save, reconnect.
+- **Survival Mode** (the free Creation Club item) stays **off**.
+- If something looks off for one player, press **F3** (quest debug) or leave the area and come back.
+
+## Seeing each other
+
+Skyrim Together has **no player markers on the world map or compass**. Use these instead:
+- **F4**: your partner glows through walls.
+- **Custom map markers are shared with the party**: drop one where you are and your partner sees it (use the outdoor map).
+- **F2 > Player Manager > Teleport to player.**
+- Compass Navigation Overhaul (optional, off) can show the waypoint on the compass.
+
+## What each wish became
+
+| Wish | Status |
+|---|---|
+| Co-op through the repo | Skyrim Together Reborn 1.8.4, own server, mod-check enforced |
+| LLM voice NPCs | Mantella with a local model (Ollama, qwen3.5 9B) on the host's 4090. The leader starts conversations. The friend hears the same voiced lines and sees the subtitles, through `tools\mantella_mirror.py` (one extra window per player each session). See [MANTELLA.md](MANTELLA.md). |
+| Lots of magic | Apocalypse, Odin, Elemental Destruction Redux (+ optional Triumvirate, Thunderchild, Summermyst, Wintersun, Andromeda) |
+| Inventory lag fix | Inventory Lag Fix + Engine Fixes, Display Tweaks, Papyrus Tweaks, Animation Queue Fix |
+| Trainable pets | Fury (installed **off**; leader-owned only, test first) |
+| Graphics / realistic lighting | Community Shaders 2.0.3, True Light, Light Placer, Azurite Weathers, Skyrim 202X, SMIM, Majestic Mountains, Cathedral Landscapes, Water for ENB |
+| Ordinator | Ordinator 9.35 + patches + the STR "No Time Slow" patch |
+| Immersive Citizens | Installed, stay near the leader (NPC AI runs on the leader's PC) |
+| Movement | True Directional Movement (has an official STR sync config), TK Dodge |
+| Pretty combat | BFCO + SCAR + Elden Rim movesets + Precision + Simple Timed Block |
+| See each other on map | Not possible in STR. Workarounds above. |
+| BethINI | Settings written for your 4K/4090; BethINI Pie can fine-tune per player |
+| Engine fixes | Bug Fixes SSE, Engine Fixes 7, Scrambled Bugs, po3 Tweaks, USSEP 4.3.9c |
+| More items / loot | WACCF, Heavy Armory, Immersive Armors, Armor Variants Expansion, Zim's Artifacts, Open World Loot. The **Loot Patches** mod merges every mod's leveled lists, so the new items actually drop, and routes them through OWL's loot tables (`tools\loot_patches.py`) |
+| Tandem riding | Not possible in STR (breaks the second rider). Each rides their own horse. |
+| Dragon flying | Vanilla Bend Will dragon riding. Intuitive Dragon Ride Control is installed **off**: test with the leader riding first |
+| Forgotten City | Solo only (its time loop can't sync). Use the **Solo** profile. |
+| RaceMenu | RaceMenu + XPMSSE + CBBE/HIMBO + MorphSync Together |
+
+## Per-player settings (may differ between you two)
+
+Anything in the MO2 mod **"Local Settings (per player)"** stays per player and
+is ignored by the co-op fingerprint: the shader cache, Display Tweaks frame cap,
+and Community Shaders settings (in-game menu: **End** key). Texture resolution
+may also differ. Everything else must match.
+
+## When something goes wrong
+
+- **The server refuses your friend (mod check):** both run `python -I tools\skymod.py fingerprint --out me.json`, swap files, then run `python -I tools\skymod.py compare me.json friend.json`. It lists exactly what differs.
+- **A crash:** the newest `crash-*.log` in `Documents\My Games\Skyrim Special Edition\SKSE\` names the culprit.
+- **Before adding or removing any mod:** follow [CHANGE_PROCESS.md](CHANGE_PROCESS.md).

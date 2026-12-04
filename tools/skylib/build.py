@@ -1,0 +1,198 @@
+"""Deterministically build MO2 mod folders from downloaded archives + recipes."""
+from __future__ import annotations
+
+import configparser
+import fnmatch
+import hashlib
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from . import fomod, mo2, plugins as plg
+
+def find_7z() -> Path | None:
+    """Full 7-Zip (7z.exe + 7z.dll; 7za/7zr cannot open .rar). SKYMOD_7Z overrides."""
+    cands = [os.environ.get("SKYMOD_7Z", "")]
+    cands += [str(Path(os.environ.get(v, "")) / "7-Zip" / "7z.exe") for v in ("ProgramFiles", "ProgramW6432", "ProgramFiles(x86)")]
+    cands.append(shutil.which("7z") or "")
+    return next((Path(c) for c in cands if c and Path(c).is_file()), None)
+
+
+SEVEN_ZIP = find_7z() or Path(r"C:\Program Files\7-Zip\7z.exe")
+
+
+def _long(p: Path) -> Path:
+    """Extended-length form, so temp extraction works past the 260-character path limit."""
+    s = str(Path(p).resolve())
+    return Path(s if s.startswith("\\\\?\\") or os.name != "nt" else "\\\\?\\" + s)
+
+
+def file_md5(path: Path) -> str:
+    h = hashlib.md5()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def extract(archive: Path, dest: Path) -> None:
+    dest.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.run([str(SEVEN_ZIP), "x", str(archive), f"-o{dest}", "-y", "-bso0", "-bsp0"],
+                          capture_output=True, text=True)
+    if proc.returncode not in (0, 1):
+        raise RuntimeError(f"7z failed on {archive.name}: {proc.stderr.strip()[:500]}")
+
+
+def _copy_tree(src: Path, dst: Path, include=None, exclude=None) -> int:
+    n = 0
+    for p in src.rglob("*"):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(src).as_posix()
+        low = rel.lower()
+        if low.startswith("fomod/"):
+            continue
+        if include and not any(fnmatch.fnmatch(low, pat.lower()) for pat in include):
+            continue
+        if exclude and any(fnmatch.fnmatch(low, pat.lower()) for pat in exclude):
+            continue
+        out = dst / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, out)
+        n += 1
+    return n
+
+
+def install_archive(archive: Path, mod_dir: Path, recipe: dict, active_plugins: set[str],
+                    work_root: Path, log) -> list[str]:
+    """Install one archive into mod_dir following recipe. Returns warnings."""
+    warnings: list[str] = []
+    with tempfile.TemporaryDirectory(dir=_long(work_root)) as tmp:
+        tmp = Path(tmp)
+        extract(archive, tmp)
+        use_fomod = recipe.get("fomod", True) is not False
+        cfg = fomod.find_module_config(tmp) if use_fomod and not recipe.get("subdir") else None
+        if cfg:
+            res = fomod.Resolver(tmp, recipe.get("fomod") if isinstance(recipe.get("fomod"), dict) else {},
+                                 active_plugins=active_plugins)
+            ops = res.resolve()
+            for line in res.log:
+                log(f"      fomod {line}")
+            if res.unmatched:
+                warnings += [f"{archive.name}: {u}" for u in res.unmatched]
+            stage = tmp / "__stage__"
+            stage.mkdir()
+            warnings += fomod.apply_ops(ops, stage)
+            n = _copy_tree(stage, mod_dir, recipe.get("include"), recipe.get("exclude"))
+        else:
+            if recipe.get("subdir"):
+                root = tmp / recipe["subdir"]
+                if not root.is_dir():
+                    raise RuntimeError(f"{archive.name}: subdir '{recipe['subdir']}' not in archive "
+                                       f"(top level: {[c.name for c in tmp.iterdir()]})")
+            else:
+                root = mo2.find_data_root(tmp)
+            for sub in recipe.get("bain", []) or []:
+                n = _copy_tree(root / sub, mod_dir, recipe.get("include"), recipe.get("exclude"))
+            if not recipe.get("bain"):
+                n = _copy_tree(root, mod_dir, recipe.get("include"), recipe.get("exclude"))
+        log(f"      {archive.name}: {n} files")
+        if n == 0:
+            warnings.append(f"{archive.name}: installed 0 files (check recipe)")
+    return warnings
+
+
+def install_to_root(archive: Path, game_root: Path, recipe: dict, work_root: Path, log) -> list[str]:
+    """Copy loader files (SKSE loader, preloaders) next to SkyrimSE.exe. Returns installed names."""
+    names = []
+    with tempfile.TemporaryDirectory(dir=_long(work_root)) as tmp:
+        tmp = Path(tmp)
+        extract(archive, tmp)
+        root = tmp / recipe["subdir"] if recipe.get("subdir") else tmp
+        for p in root.iterdir():
+            if not p.is_file():
+                continue
+            low = p.name.lower()
+            if recipe.get("include") and not any(fnmatch.fnmatch(low, pat.lower()) for pat in recipe["include"]):
+                continue
+            if recipe.get("exclude") and any(fnmatch.fnmatch(low, pat.lower()) for pat in recipe["exclude"]):
+                continue
+            if low.endswith((".txt", ".md", ".json")) and not recipe.get("include"):
+                continue
+            shutil.copy2(p, game_root / p.name)
+            names.append(p.name)
+    log(f"      {archive.name}: {len(names)} file(s) -> game root {names}")
+    return names
+
+
+def write_meta(mod_dir: Path, entry: dict, archive_names: list[str]) -> None:
+    cfg = configparser.RawConfigParser()
+    cfg.optionxform = str
+    cfg["General"] = {
+        "gameName": "SkyrimSE",
+        "modid": str((entry.get("nexus") or {}).get("mod", 0)),
+        "version": str(entry.get("version", "")),
+        "installationFile": archive_names[0] if archive_names else "",
+        "comments": f"skymod id={entry['id']}",
+        "url": entry.get("url", ""),
+        "hasCustomURL": "true" if entry.get("url") else "false",
+    }
+    with open(mod_dir / "meta.ini", "w", encoding="utf-8") as fh:
+        cfg.write(fh)
+
+
+def write_modlist(profile_dir: Path, entries: list[dict], enabled: set[str]) -> None:
+    """entries are in MO2 left-pane order (lowest priority first)."""
+    lines = []
+    for e in entries:
+        if "separator" in e:
+            lines.append(f"-{e['separator']}_separator")
+        else:
+            lines.append(("+" if e["mo2_name"] in enabled else "-") + e["mo2_name"])
+    profile_dir.mkdir(parents=True, exist_ok=True)
+    (profile_dir / "modlist.txt").write_text(
+        "# This file was automatically generated by skymod (MO2 format, highest priority first).\n"
+        + "\n".join(reversed(lines)) + "\n", encoding="utf-8")
+
+
+def initial_load_order(mod_dirs: list[Path], base: list[str]) -> list[str]:
+    """Masters first, then everything else in install order, then fix master dependencies."""
+    found: list[tuple[str, plg.PluginInfo]] = []
+    for d in mod_dirs:
+        for p in sorted(d.glob("*")):
+            if p.suffix.lower() in (".esp", ".esm", ".esl"):
+                try:
+                    found.append((p.name, plg.read_plugin(p)))
+                except plg.PluginError:
+                    pass
+    masters = [n for n, i in found if i.is_master]
+    others = [n for n, i in found if not i.is_master]
+    order = list(base) + [n for n in masters + others if n not in base]
+    infos = {n.lower(): i for n, i in found}
+    # stable topological fix-up: move a plugin after its masters
+    changed = True
+    while changed:
+        changed = False
+        for idx, name in enumerate(list(order)):
+            info = infos.get(name.lower())
+            if not info:
+                continue
+            last_master = max((order.index(m) for m in order if m.lower() in {x.lower() for x in info.masters}), default=-1)
+            if last_master > idx:
+                order.insert(last_master, order.pop(idx))
+                changed = True
+                break
+    return order
+
+
+def write_plugins(profile_dir: Path, order: list[str], implicit: list[str]) -> None:
+    lines = ["# This file was automatically generated by skymod."]
+    for p in order:
+        if p in implicit:
+            continue
+        lines.append("*" + p)
+    (profile_dir / "plugins.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (profile_dir / "loadorder.txt").write_text(
+        "# This file was automatically generated by skymod.\n" + "\n".join(order) + "\n", encoding="utf-8")

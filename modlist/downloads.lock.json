@@ -1,0 +1,2203 @@
+{
+ "archives": [
+  {
+   "archive": "Skyrim Script Extender (SKSE64) Steam 30379 2.2.8 2026-08-20T08-07Z s6Og0dF9H.7z",
+   "size": 951807,
+   "md5": "e246eee9c84b40ba29569047e2536a21",
+   "mod": "skse",
+   "mo2_name": "SKSE64 Scripts",
+   "enabled": true,
+   "nexus": {
+    "mod": 30379,
+    "file": 792256,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/30379?tab=files&file_id=792256"
+   }
+  },
+  {
+   "archive": "SkyrimTogether-1.8.4-windows-x64-sse1.6.1170.zip",
+   "size": 166172715,
+   "md5": "e711b27644cfad07aadb00e2d9007517",
+   "mod": "skyrim-together-reborn",
+   "mo2_name": "Skyrim Together Reborn",
+   "enabled": true,
+   "direct_url": "https://github.com/tiltedphoques/TiltedEvolution/releases/download/v1.8.4/SkyrimTogether-1.8.4-windows-x64-sse1.6.1170.zip"
+  },
+  {
+   "archive": "Address Library All in One (1.7.104.0) v13 32444 13 2026-08-27T15-29Z Ae46W7Fw2.zip",
+   "size": 6640552,
+   "md5": "c6834bbba3fc6c5983d8b4179484a85b",
+   "mod": "address-library",
+   "mo2_name": "Address Library for SKSE Plugins",
+   "enabled": true,
+   "nexus": {
+    "mod": 32444,
+    "file": 795954,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32444?tab=files&file_id=795954"
+   }
+  },
+  {
+   "archive": "Engine Fixes - Main File-17230-7-0-20-1772078239.7z",
+   "size": 7973497,
+   "md5": "6560abfcfa947262b015a96ad19ffaf1",
+   "mod": "engine-fixes",
+   "mo2_name": "SSE Engine Fixes",
+   "enabled": true,
+   "nexus": {
+    "mod": 17230,
+    "file": 725753,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17230?tab=files&file_id=725753"
+   }
+  },
+  {
+   "archive": "Engine Fixes - SKSE64 Preloader-17230-7-1771936758.7z",
+   "size": 25080,
+   "md5": "e8cb73861ead2bc8966b295bfeb3363b",
+   "mod": "engine-fixes",
+   "mo2_name": "SSE Engine Fixes",
+   "enabled": true,
+   "nexus": {
+    "mod": 17230,
+    "file": 725261,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17230?tab=files&file_id=725261"
+   }
+  },
+  {
+   "archive": "powerofthree's Tweaks 51073 1.18.0 2026-11-15T21-52Z UK35XqKaq.7z",
+   "size": 8547003,
+   "md5": "fe27201ead68029f3c0a7d5ed6ae2f89",
+   "mod": "po3-tweaks",
+   "mo2_name": "powerofthree's Tweaks",
+   "enabled": true,
+   "nexus": {
+    "mod": 51073,
+    "file": 839485,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/51073?tab=files&file_id=839485"
+   }
+  },
+  {
+   "archive": "Papyrus Extender 22854 6.5.2 2026-09-05T12-53Z Sx9oEwOl7.7z",
+   "size": 15268955,
+   "md5": "6c8c71599b14f4ebedb6dfa3d44b8371",
+   "mod": "po3-papyrus-extender",
+   "mo2_name": "powerofthree's Papyrus Extender",
+   "enabled": true,
+   "nexus": {
+    "mod": 22854,
+    "file": 800720,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/22854?tab=files&file_id=800720"
+   }
+  },
+  {
+   "archive": "PapyrusUtil AE SE - Scripting Utility Functions-13048-4-6-1705639805.zip",
+   "size": 573199,
+   "md5": "1a6d2ae9b496879355b11433311299c8",
+   "mod": "papyrusutil",
+   "mo2_name": "PapyrusUtil AE SE",
+   "enabled": true,
+   "nexus": {
+    "mod": 13048,
+    "file": 462773,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/13048?tab=files&file_id=462773"
+   }
+  },
+  {
+   "archive": "JContainers SE 16495 4.3.3 2026-10-01T17-03Z kATsMWGJR.7z",
+   "size": 841752,
+   "md5": "30d7d9d5af4b4b6f9990b1833337456b",
+   "mod": "jcontainers",
+   "mo2_name": "JContainers SE",
+   "enabled": true,
+   "nexus": {
+    "mod": 16495,
+    "file": 813180,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16495?tab=files&file_id=813180"
+   }
+  },
+  {
+   "archive": "ConsoleUtil Extended 133569 1.1.1 2026-09-17T18-07Z 4t2yDcWez.7z",
+   "size": 5661060,
+   "md5": "45caf56446be91c1451ab024faf3fe87",
+   "mod": "consoleutil-extended",
+   "mo2_name": "ConsoleUtil Extended",
+   "enabled": true,
+   "nexus": {
+    "mod": 133569,
+    "file": 806726,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133569?tab=files&file_id=806726"
+   }
+  },
+  {
+   "archive": "Spell Perk Item Distributor 36869 7.3.3 2026-08-26T21-53Z rvwm2B1Z2.7z",
+   "size": 6391725,
+   "md5": "437b59c8fa6e4dd065a2826c1a4c6ca2",
+   "mod": "spid",
+   "mo2_name": "Spell Perk Item Distributor",
+   "enabled": true,
+   "nexus": {
+    "mod": 36869,
+    "file": 795621,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/36869?tab=files&file_id=795621"
+   }
+  },
+  {
+   "archive": "Keyword Item Distributor (SE AE) 55728 4.1.0 2026-08-25T01-04Z 587RqTfrf.7z",
+   "size": 10919998,
+   "md5": "b1099c97fb67cda3ba37d176b7d59c91",
+   "mod": "kid",
+   "mo2_name": "Keyword Item Distributor",
+   "enabled": true,
+   "nexus": {
+    "mod": 55728,
+    "file": 794743,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/55728?tab=files&file_id=794743"
+   }
+  },
+  {
+   "archive": "Base Object Swapper 60805 3.5.0 2026-08-25T12-33Z Ae46W7Fxr.7z",
+   "size": 8960093,
+   "md5": "c1729a5203c7172063e73f92dcd76791",
+   "mod": "bos",
+   "mo2_name": "Base Object Swapper",
+   "enabled": true,
+   "nexus": {
+    "mod": 60805,
+    "file": 794962,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/60805?tab=files&file_id=794962"
+   }
+  },
+  {
+   "archive": "FormList Manipulator - FLM-74037-1-8-1-1727507011.zip",
+   "size": 6379690,
+   "md5": "c0577db8b06b9e984141443c0af9b5d7",
+   "mod": "flm",
+   "mo2_name": "FormList Manipulator",
+   "enabled": true,
+   "nexus": {
+    "mod": 74037,
+    "file": 546948,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/74037?tab=files&file_id=546948"
+   }
+  },
+  {
+   "archive": "SkyUI-12604-6-11-1778020881.zip",
+   "size": 2693003,
+   "md5": "cb99578726fe8dd4e30204617ffe7a52",
+   "mod": "skyui",
+   "mo2_name": "SkyUI",
+   "enabled": true,
+   "nexus": {
+    "mod": 12604,
+    "file": 749043,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12604?tab=files&file_id=749043"
+   }
+  },
+  {
+   "archive": "MCM Helper-53000-1-6-2-1777219181.7z",
+   "size": 8115424,
+   "md5": "12ea9f03cb87bb27181fcdd2bdfcb3d1",
+   "mod": "mcm-helper",
+   "mo2_name": "MCM Helper",
+   "enabled": true,
+   "nexus": {
+    "mod": 53000,
+    "file": 746161,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/53000?tab=files&file_id=746161"
+   }
+  },
+  {
+   "archive": "UIExtensions v1-2-0-17561-1-2-0.7z",
+   "size": 459887,
+   "md5": "c4fa6bee6057069be701f9fd86c50e16",
+   "mod": "uiextensions",
+   "mo2_name": "UIExtensions",
+   "enabled": true,
+   "nexus": {
+    "mod": 17561,
+    "file": 55628,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17561?tab=files&file_id=55628"
+   }
+  },
+  {
+   "archive": "Native EditorID Fix 85260 1.2.3 2026-09-20T12-57Z uhRBKsDf9.7z",
+   "size": 109670,
+   "md5": "4a090572ade6afee2fd1e2f87f0f36e2",
+   "mod": "native-editorid-fix",
+   "mo2_name": "Native EditorID Fix",
+   "enabled": false,
+   "nexus": {
+    "mod": 85260,
+    "file": 808241,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/85260?tab=files&file_id=808241"
+   }
+  },
+  {
+   "archive": "CrashLogger 59818 1.27.0 2026-10-25T06-21Z 31i7IoqRd.7z",
+   "size": 7500095,
+   "md5": "a4372f8b9e92d74a8e8489dfe2903c98",
+   "mod": "crash-logger",
+   "mo2_name": "Crash Logger SSE AE VR",
+   "enabled": true,
+   "nexus": {
+    "mod": 59818,
+    "file": 825684,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/59818?tab=files&file_id=825684"
+   }
+  },
+  {
+   "archive": "Skyrim PDBs 59818 2026.10.24 2026-10-24T08-56Z Ks18n0kP4.7z",
+   "size": 19326152,
+   "md5": "0965bdbf96861c0ee301bb58e1f5f9aa",
+   "mod": "crash-logger",
+   "mo2_name": "Crash Logger SSE AE VR",
+   "enabled": true,
+   "nexus": {
+    "mod": 59818,
+    "file": 825215,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/59818?tab=files&file_id=825215"
+   }
+  },
+  {
+   "archive": "Bug Fixes SSE - Anniversary Edition (1.6.629.0 and later)-33261-10-1678780224.7z",
+   "size": 1862966,
+   "md5": "17c9d6ce2563670fb0b7962efe663582",
+   "mod": "bug-fixes-sse",
+   "mo2_name": "Bug Fixes SSE",
+   "enabled": true,
+   "nexus": {
+    "mod": 33261,
+    "file": 368384,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/33261?tab=files&file_id=368384"
+   }
+  },
+  {
+   "archive": "Scrambled Bugs - Anniversary Edition (1.6.629.0 and later)-43532-21-1678779028.7z",
+   "size": 2009006,
+   "md5": "645b40e5405220c93b6242f78524ad9c",
+   "mod": "scrambled-bugs",
+   "mo2_name": "Scrambled Bugs",
+   "enabled": true,
+   "nexus": {
+    "mod": 43532,
+    "file": 368378,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/43532?tab=files&file_id=368378"
+   }
+  },
+  {
+   "archive": "Actor Limit Fix - Anniversary Edition (1.6.629.0 and later)-32349-9-1678780488.7z",
+   "size": 1851769,
+   "md5": "64a26c3b46775bce82f78d3a7bb389e3",
+   "mod": "actor-limit-fix",
+   "mo2_name": "Actor Limit Fix",
+   "enabled": true,
+   "nexus": {
+    "mod": 32349,
+    "file": 368385,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32349?tab=files&file_id=368385"
+   }
+  },
+  {
+   "archive": "Papyrus Tweaks 4.1.1-77779-4-1-1-1761101872.rar",
+   "size": 4543697,
+   "md5": "4b9d0368e488afb7f6a96be5cbdbfcfb",
+   "mod": "papyrus-tweaks",
+   "mo2_name": "Papyrus Tweaks NG",
+   "enabled": true,
+   "nexus": {
+    "mod": 77779,
+    "file": 678973,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/77779?tab=files&file_id=678973"
+   }
+  },
+  {
+   "archive": "SSE Display Tweaks 34705 0.5.25 2026-08-29T20-20Z QRde31FV2.zip",
+   "size": 187137,
+   "md5": "70bfbd93142c4da802a2d64082c717a5",
+   "mod": "display-tweaks",
+   "mo2_name": "SSE Display Tweaks",
+   "enabled": true,
+   "nexus": {
+    "mod": 34705,
+    "file": 797175,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/34705?tab=files&file_id=797175"
+   }
+  },
+  {
+   "archive": "Skyrim Souls RE - Unpaused Menus 27859 3.2.0 2026-09-25T11-17Z hfH9s6crn.zip",
+   "size": 6295355,
+   "md5": "e8662cdf66c8e2348ec3f3539e25fe49",
+   "mod": "skyrim-souls-re",
+   "mo2_name": "Skyrim Souls RE",
+   "enabled": true,
+   "nexus": {
+    "mod": 27859,
+    "file": 810395,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/27859?tab=files&file_id=810395"
+   }
+  },
+  {
+   "archive": "Inventory Lag Fix 199697 1.2.0 2026-11-22T11-10Z GkqKVnKaC.zip",
+   "size": 108382,
+   "md5": "16459d00b33f54f526824e919d89a849",
+   "mod": "inventory-lag-fix",
+   "mo2_name": "Inventory Lag Fix",
+   "enabled": true,
+   "nexus": {
+    "mod": 199697,
+    "file": 843283,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/199697?tab=files&file_id=843283"
+   }
+  },
+  {
+   "archive": "InventoryRefreshFix 192814 0.7.1 2026-09-24T06-44Z PuQ2UKxMr.zip",
+   "size": 6586698,
+   "md5": "c0104a890842ee3338fc3072fc49c0f9",
+   "mod": "inventory-refresh-fix",
+   "mo2_name": "Inventory Refresh Fix",
+   "enabled": false,
+   "nexus": {
+    "mod": 192814,
+    "file": 809930,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/192814?tab=files&file_id=809930"
+   }
+  },
+  {
+   "archive": "Leveled List Crash Fix-129136-2-0-0-1780951476.7z",
+   "size": 4116662,
+   "md5": "476a422d4466e47326e9c2eb675300ee",
+   "mod": "leveledlist-crash-fix",
+   "mo2_name": "LeveledList Crash Fix",
+   "enabled": true,
+   "nexus": {
+    "mod": 129136,
+    "file": 761293,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/129136?tab=files&file_id=761293"
+   }
+  },
+  {
+   "archive": "Animation Queue Fix-82395-1-0-1-1673338766.7z",
+   "size": 128700,
+   "md5": "9584ad553ee5cb9eba21adabadbbc829",
+   "mod": "animation-queue-fix",
+   "mo2_name": "Animation Queue Fix",
+   "enabled": true,
+   "nexus": {
+    "mod": 82395,
+    "file": 348271,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/82395?tab=files&file_id=348271"
+   }
+  },
+  {
+   "archive": "Better Third Person Selection (AE - SE)-64339-0-8-9-1749297418.7z",
+   "size": 775130,
+   "md5": "b9ab094b717c1db2283af9988e707079",
+   "mod": "btps",
+   "mo2_name": "Better Third Person Selection",
+   "enabled": true,
+   "nexus": {
+    "mod": 64339,
+    "file": 635566,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/64339?tab=files&file_id=635566"
+   }
+  },
+  {
+   "archive": "Inventory Interface Information Injector (SE) 85702 1.1.1 2026-08-28T16-24Z JrECN23ds.7z",
+   "size": 3646868,
+   "md5": "82fbb90757e899e174dd7445dec550cf",
+   "mod": "i4",
+   "mo2_name": "Inventory Interface Information Injector",
+   "enabled": false,
+   "nexus": {
+    "mod": 85702,
+    "file": 796498,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/85702?tab=files&file_id=796498"
+   }
+  },
+  {
+   "archive": "moreHUD Light Master - SE and AE 12688 5.4.9.0 2026-11-25T22-05Z vlGiBFDlx.7z",
+   "size": 4973975,
+   "md5": "d7031e4b445ae71a445f03267bff3c37",
+   "mod": "morehud",
+   "mo2_name": "moreHUD SE",
+   "enabled": false,
+   "nexus": {
+    "mod": 12688,
+    "file": 845200,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12688?tab=files&file_id=845200"
+   }
+  },
+  {
+   "archive": "Skyrim Together Tweaks 135782 1.0.3 2026-10-19T17-49Z 31i7Ioq7D.zip",
+   "size": 372723,
+   "md5": "78c849b278e23325d183fc0fe4a1416b",
+   "mod": "skyrim-together-tweaks",
+   "mo2_name": "Skyrim Together Tweaks",
+   "enabled": false,
+   "nexus": {
+    "mod": 135782,
+    "file": 822956,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/135782?tab=files&file_id=822956"
+   }
+  },
+  {
+   "archive": "SkyPatcher - AE 106659 7.1.3 2026-10-06T15-11Z uhRBKsNBh.zip",
+   "size": 9994908,
+   "md5": "c85ef8a7e82e9832e903b9cc718cb44e",
+   "mod": "skypatcher",
+   "mo2_name": "SkyPatcher",
+   "enabled": false,
+   "nexus": {
+    "mod": 106659,
+    "file": 815495,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/106659?tab=files&file_id=815495"
+   }
+  },
+  {
+   "archive": "SKSE Menu Framework 120352 3.23 2026-11-04T22-46Z GkqKVnLro.7z",
+   "size": 10026930,
+   "md5": "4b065ad5f1752e667254c2d00c90299a",
+   "mod": "skse-menu-framework",
+   "mo2_name": "SKSE Menu Framework",
+   "enabled": false,
+   "nexus": {
+    "mod": 120352,
+    "file": 832309,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/120352?tab=files&file_id=832309"
+   }
+  },
+  {
+   "archive": "imGui Icons-114790-1-2-0-1763843695.7z",
+   "size": 3062080,
+   "md5": "503533a9c55bf140d0891984cf364244",
+   "mod": "imgui-icons",
+   "mo2_name": "ImGui Icons",
+   "enabled": false,
+   "nexus": {
+    "mod": 114790,
+    "file": 690123,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/114790?tab=files&file_id=690123"
+   }
+  },
+  {
+   "archive": "Fuz Ro D'oh-15109-2-5-1706039953.7z",
+   "size": 282893,
+   "md5": "d037ae320e2a03f45e191e54ca4ea9bf",
+   "mod": "fuz-ro-doh",
+   "mo2_name": "Fuz Ro D'oh",
+   "enabled": true,
+   "nexus": {
+    "mod": 15109,
+    "file": 464222,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/15109?tab=files&file_id=464222"
+   }
+  },
+  {
+   "archive": "STRPluginMessagingAPI 188907 0.10.1 2026-10-28T21-21Z 9LMpgb90T.zip",
+   "size": 246981,
+   "md5": "22fa7a60847ab6520739a878153ea360",
+   "mod": "strpm",
+   "mo2_name": "STR Plugin Messaging API",
+   "enabled": true,
+   "nexus": {
+    "mod": 188907,
+    "file": 828024,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/188907?tab=files&file_id=828024"
+   }
+  },
+  {
+   "archive": "Face Discoloration Fix SE 42441 1.0.4 2026-08-28T13-51Z 8gJHT4U5l.7z",
+   "size": 3055185,
+   "md5": "56e219beceb857c17e479772cf53e087",
+   "mod": "face-discoloration-fix",
+   "mo2_name": "Face Discoloration Fix",
+   "enabled": true,
+   "nexus": {
+    "mod": 42441,
+    "file": 796432,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/42441?tab=files&file_id=796432"
+   }
+  },
+  {
+   "archive": "Unofficial Skyrim Special Edition Patch 266 4.3.9c 2026-09-05T22-22Z lNkz9LChN.7z",
+   "size": 182332270,
+   "md5": "552f65da28d3aa23022a9f54989e2ec2",
+   "mod": "ussep",
+   "mo2_name": "Unofficial Skyrim Special Edition Patch",
+   "enabled": true,
+   "nexus": {
+    "mod": 266,
+    "file": 800977,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/266?tab=files&file_id=800977"
+   }
+  },
+  {
+   "archive": "SMIM SE 2-08-659-2-08.7z",
+   "size": 1057149277,
+   "md5": "63154f9ad2881410309bc2889a2528a0",
+   "mod": "smim",
+   "mo2_name": "Static Mesh Improvement Mod - SMIM",
+   "enabled": true,
+   "nexus": {
+    "mod": 659,
+    "file": 59069,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/659?tab=files&file_id=59069"
+   }
+  },
+  {
+   "archive": "Assorted Mesh Fixes 32117 0.148 2026-10-24T00-56Z n0oTCmMFG.7z",
+   "size": 38954491,
+   "md5": "ea7eb1c70d989a0d9fd7512d3f35d866",
+   "mod": "assorted-mesh-fixes",
+   "mo2_name": "Assorted Mesh Fixes",
+   "enabled": true,
+   "nexus": {
+    "mod": 32117,
+    "file": 825109,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32117?tab=files&file_id=825109"
+   }
+  },
+  {
+   "archive": "- Skyrim 202X - 2K-68307-10-5-2-1754266901.rar",
+   "size": 5507882412,
+   "md5": "b5ddb95125f013c33738ddb1d0a31200",
+   "mod": "skyrim-202x-downscale",
+   "mo2_name": "Skyrim 202X Downscale (2K)",
+   "enabled": true,
+   "nexus": {
+    "mod": 68307,
+    "file": 652625,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/68307?tab=files&file_id=652625"
+   }
+  },
+  {
+   "archive": "1. Majestic Mountains Main File-11052-4-02-1665910537.7z",
+   "size": 236733327,
+   "md5": "ecb50f36b61006ec932469f31a2061b0",
+   "mod": "majestic-mountains",
+   "mo2_name": "Majestic Mountains",
+   "enabled": true,
+   "nexus": {
+    "mod": 11052,
+    "file": 324452,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11052?tab=files&file_id=324452"
+   }
+  },
+  {
+   "archive": "DynDoLod V 3.0 Lod pack (all versions)-11052-4-01-1665301976.7z",
+   "size": 133500022,
+   "md5": "d35541a9ddad63fc4fb8ac8bd9199f6a",
+   "mod": "majestic-mountains",
+   "mo2_name": "Majestic Mountains",
+   "enabled": true,
+   "nexus": {
+    "mod": 11052,
+    "file": 322680,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11052?tab=files&file_id=322680"
+   }
+  },
+  {
+   "archive": "Landscapes - Cathedral Concept-21954-3-0-3-1708230043.7z",
+   "size": 986745822,
+   "md5": "86c8fcb11406c70b3af7c387cd45a486",
+   "mod": "cathedral-landscapes",
+   "mo2_name": "Cathedral Landscapes",
+   "enabled": true,
+   "nexus": {
+    "mod": 21954,
+    "file": 472045,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/21954?tab=files&file_id=472045"
+   }
+  },
+  {
+   "archive": "Water for ENB 37061 2.21 2026-08-01T12-24Z N2AYL5rWs.zip",
+   "size": 695115171,
+   "md5": "c047eb51a50246c3f4cc6848bbb081bf",
+   "mod": "water-for-enb",
+   "mo2_name": "Water for ENB (Community Shaders)",
+   "enabled": true,
+   "nexus": {
+    "mod": 37061,
+    "file": 784038,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/37061?tab=files&file_id=784038"
+   }
+  },
+  {
+   "archive": "Happy Little Trees-50961-2-03-1664548401.7z",
+   "size": 321282082,
+   "md5": "dd291f27195e1d61d4a0301e3f5c6dea",
+   "mod": "hlt",
+   "mo2_name": "Happy Little Trees",
+   "enabled": false,
+   "nexus": {
+    "mod": 50961,
+    "file": 320481,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50961?tab=files&file_id=320481"
+   }
+  },
+  {
+   "archive": "HLT Patch-50961-2-05-1703364361.7z",
+   "size": 78260,
+   "md5": "a92b118b9a93bf8e275dc1cec461edad",
+   "mod": "hlt",
+   "mo2_name": "Happy Little Trees",
+   "enabled": false,
+   "nexus": {
+    "mod": 50961,
+    "file": 454550,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50961?tab=files&file_id=454550"
+   }
+  },
+  {
+   "archive": "CommunityShaders-2026-12-04T10-32Z.zip",
+   "size": 74254736,
+   "md5": "50784113945dc6603d4b5d82653d3ab1",
+   "mod": "community-shaders",
+   "mo2_name": "Community Shaders",
+   "enabled": true,
+   "direct_url": "https://github.com/community-shaders/skyrim-community-shaders/releases/download/v2.0.3/CommunityShaders-2026-12-04T10-32Z.zip"
+  },
+  {
+   "archive": "Skylighting-2026-12-04T10-32Z.zip",
+   "size": 6996,
+   "md5": "90f58d491802edd940b1ccde5ff4d8f2",
+   "mod": "cs-skylighting",
+   "mo2_name": "Skylighting - Community Shaders",
+   "enabled": true,
+   "direct_url": "https://github.com/community-shaders/skyrim-community-shaders/releases/download/v2.0.3/Skylighting-2026-12-04T10-32Z.zip"
+  },
+  {
+   "archive": "Wetness.Effects-2026-12-04T10-32Z.zip",
+   "size": 13912,
+   "md5": "74713a9b1ab16cfc31350fe8bd89b9e9",
+   "mod": "cs-wetness",
+   "mo2_name": "Wetness Effects - Community Shaders",
+   "enabled": true,
+   "direct_url": "https://github.com/community-shaders/skyrim-community-shaders/releases/download/v2.0.3/Wetness.Effects-2026-12-04T10-32Z.zip"
+  },
+  {
+   "archive": "Upscaling-2026-12-04T10-32Z.zip",
+   "size": 57985545,
+   "md5": "48a29cb2fa4a4063321e988996c4fe7f",
+   "mod": "cs-upscaling",
+   "mo2_name": "Upscaling - Community Shaders",
+   "enabled": true,
+   "direct_url": "https://github.com/community-shaders/skyrim-community-shaders/releases/download/v2.0.3/Upscaling-2026-12-04T10-32Z.zip"
+  },
+  {
+   "archive": "Screen.Space.GI-2026-12-04T10-32Z.zip",
+   "size": 2669880,
+   "md5": "ed89171398aae6c8617b795304b62c77",
+   "mod": "cs-ssgi",
+   "mo2_name": "Screen Space GI - Community Shaders",
+   "enabled": false,
+   "direct_url": "https://github.com/community-shaders/skyrim-community-shaders/releases/download/v2.0.3/Screen.Space.GI-2026-12-04T10-32Z.zip"
+  },
+  {
+   "archive": "Light Placer 127557 5.1.0 2026-11-06T04-12Z hfH9sgjxn.7z",
+   "size": 11177045,
+   "md5": "90f6484950ccc432e30e1acd0109276e",
+   "mod": "light-placer",
+   "mo2_name": "Light Placer",
+   "enabled": true,
+   "nexus": {
+    "mod": 127557,
+    "file": 833087,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/127557?tab=files&file_id=833087"
+   }
+  },
+  {
+   "archive": "Luma Utility 177961 2.1.0.0 2026-11-05T16-47Z izKcFkPTA.7z",
+   "size": 4063865,
+   "md5": "ee7e9ad4ccb61475065d92fc85048b45",
+   "mod": "luma-utility",
+   "mo2_name": "Luma Utility",
+   "enabled": true,
+   "nexus": {
+    "mod": 177961,
+    "file": 832718,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/177961?tab=files&file_id=832718"
+   }
+  },
+  {
+   "archive": "XEMI Util 159084 1.7.0.0 2026-09-25T01-44Z Ae46W7pz2.7z",
+   "size": 4511288,
+   "md5": "045784c69ab4f9788094e8b850690e49",
+   "mod": "xemi-utility",
+   "mo2_name": "XEMI Utility",
+   "enabled": true,
+   "nexus": {
+    "mod": 159084,
+    "file": 810289,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/159084?tab=files&file_id=810289"
+   }
+  },
+  {
+   "archive": "Ambient Templates For Lighting Mods-153425-3-2-1777555185.zip",
+   "size": 30935970,
+   "md5": "8b2fdb971ca02467f0264b2eba5b575a",
+   "mod": "atlm",
+   "mo2_name": "Ambient Templates for Lighting Mods",
+   "enabled": true,
+   "nexus": {
+    "mod": 153425,
+    "file": 747273,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/153425?tab=files&file_id=747273"
+   }
+  },
+  {
+   "archive": "CS Light-138443-2-0-1-1779929946.zip",
+   "size": 13220169,
+   "md5": "88ed8b265473963bcc25551a3db6d1fc",
+   "mod": "cs-light",
+   "mo2_name": "CS Light",
+   "enabled": true,
+   "nexus": {
+    "mod": 138443,
+    "file": 756910,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/138443?tab=files&file_id=756910"
+   }
+  },
+  {
+   "archive": "Window Shadows Ultimate 150494 1.4.6 2026-08-11T10-55Z eVtX7JUFV.zip",
+   "size": 183888281,
+   "md5": "559338dd6aece843beaa7d8689935207",
+   "mod": "wsu",
+   "mo2_name": "Window Shadows Ultimate",
+   "enabled": true,
+   "nexus": {
+    "mod": 150494,
+    "file": 788411,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/150494?tab=files&file_id=788411"
+   }
+  },
+  {
+   "archive": "ISL Helper SKSE 179132 1.0.6 2026-09-13T14-38Z N2AYL5xjr.zip",
+   "size": 6286663,
+   "md5": "6796be7956c9a9885ca0698da4d4cdf9",
+   "mod": "isl-helper",
+   "mo2_name": "ISL Helper SKSE",
+   "enabled": false,
+   "nexus": {
+    "mod": 179132,
+    "file": 804622,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/179132?tab=files&file_id=804622"
+   }
+  },
+  {
+   "archive": "SCN Fix 193863 1.0.3 2026-11-21T03-52Z izKcFkcUx.zip",
+   "size": 6804526,
+   "md5": "3d3457d656cf3b61a81e736ecdeeb756",
+   "mod": "shadow-scene-node-crash-fix",
+   "mo2_name": "Shadow Scene Node Crash Fix",
+   "enabled": false,
+   "nexus": {
+    "mod": 193863,
+    "file": 842390,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/193863?tab=files&file_id=842390"
+   }
+  },
+  {
+   "archive": "Embers XD 37085 3.2.8 2026-09-05T16-12Z pQ0AZ3wRX.zip",
+   "size": 701214929,
+   "md5": "01770a7ce2c7d9023035fcb3c5e0c60a",
+   "mod": "embers-xd",
+   "mo2_name": "Embers XD",
+   "enabled": false,
+   "nexus": {
+    "mod": 37085,
+    "file": 800804,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/37085?tab=files&file_id=800804"
+   }
+  },
+  {
+   "archive": "True Light 135488 3.6.5 2026-07-20T21-36Z s6Og0dw7N.zip",
+   "size": 14402070,
+   "md5": "27577dbd6b3ca05e8cb99fcca39eb271",
+   "mod": "true-light",
+   "mo2_name": "True Light",
+   "enabled": true,
+   "nexus": {
+    "mod": 135488,
+    "file": 779174,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/135488?tab=files&file_id=779174"
+   }
+  },
+  {
+   "archive": "Azurite Weathers III-42731-3-35-1774408023.7z",
+   "size": 99023345,
+   "md5": "6d09e8ecd5e399c5cf18b7ca47b0f72d",
+   "mod": "azurite",
+   "mo2_name": "Azurite Weathers III",
+   "enabled": true,
+   "nexus": {
+    "mod": 42731,
+    "file": 734909,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/42731?tab=files&file_id=734909"
+   }
+  },
+  {
+   "archive": "Azurite Weather III - Darker Nights-42731-3-x-1736096568.7z",
+   "size": 395,
+   "md5": "42dc41a6efb1351c450b27ae38cfd460",
+   "mod": "azurite",
+   "mo2_name": "Azurite Weathers III",
+   "enabled": true,
+   "nexus": {
+    "mod": 42731,
+    "file": 579699,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/42731?tab=files&file_id=579699"
+   }
+  },
+  {
+   "archive": "DynDOLOD Resources SE 3.00 52897 Alpha-60 2026-11-18T07-31Z Z3mWyv3RD.7z",
+   "size": 68587753,
+   "md5": "45ce20e64caaa1908c7a800e4ee0bd00",
+   "mod": "dyndolod-resources",
+   "mo2_name": "DynDOLOD Resources SE 3",
+   "enabled": true,
+   "nexus": {
+    "mod": 52897,
+    "file": 840833,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/52897?tab=files&file_id=840833"
+   }
+  },
+  {
+   "archive": "DynDOLOD DLL NG and Scripts 3.00 97720 Alpha-43 2026-09-09T17-15Z 4t2yDc38N.7z",
+   "size": 5630798,
+   "md5": "622c43e2a88842dbd8b8e1069fc8162a",
+   "mod": "dyndolod-dll-ng",
+   "mo2_name": "DynDOLOD DLL NG and Scripts",
+   "enabled": true,
+   "nexus": {
+    "mod": 97720,
+    "file": 802882,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/97720?tab=files&file_id=802882"
+   }
+  },
+  {
+   "archive": "9.0.1 A Quality World Map - Vivid with Stone Roads-5804-9-0-1.zip",
+   "size": 21683072,
+   "md5": "2b1faf99645ac09b682a6f9e93d401c6",
+   "mod": "a-quality-world-map",
+   "mo2_name": "A Quality World Map - Vivid with Stone Roads",
+   "enabled": true,
+   "nexus": {
+    "mod": 5804,
+    "file": 13792,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/5804?tab=files&file_id=13792"
+   }
+  },
+  {
+   "archive": "Infinity UI-74483-2-0-3-1730049690.rar",
+   "size": 405622,
+   "md5": "db24c1fbfb536e0a77f32b4966a7b2dc",
+   "mod": "infinity-ui",
+   "mo2_name": "Infinity UI",
+   "enabled": false,
+   "nexus": {
+    "mod": 74483,
+    "file": 556134,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/74483?tab=files&file_id=556134"
+   }
+  },
+  {
+   "archive": "Compass Navigation Overhaul-74484-2-2-0-1710712304.rar",
+   "size": 582796,
+   "md5": "5af85686874d3283c34001a913d9d7ee",
+   "mod": "compass-navigation-overhaul",
+   "mo2_name": "Compass Navigation Overhaul",
+   "enabled": false,
+   "nexus": {
+    "mod": 74484,
+    "file": 481665,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/74484?tab=files&file_id=481665"
+   }
+  },
+  {
+   "archive": "NGIO - NG 42161 2.2.0 2026-11-22T18-10Z cE8hksh08.7z",
+   "size": 1755432,
+   "md5": "dd26b66041d8ed0591db4ee8c6ca3a97",
+   "mod": "ngio-grass-cache",
+   "mo2_name": "No Grass In Objects NG",
+   "enabled": false,
+   "nexus": {
+    "mod": 42161,
+    "file": 843512,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/42161?tab=files&file_id=843512"
+   }
+  },
+  {
+   "archive": "XP32 Maximum Skeleton Special Extended-1988-5-06-1707663131.7z",
+   "size": 2365019,
+   "md5": "aba97eea51d54b2b3a0547e149e27026",
+   "mod": "xpmsse",
+   "mo2_name": "XP32 Maximum Skeleton Special Extended",
+   "enabled": true,
+   "nexus": {
+    "mod": 1988,
+    "file": 469854,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1988?tab=files&file_id=469854"
+   }
+  },
+  {
+   "archive": "Skeleton Auto Patch-176724-v1-0-4-1777223954.zip",
+   "size": 229569,
+   "md5": "69dcc92eabd1f60a90e32f16879f292c",
+   "mod": "auto-skeleton-patch",
+   "mo2_name": "Skeleton Auto Patch",
+   "enabled": true,
+   "nexus": {
+    "mod": 176724,
+    "file": 746196,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/176724?tab=files&file_id=746196"
+   }
+  },
+  {
+   "archive": "RaceMenu Anniversary Edition v0-4-20-0-19080-0-4-20-0-1776620918.7z",
+   "size": 8657597,
+   "md5": "92f8e9de4b2a1ef8a442752dab460ada",
+   "mod": "racemenu",
+   "mo2_name": "RaceMenu",
+   "enabled": true,
+   "nexus": {
+    "mod": 19080,
+    "file": 743640,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19080?tab=files&file_id=743640"
+   }
+  },
+  {
+   "archive": "Caliente's Beautiful Bodies Enhancer CBBE - v2.0.3-198-2-0-3-1712683181.7z",
+   "size": 497918478,
+   "md5": "f6d438974d0cedbd0f174e79d7390ee9",
+   "mod": "cbbe",
+   "mo2_name": "Caliente's Beautiful Bodies Enhancer - CBBE",
+   "enabled": true,
+   "nexus": {
+    "mod": 198,
+    "file": 489053,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/198?tab=files&file_id=489053"
+   }
+  },
+  {
+   "archive": "RoughSpun Tunic and Prisoner Bloody Fix-198-2-0-3-1736604371.7z",
+   "size": 1292844,
+   "md5": "07fd34eb95c3c772d0f8b1fceac5158b",
+   "mod": "cbbe",
+   "mo2_name": "Caliente's Beautiful Bodies Enhancer - CBBE",
+   "enabled": true,
+   "nexus": {
+    "mod": 198,
+    "file": 582019,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/198?tab=files&file_id=582019"
+   }
+  },
+  {
+   "archive": "01a) HIMBO V5 - Core (Nevernude Body)-46311-5-8-1772908656.7z",
+   "size": 43941739,
+   "md5": "fd8a7261c708f5f3d2210a087fbc1ab9",
+   "mod": "himbo",
+   "mo2_name": "HIMBO - Nevernude",
+   "enabled": true,
+   "nexus": {
+    "mod": 46311,
+    "file": 728973,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/46311?tab=files&file_id=728973"
+   }
+  },
+  {
+   "archive": "02) HIMBO V5 - BG-DG-DB Refits-46311-5-8a-1773592661.7z",
+   "size": 842028585,
+   "md5": "079ba6f86457e94c8c6c905890d28ce9",
+   "mod": "himbo",
+   "mo2_name": "HIMBO - Nevernude",
+   "enabled": true,
+   "nexus": {
+    "mod": 46311,
+    "file": 731729,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/46311?tab=files&file_id=731729"
+   }
+  },
+  {
+   "archive": "MorphSync Together 188240 0.4.2 2026-08-24T15-36Z tSBIcE09m.zip",
+   "size": 293525,
+   "md5": "485b7e5e6023328c1df038c613a6bc56",
+   "mod": "morphsync",
+   "mo2_name": "MorphSync Together",
+   "enabled": true,
+   "nexus": {
+    "mod": 188240,
+    "file": 794453,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/188240?tab=files&file_id=794453"
+   }
+  },
+  {
+   "archive": "Expressive Facegen Morphs SE-35785-1-0-1595174141.7z",
+   "size": 2628697,
+   "md5": "8b419235174d318e0f8283d1f60034c7",
+   "mod": "efm",
+   "mo2_name": "Expressive Facegen Morphs SE",
+   "enabled": true,
+   "nexus": {
+    "mod": 35785,
+    "file": 151138,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/35785?tab=files&file_id=151138"
+   }
+  },
+  {
+   "archive": "KS Hairdos SSE-6817-1-10-1747506054.7z",
+   "size": 1254788469,
+   "md5": "f84afe8084fc812e977da3d5462078e7",
+   "mod": "ks-hairdos",
+   "mo2_name": "KS Hairdos SSE",
+   "enabled": true,
+   "nexus": {
+    "mod": 6817,
+    "file": 628148,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6817?tab=files&file_id=628148"
+   }
+  },
+  {
+   "archive": "The Eyes of Beauty SSE-16185-1-2-1-1598238698.7z",
+   "size": 5100903,
+   "md5": "1e320f53777b88e2cd4d4ed774d4648d",
+   "mod": "eyes-of-beauty",
+   "mo2_name": "The Eyes of Beauty SSE",
+   "enabled": true,
+   "nexus": {
+    "mod": 16185,
+    "file": 157401,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16185?tab=files&file_id=157401"
+   }
+  },
+  {
+   "archive": "Hvergelmir's Aesthetics - Brows 4.1-1062-4-1-1553175906.rar",
+   "size": 67649156,
+   "md5": "8efa6673a3902f89bafa18e032c56757",
+   "mod": "brows",
+   "mo2_name": "Hvergelmir's Aesthetics - Brows",
+   "enabled": true,
+   "nexus": {
+    "mod": 1062,
+    "file": 85706,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1062?tab=files&file_id=85706"
+   }
+  },
+  {
+   "archive": "Fair Skin Complexion for CBBE v13.0-798-13-0-1770011213.7z",
+   "size": 269685202,
+   "md5": "dde05030fe60b008f6d99d28d31fb495",
+   "mod": "fair-skin",
+   "mo2_name": "Fair Skin Complexion for CBBE",
+   "enabled": true,
+   "nexus": {
+    "mod": 798,
+    "file": 716396,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/798?tab=files&file_id=716396"
+   }
+  },
+  {
+   "archive": "03 - Skysight Skins PERFORMANCE - FOMOD Installer-6580-2-0-2-1748220446.rar",
+   "size": 435474210,
+   "md5": "706ccb00c7d8dc085d8aa9c1d7d4f91f",
+   "mod": "skysight-skins",
+   "mo2_name": "SkySight Skins",
+   "enabled": true,
+   "nexus": {
+    "mod": 6580,
+    "file": 631261,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6580?tab=files&file_id=631261"
+   }
+  },
+  {
+   "archive": "MfgFix-11669-1-6-1-1664520342.7z",
+   "size": 137416,
+   "md5": "b4dcdb8d2d646fdee50c770a740aa6e3",
+   "mod": "mfg-fix",
+   "mo2_name": "Mfg Fix",
+   "enabled": false,
+   "nexus": {
+    "mod": 11669,
+    "file": 320400,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11669?tab=files&file_id=320400"
+   }
+  },
+  {
+   "archive": "MfgFix NG 133568 1.0.10 2026-09-16T14-32Z Dc5uGkvbx.zip",
+   "size": 5207251,
+   "md5": "6c808ee4447916a612667ab72e5743c1",
+   "mod": "mfg-fix-ng",
+   "mo2_name": "Mfg Fix NG",
+   "enabled": false,
+   "nexus": {
+    "mod": 133568,
+    "file": 806155,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133568?tab=files&file_id=806155"
+   }
+  },
+  {
+   "archive": "OBody NG 77016 5.3.1 2026-11-15T19-49Z EwgfA6w3g.zip",
+   "size": 12422380,
+   "md5": "ab236178fc434013548460c4f6ee517d",
+   "mod": "obody-ng",
+   "mo2_name": "OBody NG",
+   "enabled": false,
+   "nexus": {
+    "mod": 77016,
+    "file": 839425,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/77016?tab=files&file_id=839425"
+   }
+  },
+  {
+   "archive": "OBody NG Configuration File 77016 5.2.0 2026-10-24T21-24Z xDLPwGmTd.zip",
+   "size": 4877,
+   "md5": "e493ec78012544ffe16c878d47abc0c2",
+   "mod": "obody-ng",
+   "mo2_name": "OBody NG",
+   "enabled": false,
+   "nexus": {
+    "mod": 77016,
+    "file": 825483,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/77016?tab=files&file_id=825483"
+   }
+  },
+  {
+   "archive": "CBPC - Fomod installer - MAIN FILE 21224 1.7.3 2026-10-04T19-40Z tSBIcE4WG.7z",
+   "size": 25474480,
+   "md5": "391d2f844bc7ed008d5c49b020cba923",
+   "mod": "cbpc",
+   "mo2_name": "CBPC - Physics with Collisions",
+   "enabled": false,
+   "nexus": {
+    "mod": 21224,
+    "file": 814665,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/21224?tab=files&file_id=814665"
+   }
+  },
+  {
+   "archive": "CBBE 3BA (3BBB)-30174-2-48-1740765899.zip",
+   "size": 346505352,
+   "md5": "714f3d83b296c66b9f0a64c7089b3666",
+   "mod": "cbbe-3ba",
+   "mo2_name": "CBBE 3BA (3BBB)",
+   "enabled": false,
+   "nexus": {
+    "mod": 30174,
+    "file": 600100,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/30174?tab=files&file_id=600100"
+   }
+  },
+  {
+   "archive": "PAN_NPCs-19012-1-4-1632324450.rar",
+   "size": 189443994,
+   "md5": "b2d8b3002b65b8c8033617ede48b2143",
+   "mod": "pandorables-npcs",
+   "mo2_name": "Pandorable's NPCs",
+   "enabled": false,
+   "nexus": {
+    "mod": 19012,
+    "file": 229960,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19012?tab=files&file_id=229960"
+   }
+  },
+  {
+   "archive": "Animation Motion Revolution-50258-1-5-3-1664395662.rar",
+   "size": 387178,
+   "md5": "f710bea869704977a6da0d15328cd966",
+   "mod": "amr",
+   "mo2_name": "Animation Motion Revolution",
+   "enabled": true,
+   "nexus": {
+    "mod": 50258,
+    "file": 320113,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50258?tab=files&file_id=320113"
+   }
+  },
+  {
+   "archive": "Payload Interpreter-65089-1-1-0-1685672813.zip",
+   "size": 249760,
+   "md5": "90c39941d7030ccd5232bf20b398bff9",
+   "mod": "payload-interpreter",
+   "mo2_name": "Payload Interpreter",
+   "enabled": true,
+   "nexus": {
+    "mod": 65089,
+    "file": 394150,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/65089?tab=files&file_id=394150"
+   }
+  },
+  {
+   "archive": "Behavior Data Injector-78146-v0-13-1667564855.7z",
+   "size": 321829,
+   "md5": "f3fce1b66ebe7a2ffa116422f41b3611",
+   "mod": "behavior-data-injector",
+   "mo2_name": "Behavior Data Injector",
+   "enabled": true,
+   "nexus": {
+    "mod": 78146,
+    "file": 328879,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/78146?tab=files&file_id=328879"
+   }
+  },
+  {
+   "archive": "Behavior Data Injector Universal Support 78159 v0.13.0.4 2026-08-24T20-55Z 2Bej58obO.zip",
+   "size": 6593393,
+   "md5": "f16a2ee1cacf272d55c17ac2d71249b0",
+   "mod": "bdi-universal-support",
+   "mo2_name": "Behavior Data Injector Universal Support",
+   "enabled": true,
+   "nexus": {
+    "mod": 78159,
+    "file": 794609,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/78159?tab=files&file_id=794609"
+   }
+  },
+  {
+   "archive": "Paired Animation Improvements-99621-1-0-2-1706671876.7z",
+   "size": 3201979,
+   "md5": "1ca82e05db71e8bd9b07305a17f027e4",
+   "mod": "paired-animation-improvements",
+   "mo2_name": "Paired Animation Improvements",
+   "enabled": true,
+   "nexus": {
+    "mod": 99621,
+    "file": 466426,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/99621?tab=files&file_id=466426"
+   }
+  },
+  {
+   "archive": "Open Animation Replacer 92109 3.2.0 2026-07-26T22-20Z Yj6wQRvYX.7z",
+   "size": 8257810,
+   "md5": "0b5398dd494a11418cd3a85769189364",
+   "mod": "oar",
+   "mo2_name": "Open Animation Replacer",
+   "enabled": true,
+   "nexus": {
+    "mod": 92109,
+    "file": 781784,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/92109?tab=files&file_id=781784"
+   }
+  },
+  {
+   "archive": "TrueHUD-62775-1-1-9-1703382929.7z",
+   "size": 305668,
+   "md5": "47171df127625dfed350b918b7731c77",
+   "mod": "truehud",
+   "mo2_name": "TrueHUD",
+   "enabled": true,
+   "nexus": {
+    "mod": 62775,
+    "file": 454617,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/62775?tab=files&file_id=454617"
+   }
+  },
+  {
+   "archive": "True Directional Movement 51614 2.2.7 2026-06-27T22-20Z OyYrPuHkX.7z",
+   "size": 4876361,
+   "md5": "dec9e439f544eccf0f914492cb54933c",
+   "mod": "tdm",
+   "mo2_name": "True Directional Movement",
+   "enabled": true,
+   "nexus": {
+    "mod": 51614,
+    "file": 768996,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/51614?tab=files&file_id=768996"
+   }
+  },
+  {
+   "archive": "BFCO - Attack Behavior Framework 117052 3.101.1 2026-11-10T16-50Z Sx9oEfmVY.zip",
+   "size": 9926908,
+   "md5": "b1325cc6218ff687a99afec34eaf453d",
+   "mod": "bfco",
+   "mo2_name": "BFCO - Attack Behavior Framework",
+   "enabled": true,
+   "nexus": {
+    "mod": 117052,
+    "file": 836246,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/117052?tab=files&file_id=836246"
+   }
+  },
+  {
+   "archive": "BFCO Universal Support 120091 1.0.1 2026-08-25T10-01Z gbrZ4tKPz.zip",
+   "size": 5436763,
+   "md5": "6435a0f8bc167045f052217dbc0fc15a",
+   "mod": "bfco-universal-support",
+   "mo2_name": "BFCO Universal Support",
+   "enabled": true,
+   "nexus": {
+    "mod": 120091,
+    "file": 794908,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/120091?tab=files&file_id=794908"
+   }
+  },
+  {
+   "archive": "Directional Movement Keys 174499 1.5.1 2026-10-03T22-50Z eVtX7JAjK.zip",
+   "size": 545941,
+   "md5": "78e2e3f2ba4c388647bc81fc2f3a4140",
+   "mod": "dmk",
+   "mo2_name": "Directional Movement Keys",
+   "enabled": true,
+   "nexus": {
+    "mod": 174499,
+    "file": 814265,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/174499?tab=files&file_id=814265"
+   }
+  },
+  {
+   "archive": "SCAR - Skyrim Combos AI Revolution-72014-v1-06b-1674447816.7z",
+   "size": 1059630,
+   "md5": "9cbf88ac116f4b8a60982dea53eef70a",
+   "mod": "scar",
+   "mo2_name": "SCAR - Skyrim Combos AI Revolution",
+   "enabled": true,
+   "nexus": {
+    "mod": 72014,
+    "file": 352198,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/72014?tab=files&file_id=352198"
+   }
+  },
+  {
+   "archive": "SCAR AE Support 77285 v1.06.2 2026-08-24T20-59Z kATsMWjJj.zip",
+   "size": 7530462,
+   "md5": "4045d1609317312fb536512cb2f014ae",
+   "mod": "scar-ae-support",
+   "mo2_name": "SCAR AE Support",
+   "enabled": true,
+   "nexus": {
+    "mod": 77285,
+    "file": 794621,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/77285?tab=files&file_id=794621"
+   }
+  },
+  {
+   "archive": "ER moveset collection (OAR)-72220-1-1-1686482090.zip",
+   "size": 1431785,
+   "md5": "21567d5a1a0204e92e92a18b9dcf2bb4",
+   "mod": "er-movesets",
+   "mo2_name": "Elden Rim Moveset Collection (OAR)",
+   "enabled": true,
+   "nexus": {
+    "mod": 72220,
+    "file": 396900,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/72220?tab=files&file_id=396900"
+   }
+  },
+  {
+   "archive": "TK Dodge RE-v0.55-rc3-56956-v0-55-rc3-1688194322.zip",
+   "size": 2878753,
+   "md5": "e7621e0f3345d6e9c600368063ef9220",
+   "mod": "tk-dodge",
+   "mo2_name": "TK Dodge RE",
+   "enabled": true,
+   "nexus": {
+    "mod": 56956,
+    "file": 402680,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=files&file_id=402680"
+   }
+  },
+  {
+   "archive": "Precision-72347-2-0-4-1674360214.7z",
+   "size": 724838,
+   "md5": "bdd5965a794d598f5cbc25defc2f1ccb",
+   "mod": "precision",
+   "mo2_name": "Precision",
+   "enabled": true,
+   "nexus": {
+    "mod": 72347,
+    "file": 351862,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/72347?tab=files&file_id=351862"
+   }
+  },
+  {
+   "archive": "Precision Creatures-74887-2-42-1764337858.7z",
+   "size": 2095622,
+   "md5": "8688946686c10ca42d2528b9a8571c80",
+   "mod": "precision-creatures",
+   "mo2_name": "Precision Creatures",
+   "enabled": false,
+   "nexus": {
+    "mod": 74887,
+    "file": 692174,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/74887?tab=files&file_id=692174"
+   }
+  },
+  {
+   "archive": "Simple Timed Block - STBL 130763 2.3.0 2026-09-05T17-08Z XnIqaC805.7z",
+   "size": 11573095,
+   "md5": "be0ea60f90b3ba2b376754bc965600c4",
+   "mod": "simple-timed-block",
+   "mo2_name": "Simple Timed Block",
+   "enabled": true,
+   "nexus": {
+    "mod": 130763,
+    "file": 800841,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/130763?tab=files&file_id=800841"
+   }
+  },
+  {
+   "archive": "Killmove Fixes-140398-1-0-1738208773.rar",
+   "size": 1850,
+   "md5": "4fde8850cd842921413689a502bde093",
+   "mod": "killmove-fixes",
+   "mo2_name": "Killmove Fixes",
+   "enabled": true,
+   "nexus": {
+    "mod": 140398,
+    "file": 588979,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/140398?tab=files&file_id=588979"
+   }
+  },
+  {
+   "archive": "Saving on Steed - Horse Save Load Fix SKSE 173629 0.2.1 2026-08-24T05-20Z cE8hkAmRs.7z",
+   "size": 6771378,
+   "md5": "118695e8690dc2ac99a33ade339b5697",
+   "mod": "saving-on-steed",
+   "mo2_name": "Saving on Steed - Horse Save Load Fix",
+   "enabled": true,
+   "nexus": {
+    "mod": 173629,
+    "file": 794284,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/173629?tab=files&file_id=794284"
+   }
+  },
+  {
+   "archive": "Elden Counter 85740 1.0.4 2026-08-24T20-58Z GkqKVMY7i.zip",
+   "size": 5360016,
+   "md5": "1819cb6bb72d979a2b11b66a0735cce8",
+   "mod": "dtry-elden-counter-dll",
+   "mo2_name": "dTry Plugin Updates - Elden Counter DLL",
+   "enabled": false,
+   "nexus": {
+    "mod": 85740,
+    "file": 794613,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/85740?tab=files&file_id=794613"
+   }
+  },
+  {
+   "archive": "Elden Counter-65579-1-6-1650933767.7z",
+   "size": 891271,
+   "md5": "5744c54051e29fbf38f34ef2064015d7",
+   "mod": "elden-counter",
+   "mo2_name": "Elden Counter",
+   "enabled": false,
+   "nexus": {
+    "mod": 65579,
+    "file": 279662,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/65579?tab=files&file_id=279662"
+   }
+  },
+  {
+   "archive": "Elden Counter - BFCO-MCO fix-174642-1-1-1773479526.7z",
+   "size": 66469,
+   "md5": "bfac31653cdbc8c54bdc24448d302bba",
+   "mod": "elden-counter-bfco-fix",
+   "mo2_name": "Elden Counter - BFCO MCO Fix",
+   "enabled": false,
+   "nexus": {
+    "mod": 174642,
+    "file": 731195,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/174642?tab=files&file_id=731195"
+   }
+  },
+  {
+   "archive": "Combat Pathing Revolution-86950-v0-30-1678975298.7z",
+   "size": 300747,
+   "md5": "e3a160f1feac2cafb6a336b30ca16029",
+   "mod": "combat-pathing-revolution",
+   "mo2_name": "Combat Pathing Revolution",
+   "enabled": false,
+   "nexus": {
+    "mod": 86950,
+    "file": 369090,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/86950?tab=files&file_id=369090"
+   }
+  },
+  {
+   "archive": "Project Gap Close 130830 1.8.2 2026-09-25T01-29Z hfH9s6ctZ.7z",
+   "size": 3724648,
+   "md5": "b945fbff79d351eb579f9c5f46bce027",
+   "mod": "project-gap-close",
+   "mo2_name": "Project Gap Close",
+   "enabled": false,
+   "nexus": {
+    "mod": 130830,
+    "file": 810271,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/130830?tab=files&file_id=810271"
+   }
+  },
+  {
+   "archive": "UltimateDragons AE 1.6.1170 26374 2.56 2026-11-23T08-32Z pQ0AZWAiU.7z",
+   "size": 960464,
+   "md5": "1a7305be9054e4723750e4fc6e144d08",
+   "mod": "ultimate-dragons",
+   "mo2_name": "Ultimate Dragons SE",
+   "enabled": false,
+   "nexus": {
+    "mod": 26374,
+    "file": 843855,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/26374?tab=files&file_id=843855"
+   }
+  },
+  {
+   "archive": "Leviathan Animations II - Sprint-82603-2-4-1673973245.7z",
+   "size": 44776,
+   "md5": "f998a7653396fa8543cfcefff2273a73",
+   "mod": "oar-locomotion-packs",
+   "mo2_name": "Leviathan Animations II - Sprint",
+   "enabled": false,
+   "nexus": {
+    "mod": 82603,
+    "file": 350466,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/82603?tab=files&file_id=350466"
+   }
+  },
+  {
+   "archive": "SmoothCam 41252 1.8.1 2026-10-01T13-51Z QRde31pap.zip",
+   "size": 46528681,
+   "md5": "99c262028b806ab8b65aa0a4e37c8b2f",
+   "mod": "smoothcam",
+   "mo2_name": "SmoothCam",
+   "enabled": false,
+   "nexus": {
+    "mod": 41252,
+    "file": 813109,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/41252?tab=files&file_id=813109"
+   }
+  },
+  {
+   "archive": "AnimSyncTogether V0.12.1 189136 0.12.1 2026-08-21T15-30Z zYsEpQIDl.zip",
+   "size": 220497,
+   "md5": "1e5db2c177778b4d5e6c0caa43cdedd6",
+   "mod": "animsync-together",
+   "mo2_name": "AnimSync Together",
+   "enabled": false,
+   "nexus": {
+    "mod": 189136,
+    "file": 792795,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/189136?tab=files&file_id=792795"
+   }
+  },
+  {
+   "archive": "Dynamic Animation Casting NG Plus-73293-3-2-4-1686888583.zip",
+   "size": 9185368,
+   "md5": "29f531d7380b6b2d2eaa5ab41fa69687",
+   "mod": "dynamic-animation-casting",
+   "mo2_name": "Dynamic Animation Casting NG",
+   "enabled": false,
+   "nexus": {
+    "mod": 73293,
+    "file": 398206,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/73293?tab=files&file_id=398206"
+   }
+  },
+  {
+   "archive": "IDRC 64679 8.2.1 2026-09-17T16-48Z OyYrPu0eH.7z",
+   "size": 4525499,
+   "md5": "d4443f2d1881af4a96b240730caf8b96",
+   "mod": "idrc",
+   "mo2_name": "Intuitive Dragon Ride Control",
+   "enabled": false,
+   "nexus": {
+    "mod": 64679,
+    "file": 806692,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/64679?tab=files&file_id=806692"
+   }
+  },
+  {
+   "archive": "RideDragonShouts_SE_ESPFO-65208-1-1-0-1647898042.7z",
+   "size": 6002,
+   "md5": "f0f75d25e94e3df815d901c297046ded",
+   "mod": "ride-dragon-shouts",
+   "mo2_name": "Ride Dragon Shouts",
+   "enabled": false,
+   "nexus": {
+    "mod": 65208,
+    "file": 271652,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/65208?tab=files&file_id=271652"
+   }
+  },
+  {
+   "archive": "Ordinator 9.35.0-1137-9-35-0-1760289511.zip",
+   "size": 11496236,
+   "md5": "c356a4f447cdd9672c601b7befe93424",
+   "mod": "ordinator",
+   "mo2_name": "Ordinator - Perks of Skyrim",
+   "enabled": true,
+   "nexus": {
+    "mod": 1137,
+    "file": 675234,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1137?tab=files&file_id=675234"
+   }
+  },
+  {
+   "archive": "Apocalypse 10.3.0 1090 10.3.0 2026-08-23T13-59Z 587RqTfqi.zip",
+   "size": 54631257,
+   "md5": "35a2fa47d9403e202a541f16343c6ac6",
+   "mod": "apocalypse",
+   "mo2_name": "Apocalypse - Magic of Skyrim",
+   "enabled": true,
+   "nexus": {
+    "mod": 1090,
+    "file": 793875,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1090?tab=files&file_id=793875"
+   }
+  },
+  {
+   "archive": "Apocalypse - Ordinator Compatibility Patch-1090-10-0-2-1768468501.zip",
+   "size": 4056,
+   "md5": "f5893e2df8102d0250dc341e30544499",
+   "mod": "apocalypse-ordinator-patch",
+   "mo2_name": "Apocalypse - Ordinator Compatibility Patch",
+   "enabled": true,
+   "nexus": {
+    "mod": 1090,
+    "file": 709656,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1090?tab=files&file_id=709656"
+   }
+  },
+  {
+   "archive": "Odin 3.2.0 46000 3.2.0 2026-08-23T13-29Z vlGiB9OB5.zip",
+   "size": 32304551,
+   "md5": "73c1ac5fdc1aaa7eca4af0350fc4ebe0",
+   "mod": "odin",
+   "mo2_name": "Odin - Skyrim Magic Overhaul",
+   "enabled": true,
+   "nexus": {
+    "mod": 46000,
+    "file": 793864,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=files&file_id=793864"
+   }
+  },
+  {
+   "archive": "Odin - Ordinator Compatibility Patch-46000-3-0-0-1756035478.zip",
+   "size": 2412,
+   "md5": "1700f2e4ea533e2dafbf11346538eb4b",
+   "mod": "odin-ordinator-patch",
+   "mo2_name": "Odin - Ordinator Compatibility Patch",
+   "enabled": true,
+   "nexus": {
+    "mod": 46000,
+    "file": 658698,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=files&file_id=658698"
+   }
+  },
+  {
+   "archive": "Elemental Destruction Magic Redux - 1.2.0-37211-1-2-0-1665843546.zip",
+   "size": 16196778,
+   "md5": "ea08cbb21fca874587e11a0741d3826f",
+   "mod": "edm-redux",
+   "mo2_name": "Elemental Destruction Magic Redux",
+   "enabled": true,
+   "nexus": {
+    "mod": 37211,
+    "file": 324214,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/37211?tab=files&file_id=324214"
+   }
+  },
+  {
+   "archive": "Elemental Destruction Magic Redux - Ordinator Patch - by Stormhand-78026-1-0-1-1667355596.7z",
+   "size": 4010,
+   "md5": "480ecbb2f823da0a4047ad2cb73205b2",
+   "mod": "edm-ordinator-patch",
+   "mo2_name": "EDM Redux - Ordinator Patch (Stormhand)",
+   "enabled": true,
+   "nexus": {
+    "mod": 78026,
+    "file": 328348,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/78026?tab=files&file_id=328348"
+   }
+  },
+  {
+   "archive": "Spells Shouts Perks No Time Slow Ordinator-121611-1-1-1768428970.7z",
+   "size": 1028,
+   "md5": "0dcd1a216b42ee3043d5d5a924b3ec8a",
+   "mod": "no-time-slow-ordinator",
+   "mo2_name": "Spells Shouts Perks No Time Slow - Ordinator",
+   "enabled": true,
+   "nexus": {
+    "mod": 121611,
+    "file": 709507,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/121611?tab=files&file_id=709507"
+   }
+  },
+  {
+   "archive": "Triumvirate 1.8.0-39170-1-8-0-1635603585.zip",
+   "size": 48817979,
+   "md5": "26b774c2372ce9d54ab287345d96ee94",
+   "mod": "triumvirate",
+   "mo2_name": "Triumvirate - Mage Archetypes",
+   "enabled": false,
+   "nexus": {
+    "mod": 39170,
+    "file": 237933,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/39170?tab=files&file_id=237933"
+   }
+  },
+  {
+   "archive": "Thunderchild v411-1460-4-11SSE.zip",
+   "size": 43566563,
+   "md5": "d93c01f91e654977a1d2e7fa40cff479",
+   "mod": "thunderchild",
+   "mo2_name": "Thunderchild - Epic Shouts and Immersion",
+   "enabled": false,
+   "nexus": {
+    "mod": 1460,
+    "file": 40320,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1460?tab=files&file_id=40320"
+   }
+  },
+  {
+   "archive": "Summermyst 4.2.0 6285 4.2.0 2026-08-27T17-52Z bqv3tSsQQ.zip",
+   "size": 2455984,
+   "md5": "92ad925ab63f0cf12266aca95cfc1287",
+   "mod": "summermyst",
+   "mo2_name": "Summermyst - Enchantments of Skyrim",
+   "enabled": false,
+   "nexus": {
+    "mod": 6285,
+    "file": 796022,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6285?tab=files&file_id=796022"
+   }
+  },
+  {
+   "archive": "Wintersun 3.3.0 22506 3.3.0 2026-09-22T18-56Z pQ0AZ397J.zip",
+   "size": 53816722,
+   "md5": "fe36449e232e11477eb35eef301f5bed",
+   "mod": "wintersun",
+   "mo2_name": "Wintersun - Faiths of Skyrim",
+   "enabled": false,
+   "nexus": {
+    "mod": 22506,
+    "file": 809298,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/22506?tab=files&file_id=809298"
+   }
+  },
+  {
+   "archive": "Andromeda 1.1.2-14910-1-1-2-1582458812.zip",
+   "size": 1128226,
+   "md5": "f33ccb55bccee5b1405c926d0c7b1e89",
+   "mod": "andromeda",
+   "mo2_name": "Andromeda - Unique Standing Stones",
+   "enabled": false,
+   "nexus": {
+    "mod": 14910,
+    "file": 125471,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/14910?tab=files&file_id=125471"
+   }
+  },
+  {
+   "archive": "Mickeys spells-164329-1-0-1762991834.zip",
+   "size": 1563,
+   "md5": "33074c693617d2b53ad54f8e949cddcc",
+   "mod": "mickeys-healing",
+   "mo2_name": "Mickeys Healing Spells for Skyrim Together",
+   "enabled": false,
+   "nexus": {
+    "mod": 164329,
+    "file": 686863,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/164329?tab=files&file_id=686863"
+   }
+  },
+  {
+   "archive": "Phenderix Magic Evolved - 4.2.1-172-4-2-1-1646786075.7z",
+   "size": 2965075,
+   "md5": "69d64d0c066a5b199f20cd1e7d384084",
+   "mod": "phenderix-magic-evolved",
+   "mo2_name": "Phenderix Magic Evolved",
+   "enabled": false,
+   "nexus": {
+    "mod": 172,
+    "file": 268965,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/172?tab=files&file_id=268965"
+   }
+  },
+  {
+   "archive": "Fabulous Familiars-52320-1-6-1-1674160705.7z",
+   "size": 54133,
+   "md5": "e4f20ba3cd75b0671401c0b9cdbec7f7",
+   "mod": "fabulous-familiars",
+   "mo2_name": "Fabulous Familiars",
+   "enabled": false,
+   "nexus": {
+    "mod": 52320,
+    "file": 351113,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/52320?tab=files&file_id=351113"
+   }
+  },
+  {
+   "archive": "Fury 1.0.6-108212-1-0-6-1705262994.zip",
+   "size": 426847,
+   "md5": "6ada1dd81c5aeeb5cd7d8a454fbfe279",
+   "mod": "fury",
+   "mo2_name": "Fury - Animal Taming of Skyrim",
+   "enabled": false,
+   "nexus": {
+    "mod": 108212,
+    "file": 461410,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/108212?tab=files&file_id=461410"
+   }
+  },
+  {
+   "archive": "Fury - Ordinator Compatibility Patch-108212-1-0-3-1704448919.zip",
+   "size": 1427,
+   "md5": "9c5f0d6109fb227bc7c171d4be61657b",
+   "mod": "fury-ordinator-patch",
+   "mo2_name": "Fury - Ordinator Compatibility Patch",
+   "enabled": false,
+   "nexus": {
+    "mod": 108212,
+    "file": 458067,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/108212?tab=files&file_id=458067"
+   }
+  },
+  {
+   "archive": "Weapons Armor Clothing and Clutter Fixes-18994-2-11-4-1779928314.7z",
+   "size": 116909376,
+   "md5": "9ddfe6cb6069ce20aa90de2a6ecf3cc7",
+   "mod": "waccf",
+   "mo2_name": "Weapons Armor Clothing and Clutter Fixes",
+   "enabled": true,
+   "nexus": {
+    "mod": 18994,
+    "file": 756901,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/18994?tab=files&file_id=756901"
+   }
+  },
+  {
+   "archive": "Rare Curios and WACCF Patch-162816-1-0-1761514626.7z",
+   "size": 632,
+   "md5": "1d26ff0a3ece3012b6e0ff04a2c7a3e1",
+   "mod": "rare-curios-waccf-patch",
+   "mo2_name": "Rare Curios and WACCF Patch",
+   "enabled": true,
+   "nexus": {
+    "mod": 162816,
+    "file": 680763,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/162816?tab=files&file_id=680763"
+   }
+  },
+  {
+   "archive": "Armor Variants Expansion-34100-2-0-1589724219.zip",
+   "size": 21567590,
+   "md5": "69526ced6c90793e200892f17bef07d0",
+   "mod": "ave",
+   "mo2_name": "Armor Variants Expansion",
+   "enabled": true,
+   "nexus": {
+    "mod": 34100,
+    "file": 140458,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/34100?tab=files&file_id=140458"
+   }
+  },
+  {
+   "archive": "Armor Variants Expansion - Atronach Forge Addon-34100-2-5-2-1637624371.7z",
+   "size": 560,
+   "md5": "193733582c473f6e2b0c0080b8cf6d40",
+   "mod": "ave",
+   "mo2_name": "Armor Variants Expansion",
+   "enabled": true,
+   "nexus": {
+    "mod": 34100,
+    "file": 243576,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/34100?tab=files&file_id=243576"
+   }
+  },
+  {
+   "archive": "AVE-Hide normal fix-34100-2-1-1612912474.zip",
+   "size": 688440,
+   "md5": "1b7545a7b8306076ecdff21e53b0d3eb",
+   "mod": "ave",
+   "mo2_name": "Armor Variants Expansion",
+   "enabled": true,
+   "nexus": {
+    "mod": 34100,
+    "file": 185026,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/34100?tab=files&file_id=185026"
+   }
+  },
+  {
+   "archive": "Heavy Armory FOMOD Installer 6308 6.4.2 2026-11-16T11-17Z XnIqaSnE0.7z",
+   "size": 149405680,
+   "md5": "a97595a08b3dc0bc323a6f465596504e",
+   "mod": "heavy-armory",
+   "mo2_name": "Heavy Armory - New Weapons",
+   "enabled": true,
+   "nexus": {
+    "mod": 6308,
+    "file": 839777,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6308?tab=files&file_id=839777"
+   }
+  },
+  {
+   "archive": "Immersive Armors 8.1 SSE Test-3479-8-1.7z",
+   "size": 1093036414,
+   "md5": "e2cce09e448b5bb1c295c3c98fd036b5",
+   "mod": "immersive-armors-iarr",
+   "mo2_name": "Immersive Armors",
+   "enabled": true,
+   "nexus": {
+    "mod": 3479,
+    "file": 5924,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/3479?tab=files&file_id=5924"
+   }
+  },
+  {
+   "archive": "Zim's Immersive Artifacts V1.7.4-9138-V1-7-4-1660487328.rar",
+   "size": 41057058,
+   "md5": "bd6272e977977350f239ce81f4f85f0e",
+   "mod": "zia",
+   "mo2_name": "Zim's Immersive Artifacts",
+   "enabled": true,
+   "nexus": {
+    "mod": 9138,
+    "file": 307456,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/9138?tab=files&file_id=307456"
+   }
+  },
+  {
+   "archive": "Open World Loot-49681-2-8-1776686146.zip",
+   "size": 99289,
+   "md5": "d96fd8e63a72edd28b5734de36cc7c2a",
+   "mod": "owl",
+   "mo2_name": "Open World Loot",
+   "enabled": true,
+   "nexus": {
+    "mod": 49681,
+    "file": 743907,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/49681?tab=files&file_id=743907"
+   }
+  },
+  {
+   "archive": "Open World Loot 2.X Patches 157537 1.7.1 2026-06-15T09-42Z Ae46W7Yn3.7z",
+   "size": 61412,
+   "md5": "970a49ea5a8d5c5d052d543829f38234",
+   "mod": "owl-2x-patches",
+   "mo2_name": "Open World Loot 2.x Patches",
+   "enabled": true,
+   "nexus": {
+    "mod": 157537,
+    "file": 763688,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/157537?tab=files&file_id=763688"
+   }
+  },
+  {
+   "archive": "OWL - Pre-Bash Delevelers 157537 1.7 2026-06-14T17-09Z MWx0rvpdK.7z",
+   "size": 7839,
+   "md5": "f4751348593ec5272a4f2bfdc631af6c",
+   "mod": "owl-2x-patches",
+   "mo2_name": "Open World Loot 2.x Patches",
+   "enabled": true,
+   "nexus": {
+    "mod": 157537,
+    "file": 763900,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/157537?tab=files&file_id=763900"
+   }
+  },
+  {
+   "archive": "Patch - Armor Variants Expansion-49681-1-3-1-1635563515.7z",
+   "size": 6064,
+   "md5": "c0a129d5efc40fde6eabc43bcbc717c6",
+   "mod": "owl-ave-patch",
+   "mo2_name": "Open World Loot - AVE Patch",
+   "enabled": true,
+   "nexus": {
+    "mod": 49681,
+    "file": 237868,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/49681?tab=files&file_id=237868"
+   }
+  },
+  {
+   "archive": "Immersive Weapons-16788-2.7z",
+   "size": 451429839,
+   "md5": "ffbe922155c6cdf4b6b8ce5b15c625f0",
+   "mod": "immersive-weapons",
+   "mo2_name": "Immersive Weapons",
+   "enabled": false,
+   "nexus": {
+    "mod": 16788,
+    "file": 52498,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16788?tab=files&file_id=52498"
+   }
+  },
+  {
+   "archive": "SWE - Full Leveled List Intergation 1.4-32500-1-4-1605342636.7z",
+   "size": 119688,
+   "md5": "7dfa5f002b0355bfc4f1a8191c43525e",
+   "mod": "skyrim-weapons-expansion",
+   "mo2_name": "Skyrim Weapons Expansion",
+   "enabled": false,
+   "nexus": {
+    "mod": 32500,
+    "file": 170022,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32500?tab=files&file_id=170022"
+   }
+  },
+  {
+   "archive": "Lock Related Loot-11342-1-2.rar",
+   "size": 5979,
+   "md5": "920d2efb8f51a854427b8498dfebc94d",
+   "mod": "lock-related-loot",
+   "mo2_name": "Lock Related Loot",
+   "enabled": false,
+   "nexus": {
+    "mod": 11342,
+    "file": 32126,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11342?tab=files&file_id=32126"
+   }
+  },
+  {
+   "archive": "Rich Skyrim Merchants-1772-2-0.rar",
+   "size": 108940,
+   "md5": "38c615c1a0a8ca2daef8475237083583",
+   "mod": "rich-skyrim-merchants",
+   "mo2_name": "Rich Skyrim Merchants",
+   "enabled": false,
+   "nexus": {
+    "mod": 1772,
+    "file": 29328,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1772?tab=files&file_id=29328"
+   }
+  },
+  {
+   "archive": "Immersive Citizens - AI Overhaul-173-0-4-0-2-1655813855.7z",
+   "size": 1864732,
+   "md5": "6471f0a0676459e51b3be539d3bafc62",
+   "mod": "immersive-citizens",
+   "mo2_name": "Immersive Citizens - AI Overhaul",
+   "enabled": true,
+   "nexus": {
+    "mod": 173,
+    "file": 292849,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/173?tab=files&file_id=292849"
+   }
+  },
+  {
+   "archive": "FonixData File Mod Manager Install-40971-1-0-1601510699.7z",
+   "size": 3729290,
+   "md5": "037da051ba9646c61f4afa54c42713bf",
+   "mod": "fonixdata",
+   "mo2_name": "FonixData Lip Sync Fix",
+   "enabled": true,
+   "nexus": {
+    "mod": 40971,
+    "file": 163332,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/40971?tab=files&file_id=163332"
+   }
+  },
+  {
+   "archive": "World Encounter Hostility Fix -Performance Version-91403-0-4-1686275909.7z",
+   "size": 7524,
+   "md5": "61e8d3b1317149127ecfc84688ab441f",
+   "mod": "world-encounter-hostility-fix",
+   "mo2_name": "World Encounter Hostility Fix - Performance",
+   "enabled": false,
+   "nexus": {
+    "mod": 91403,
+    "file": 396164,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/91403?tab=files&file_id=396164"
+   }
+  },
+  {
+   "archive": "Mantella-98631-0-14-1777401380.zip",
+   "size": 4346072645,
+   "md5": "5542224427bc299ae3a9e523209efebc",
+   "mod": "mantella",
+   "mo2_name": "Mantella",
+   "enabled": true,
+   "nexus": {
+    "mod": 98631,
+    "file": 746801,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/98631?tab=files&file_id=746801"
+   }
+  },
+  {
+   "archive": "The Forgotten City-1179-1-8.zip",
+   "size": 113963051,
+   "md5": "d1aef1a42e3dff760d0b0ab0103df0a0",
+   "mod": "forgotten-city",
+   "mo2_name": "The Forgotten City",
+   "enabled": false,
+   "nexus": {
+    "mod": 1179,
+    "file": 32847,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1179?tab=files&file_id=32847"
+   }
+  },
+  {
+   "archive": "The Forgotten City Music Bug Fixer - Version 2.2 (esl flagged)-54019-2-2-1629298590.zip",
+   "size": 3735,
+   "md5": "4281f814f8119eec238af5a1f148cab5",
+   "mod": "fc-music-fixer",
+   "mo2_name": "Forgotten City Music Fixer",
+   "enabled": false,
+   "nexus": {
+    "mod": 54019,
+    "file": 222082,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/54019?tab=files&file_id=222082"
+   }
+  },
+  {
+   "archive": "The Forgotten City decree Music Spell Fix-64730-1-0-1646864520.7z",
+   "size": 1606,
+   "md5": "d0d6d91a52734bba2489a8ba27a5df48",
+   "mod": "fc-decree-music-fix",
+   "mo2_name": "Forgotten City - Decree Spell Music Fix",
+   "enabled": false,
+   "nexus": {
+    "mod": 64730,
+    "file": 269113,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/64730?tab=files&file_id=269113"
+   }
+  },
+  {
+   "archive": "ForgottenCity Azurite3 Patch Plugin 195589 1 2026-10-16T17-42Z kATsMWLxZ.7z",
+   "size": 3569,
+   "md5": "3597c1649faad5320ea198d63014f55d",
+   "mod": "fc-azurite-patch",
+   "mo2_name": "Forgotten City - Azurite Weathers 3 Patch",
+   "enabled": false,
+   "nexus": {
+    "mod": 195589,
+    "file": 821240,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/195589?tab=files&file_id=821240"
+   }
+  },
+  {
+   "archive": "Alternate Perspective-50307-4-1-0-1765368778.zip",
+   "size": 4880836,
+   "md5": "4bcc31bb6c818e186f75a80ffa7485d5",
+   "mod": "alternate-perspective",
+   "mo2_name": "Alternate Perspective",
+   "enabled": true,
+   "nexus": {
+    "mod": 50307,
+    "file": 696437,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50307?tab=files&file_id=696437"
+   }
+  },
+  {
+   "archive": "Alternate Perspective Reborn - Sovngarde Edition-157405-1-4-1771908899.7z",
+   "size": 13644,
+   "md5": "854d5c428cc5d2304e9b2e20eb9e8fab",
+   "mod": "ap-reborn",
+   "mo2_name": "Alternate Perspective Reborn - Sovngarde Edition",
+   "enabled": false,
+   "nexus": {
+    "mod": 157405,
+    "file": 725144,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/157405?tab=files&file_id=725144"
+   }
+  },
+  {
+   "archive": "BodySlide and Outfit Studio - v6.2.0 201 6.2.0 2026-11-21T21-35Z xDLPwUPQK.7z",
+   "size": 14822105,
+   "md5": "60d26505598e362a90b56adf388333f9",
+   "mod": "bodyslide",
+   "mo2_name": "BodySlide and Outfit Studio",
+   "enabled": true,
+   "nexus": {
+    "mod": 201,
+    "file": 842905,
+    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/201?tab=files&file_id=842905"
+   }
+  }
+ ]
+}

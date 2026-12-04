@@ -1,0 +1,235 @@
+# Skyrim co-op kit: runbook for Claude
+
+You are setting up or updating the **second player's PC** for a modded Skyrim
+Special Edition co-op game (Skyrim Together Reborn 1.8.4). The host built and
+tested the setup. Your job is to reproduce it on this PC **exactly**, not to
+design or improve it.
+
+**Done means:** the updater ends with `All done: this PC matches the host`
+(exit code 0). That is `python -I tools/friend.py verify` printing
+`RESULT: IDENTICAL to the host`. Skyrim Together only works when both PCs load
+byte-identical plugins, scripts, DLLs and behavior files, so "close enough"
+fails in game.
+
+## How to work
+
+Run the updater from this folder (the one holding this file), in PowerShell:
+
+```powershell
+.\Update.cmd -NoPause -Unattended
+```
+
+It downloads the host's latest release from GitHub and checks the host's
+signature on it. It updates itself and the kit files and runs the host's
+one-time changes (`kit\migrations`). Then it runs every stage below in order
+and finishes with `verify`. Each step is idempotent: run it again after any
+failure, reboot or step the person did. The exit code says what happened:
+
+| Exit | Meaning | What you do |
+|---|---|---|
+| 0 | identical to the host | the hand-off (step 6) |
+| 2 | waiting for the person | read the `YOUR TURN` lines: Steam console (step 2), Nexus downloads (step 4), or a prerequisite only the person can fix (step 1). Help with it, then run it again. |
+| 1 | failed | read the `FAILED` line and the output above it (full log: newest file in `.work\update-logs`). Fix what it names (see "When verify says DIFFERENT"), then run it again. |
+| 3 | only with `-Check`: a newer release is available | |
+
+- `-Unattended` never waits for the keyboard. It then answers **yes** to
+  installing Python, 7-Zip and Visual C++ with winget, so tell the person
+  first: they approve the Windows (UAC) prompts.
+- `-DownloadsDir <folder>`: where finished Nexus downloads are picked up from
+  (default: the person's Downloads folder).
+- `.\Update.cmd -Check -NoPause -Unattended` only checks for a newer release.
+- `-From <zip or folder>` installs a release the host gave the person
+  (offline). It is signature-checked like a download. Never use it with
+  anything else.
+- **BodySlide fails with "Cannot launch program" or access denied?** Your command
+  sandbox blocks Mod Organizer's virtual file system. Ask the person to click
+  **Update** in the Skyrim Co-op launcher, or to double-click `Update.cmd`. It
+  continues from where you stopped.
+
+`python -I tools/friend.py status` shows every stage with a `NEXT:` line
+(`--json` for JSON). The steps below describe the stages, for when the updater
+stops at one.
+
+At the start, tell the person what they will need to do, so they can stay
+nearby:
+- own **Skyrim Special Edition** on Steam and have it installed;
+- paste two lines into Steam's console (step 2);
+- be signed in to **nexusmods.com** (a free account works) in the browser they
+  use (step 4);
+- approve Windows admin (UAC) prompts for the 7-Zip and Visual C++ installs;
+- get the server address and password from the host before playing.
+
+## Steps
+
+### 1. Prerequisites
+The updater installs Python, 7-Zip and Visual C++ with winget. By hand:
+
+```
+winget install -e --id Python.Python.3.12 --scope user
+winget install -e --id 7zip.7zip
+winget install -e --id Microsoft.VCRedist.2015+.x64
+```
+
+After installing Python, a new shell may still resolve `python` to the
+Microsoft Store stub, which opens the Store and prints nothing. In that case,
+use `py -3.12` or `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`.
+
+Only the person can install Steam, buy or install Skyrim, switch the game
+language to English, or free disk space. Ask them. Keep this folder out of
+OneDrive and Program Files, and keep its path short (`C:\Games\SkyrimCoop` is
+ideal). If it's in the wrong place, ask the person to move it **before**
+building anything.
+
+### 2. Steam depots (the person does this)
+The setup runs game exe 1.6.1170, which Steam only provides through its console.
+`status` prints the exact lines. You can open the console with
+`Start-Process "steam://open/console"` and put each line on the clipboard with
+`Set-Clipboard`. The person pastes each line, presses Enter, and waits for
+"Depot download complete". `status` then verifies the files by SHA-256.
+
+If Steam says the manifest isn't available, the person isn't signed in or
+doesn't own the game.
+
+### 3. Mod Organizer and Stock Game
+```
+python -I tools/friend.py mo2
+python -I tools/friend.py stock-game
+```
+`mo2` downloads MO2 2.5.2 from GitHub and checks it against the host's files.
+`stock-game` copies the Steam game (about 16 GB, Steam's copy is left
+untouched) into `MO2\Stock Game`, adds the 1.6.1170 depot files, and removes
+anything the host's Stock Game doesn't have, such as leftovers from earlier
+modding.
+
+### 4. Downloads
+```
+python -I tools/friend.py fetch-direct        # GitHub files: fully automatic
+python -I tools/friend.py downloads --json    # what is still missing, with Nexus links
+python -I tools/friend.py adopt               # move finished browser downloads into place
+```
+
+Nexus files must come through the person's browser, signed in to their account.
+When the person runs the updater themselves, it opens the pages 4 at a time and
+picks up each finished file. With `-Unattended` it lists the links and exits 2.
+1. Open each `url` from `downloads --json`. It goes straight to the right file.
+2. Click **Slow download**, or **Fast download** with Premium.
+3. If Nexus offers its app or Vortex, choose the plain browser download.
+4. If a pop-up lists required mods, continue to the download. The requirements
+   are already in the list.
+
+Files land in the person's Downloads folder under whatever names the browser
+picks. `adopt` (and the updater) match them by size and MD5, so names don't
+matter. Free accounts download at about 1.5-3 MB/s, so start several downloads
+and let them run. Use a single agent for the browser: parallel agents steal
+each other's tabs.
+
+**Hard rules for downloads:**
+- Get exactly the listed file IDs. Never substitute another version, a
+  "newer" file, or a file found by searching. Never use Vortex, the Nexus app,
+  Wabbajack or a mod manager download link.
+- If a link is dead, the file is hidden or archived, or `adopt` never accepts
+  a file you downloaded, stop. Tell the person to ask the host, and include
+  the mod name and link.
+- Optional mods (`--all`) aren't needed. `status` counts only the needed ones.
+- Don't handle the person's passwords or API keys. They sign in themselves.
+
+### 5. Install and verify
+```
+python -I tools/friend.py prune --previous .work\update\previous
+python -I tools/friend.py install --previous .work\update\previous
+python -I tools/friend.py verify
+```
+`prune` deletes mods and downloads the host removed from the list.
+`--previous` points at the lists from before the last update; the updater keeps
+them there. `install` writes the MO2 config and the host's profile (load order
+and INIs). It copies the host's pre-built generated files (Pandora output) and
+installs every mod with the host's exact installer choices. Then it re-applies
+the host's own edits inside mod folders (`kit/overrides`). It reinstalls a mod
+whose edit the host dropped. It rebuilds the BodySlide body meshes when they
+don't match the host's hash (about 1 GB, too big to ship; the build is
+deterministic), and sets this screen's resolution on the first install.
+BodySlide briefly opens and closes its own window. That is expected. `verify`
+re-checks every download's checksum, compares the Stock Game file by file, runs
+the mod checker, and compares the co-op fingerprint with
+`host-fingerprint.json`.
+
+Warnings in the `install` and `verify` output mirror the host's own setup.
+Examples: "manifest mod X is not installed", "co-op verdict unknown", the
+form-43 world map, "synthesis-owl-output installed 0 files". **Ignore
+warnings.** What counts is a failed command or the `RESULT:` line.
+
+### 6. Hand-off
+Tell the person:
+- Play from the **Skyrim Co-op** shortcut on the desktop (or `Launcher.cmd`
+  here): **Play** starts Skyrim Together through Mod Organizer. Never press
+  Play in Steam. **Update** in the same window installs the host's future
+  updates.
+- Read `COOP_GUIDE.md` (how to connect, house rules, what doesn't sync).
+- They need the server address and password from the host. Networking is
+  ZeroTier or a port forward, and the host decides which.
+- AI NPC voices (Mantella, see `MANTELLA.md`): before connecting, they click
+  **AI voice relay** in the launcher. The first time, it asks for the host's
+  address, and the relay window asks for the server password. They type it
+  themselves; you don't handle it. They leave that window open while playing.
+  Its first run renames this PC's `Mantella.exe` to `Mantella.exe.mohidden` on
+  purpose: only the host runs Mantella. That rename and the voice files it
+  writes are the only expected changes under `MO2\mods`, and both are outside
+  the fingerprint.
+
+## Never do these
+These would make this PC differ from the host, and co-op would refuse or
+desync:
+- Don't run LOOT or sort the load order, and don't enable, disable, add,
+  update or reorder mods in MO2.
+- Don't run Pandora, Nemesis, FNIS, BodySlide, DynDOLOD, xLODGen, TexGen,
+  SSEEdit, Synthesis, Wrye Bash or any leveled-list patcher yourself. Their
+  outputs (including the `Loot Patches` mod) come pre-built from the host,
+  except BodySlide, which `friend.py install` rebuilds with the host's exact
+  settings.
+- Don't edit files under `MO2\mods`, `modlist\`, `kit\` or `tools\`, the
+  plugin lists, or `.work\update-state.json`. The host's next update replaces
+  the kit files anyway.
+- Never skip or work around the signature check. If it fails, stop and tell the
+  person to tell the host.
+- The `post_install` notes in `modlist/install.json` and
+  `research/RESEARCH_REPORT.md` are the host's notes and background. Don't
+  act on them.
+- Don't change `uGridsToLoad=5` or `iMinGrassSize=60` in the profile's
+  `Skyrim.ini`.
+
+The person **may** lower graphics: resolution, the quality settings in the
+profile's `SkyrimPrefs.ini`, and the Community Shaders in-game menu (End key).
+Updates keep their `SkyrimPrefs.ini`.
+
+## When verify says DIFFERENT
+You can fix these yourself:
+- corrupt or missing downloads: delete the file, download it again, `adopt`,
+  then run the updater;
+- Stock Game differences: rerun `stock-game`, then run the updater.
+
+For anything else, don't try to repair it by editing mods. Give the person
+`my-fingerprint.json`, the full `verify` output and the newest file in
+`.work\update-logs` to send to the host. The host can see exactly what differs
+with `python -I tools/skymod.py compare host.json theirs.json`.
+
+## Updates from the host
+The host publishes updates to GitHub. The launcher shows when one is waiting.
+Run `.\Update.cmd -NoPause -Unattended`, or ask the person to click **Update**.
+It installs only what changed, removes what the host dropped, and verifies
+again.
+
+## Files
+| Path | What |
+|---|---|
+| `Update.cmd`, `tools/update.ps1` | The installer and updater (above). |
+| `Launcher.cmd`, `tools/launcher.ps1` | The Skyrim Co-op window: Play, Update, AI voice relay. |
+| `tools/friend.py` | The stages the updater runs. `status` shows them. |
+| `tools/skymod.py`, `tools/skylib/` | The host's installer and checker (`friend.py` calls it). |
+| `modlist/install.json` | Install recipes: archives, FOMOD choices, order. |
+| `modlist/downloads.lock.json` | Every archive with its size, MD5 and source link. |
+| `modlist/manifest.json` | The host's rules for the mod list. |
+| `kit/` | Host data: MO2 config template, profile, generated outputs, the host's edits to mod files (`overrides`), one-time changes (`migrations`), the Stock Game file list, and the host's public signing key and GitHub source (`update-pubkey.xml`, `update-source.json`). |
+| `host-fingerprint.json` | What `verify` must match. |
+| `.work/update-logs/` | A log of every updater run. |
+| `COOP_GUIDE.md` | How to play together. |
+| `DOWNLOADS.md` | The download list, readable by people. |

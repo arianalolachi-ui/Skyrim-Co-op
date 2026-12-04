@@ -1,0 +1,73 @@
+# This file is used by Skyrim to keep track of your downloaded content.
+# Please do not modify this file.
+*unofficial skyrim special edition patch.esp
+*True Light.esp
+*MajesticMountains_Landscape.esm
+*MajesticMountains_Moss.esp
+*ATLM.esp
+*Expressive Facegen Morphs.esl
+*TrueHUD.esl
+*SCSI-ACTbfco-Main.esp
+*SkyUI_SE.esp
+*SMIM-SE-Merged-All.esp
+*SkyrimTogether.esp
+*SkyrimTogetherQuestPatches.esp
+*MCMHelper.esp
+*UIExtensions.esp
+*BetterThirdPersonSelection.esp
+*weapons armor clothing & clutter fixes.esp
+*Open World Loot.esp
+*AVExpansion.esp
+*Open World Loot - AVExpansion Patch.esp
+*Hothtrooper44_ArmorCompilation.esp
+*MajesticMountains.esp
+*Cathedral Landscapes.esp
+*Window Shadows Ultimate.esp
+*CS Light.esp
+*Window Shadows Ultimate Supplement.esp
+*True Light - WSU patch.esp
+*True Light Exteriors.esp
+*True Light - USSEP Patch.esp
+*Azurite Weathers III.esp
+*Azurite Weathers III - Darker Nights.esp
+*IcePenguinWorldMap.esp
+*RaceMenu.esp
+*RaceMenuPlugin.esp
+*CBBE.esp
+*RaceMenuMorphsCBBE.esp
+*HIMBO.esp
+*RaceMenuMorphsHIMBO.esp
+*KS Hairdo's.esp
+*TheEyesOfBeauty.esp
+*Brows.esp
+*TrueDirectionalMovement.esp
+*scar-adxp-patch.esp
+*Precision.esp
+*SimpleTimedBlock.esp
+*EVE - KillMove Fixes.esp
+*Odin - Skyrim Magic Overhaul.esp
+*Open World Loot - WACCF.esp
+*PrvtI_HeavyArmory.esp
+*ZIA_Complete Pack.esp
+*Apocalypse - Magic of Skyrim.esp
+*Elemental Destruction Magic Redux.esp
+*Rare Curios + WACCF Patch.esp
+*Armor Variants Expansion - Atronach Forge Addon.esp
+*PrvtI_HeavyArmory_WACCF_Patch.esp
+*PrvtI_HeavyArmory_USSEP_Patch.esp
+*Hothtrooper44_Armor_Ecksstra.esp
+*Open World Loot - Heavy Armory.esp
+Prvti HA WACCF - Delev.esp
+*Mantella.esp
+*Immersive Citizens - AI Overhaul.esp
+*Ordinator - Perks of Skyrim.esp
+*Apocalypse - Ordinator Compatibility Patch.esp
+*Odin - Ordinator Compatibility Patch.esp
+*ElementalDestructionReduxOrdinatorPatch.esp
+*SpellsShoutsPerks_No_TimeSlow_Ordinator.esp
+*AlternatePerspective.esp
+*TL - Alternate Perspective Patch.esp
+*Water for ENB (Shades of Skyrim).esp
+*WACCF_BashedPatchLvlListFix.esp
+*LeveledListResolver.esp
+*OpenWorldLootPatch.esp

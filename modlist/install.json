@@ -1,0 +1,3503 @@
+{
+  "comment": "Install recipes, in MO2 left-pane priority order (first = lowest priority). Built by: python -I tools/skymod.py build",
+  "implicit_plugins": [
+    "ccBGSSSE001-Fish.esm",
+    "ccQDRSSE001-SurvivalMode.esl",
+    "ccBGSSSE037-Curios.esl",
+    "ccBGSSSE025-AdvDSGS.esm",
+    "_ResourcePack.esl"
+  ],
+  "mods": [
+    {
+      "separator": "Foundation"
+    },
+    {
+      "id": "skse",
+      "mo2_name": "SKSE64 Scripts",
+      "version": "2.2.8",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/30379",
+      "archives": [
+        {
+          "file": "Skyrim Script Extender (SKSE64) Steam 30379 2.2.8 2026-08-20T08-07Z s6Og0dF9H.7z",
+          "subdir": "skse64_2_02_08/Data"
+        },
+        {
+          "file": "Skyrim Script Extender (SKSE64) Steam 30379 2.2.8 2026-08-20T08-07Z s6Og0dF9H.7z",
+          "target": "game_root",
+          "subdir": "skse64_2_02_08",
+          "include": [
+            "skse64_1_6_1170.dll",
+            "skse64_loader.exe"
+          ]
+        }
+      ],
+      "nexus": {
+        "mod": 30379,
+        "file": 792256
+      }
+    },
+    {
+      "id": "skyrim-together-reborn",
+      "mo2_name": "Skyrim Together Reborn",
+      "version": "1.8.4 (sse1.6.1170)",
+      "url": "https://github.com/tiltedphoques/TiltedEvolution",
+      "archives": [
+        {
+          "file": "SkyrimTogether-1.8.4-windows-x64-sse1.6.1170.zip",
+          "exclude": [
+            "scripts/source/*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "address-library",
+      "mo2_name": "Address Library for SKSE Plugins",
+      "version": "13 (All in One 1.7.104.0, includes 1.6.1170)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32444",
+      "nexus": {
+        "mod": 32444,
+        "file": 795954
+      },
+      "archives": [
+        {
+          "file": "Address Library All in One (1.7.104.0) v13 32444 13 2026-08-27T15-29Z Ae46W7Fw2.zip"
+        }
+      ]
+    },
+    {
+      "id": "engine-fixes",
+      "mo2_name": "SSE Engine Fixes",
+      "version": "7.0.20 main + Preloader v7",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17230",
+      "nexus": {
+        "mod": 17230,
+        "file": 725753
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 50,
+      "archives": [
+        {
+          "file": "Engine Fixes - Main File-17230-7-0-20-1772078239.7z",
+          "fomod": {
+            "DLL": [
+              "SSE v1.6.1170 (\"Anniversary Edition\")"
+            ]
+          }
+        },
+        {
+          "file": "Engine Fixes - SKSE64 Preloader-17230-7-1771936758.7z",
+          "target": "game_root",
+          "include": [
+            "d3dx9_42.dll"
+          ]
+        }
+      ],
+      "post_install": "In SKSE/Plugins/EngineFixes.toml (EF7 key names, no Hungarian prefixes), set RegularQuicksaves = true and SaveGameMaxSize = true. Set MemoryManager = true only because Skyrim Souls RE asks for it, and only after a 2-player STR test; revert to false if unstable. Ship the same TOML to both PCs. In the Stock Game root, delete any leftover tbb.dll and tbbmalloc.dll. Include d3dx9_42.dll in the Wabbajack Stock Game."
+    },
+    {
+      "id": "po3-tweaks",
+      "mo2_name": "powerofthree's Tweaks",
+      "version": "1.18.0 (fallback 1.17.1)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/51073",
+      "nexus": {
+        "mod": 51073,
+        "file": 839485
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 60,
+      "archives": [
+        {
+          "file": "powerofthree's Tweaks 51073 1.18.0 2026-11-15T21-52Z UK35XqKaq.7z",
+          "fomod": {
+            "DLL": [
+              "SSE/AE v1.6.1170 (\"Anniversary/Special Edition\")"
+            ]
+          }
+        }
+      ],
+      "post_install": "In SKSE/Plugins/po3_Tweaks.ini, keep the Load EditorIDs tweak ENABLED (the default). FormList Manipulator and Heavy Armory need it, even with Native EditorID Fix installed. Leave the wait/sleep tweaks off."
+    },
+    {
+      "id": "po3-papyrus-extender",
+      "mo2_name": "powerofthree's Papyrus Extender",
+      "version": "6.5.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/22854",
+      "nexus": {
+        "mod": 22854,
+        "file": 800720
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 70,
+      "archives": [
+        {
+          "file": "Papyrus Extender 22854 6.5.2 2026-09-05T12-53Z Sx9oEwOl7.7z",
+          "fomod": {
+            "DLL": [
+              "SSE/AE v1.6.1170 (\"Anniversary/Special Edition\")"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "papyrusutil",
+      "mo2_name": "PapyrusUtil AE SE",
+      "version": "4.6",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/13048",
+      "nexus": {
+        "mod": 13048,
+        "file": 462773
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 80,
+      "archives": [
+        {
+          "file": "PapyrusUtil AE SE - Scripting Utility Functions-13048-4-6-1705639805.zip"
+        }
+      ]
+    },
+    {
+      "id": "jcontainers",
+      "mo2_name": "JContainers SE",
+      "version": "4.3.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16495",
+      "nexus": {
+        "mod": 16495,
+        "file": 813180
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 90,
+      "archives": [
+        {
+          "file": "JContainers SE 16495 4.3.3 2026-10-01T17-03Z kATsMWGJR.7z"
+        }
+      ]
+    },
+    {
+      "id": "consoleutil-extended",
+      "mo2_name": "ConsoleUtil Extended",
+      "version": "1.1.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133569",
+      "nexus": {
+        "mod": 133569,
+        "file": 806726
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 100,
+      "archives": [
+        {
+          "file": "ConsoleUtil Extended 133569 1.1.1 2026-09-17T18-07Z 4t2yDcWez.7z"
+        }
+      ],
+      "post_install": "Install exactly ONE ConsoleUtil: disable or remove any other ConsoleUtil variant, such as ConsoleUtilSSE NG."
+    },
+    {
+      "id": "spid",
+      "mo2_name": "Spell Perk Item Distributor",
+      "version": "7.3.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/36869",
+      "nexus": {
+        "mod": 36869,
+        "file": 795621
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 110,
+      "archives": [
+        {
+          "file": "Spell Perk Item Distributor 36869 7.3.3 2026-08-26T21-53Z rvwm2B1Z2.7z"
+        }
+      ],
+      "post_install": "Framework only: do NOT add NPC spell-distribution configs (PME SPID, Mysticism spells for NPCs, IARR SPID add-on, Better Spell Book Distribution)."
+    },
+    {
+      "id": "kid",
+      "mo2_name": "Keyword Item Distributor",
+      "version": "4.1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/55728",
+      "nexus": {
+        "mod": 55728,
+        "file": 794743
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 120,
+      "archives": [
+        {
+          "file": "Keyword Item Distributor (SE AE) 55728 4.1.0 2026-08-25T01-04Z 587RqTfrf.7z",
+          "fomod": {
+            "DLL": [
+              "SSE/AE v1.6.1170 (\"Anniversary/Special Edition\")"
+            ]
+          }
+        }
+      ],
+      "post_install": "Avoid chance-based _KID.ini entries, which would differ between co-op PCs."
+    },
+    {
+      "id": "bos",
+      "mo2_name": "Base Object Swapper",
+      "version": "3.5.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/60805",
+      "nexus": {
+        "mod": 60805,
+        "file": 794962
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 130,
+      "archives": [
+        {
+          "file": "Base Object Swapper 60805 3.5.0 2026-08-25T12-33Z Ae46W7Fxr.7z",
+          "fomod": {
+            "DLL": [
+              "SSE/AE v1.6.1170 (\"Anniversary/Special Edition\")"
+            ]
+          }
+        }
+      ],
+      "post_install": "Keep all _SWAP.ini files identical on both PCs, with no random swaps of interactable objects."
+    },
+    {
+      "id": "flm",
+      "mo2_name": "FormList Manipulator",
+      "version": "1.8.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/74037",
+      "nexus": {
+        "mod": 74037,
+        "file": 546948
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 140,
+      "archives": [
+        {
+          "file": "FormList Manipulator - FLM-74037-1-8-1-1727507011.zip"
+        }
+      ],
+      "post_install": "Requires the po3 Tweaks 'Load EditorIDs' tweak to stay ON."
+    },
+    {
+      "id": "skyui",
+      "mo2_name": "SkyUI",
+      "version": "6.11",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12604",
+      "nexus": {
+        "mod": 12604,
+        "file": 749043
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 150,
+      "archives": [
+        {
+          "file": "SkyUI-12604-6-11-1778020881.zip"
+        }
+      ],
+      "post_install": "Do NOT install the legacy SkyUI fix mods (Flashing Savegames, Difficulty Persistence, Ghost Item, Quest Journal, 3D Item Offset, Survival Integration, Weapon Damage Display, Wider MCM). Their fixes are built into 6.11."
+    },
+    {
+      "id": "mcm-helper",
+      "mo2_name": "MCM Helper",
+      "version": "1.6.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/53000",
+      "nexus": {
+        "mod": 53000,
+        "file": 746161
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 160,
+      "archives": [
+        {
+          "file": "MCM Helper-53000-1-6-2-1777219181.7z",
+          "fomod": {
+            "Game Version": [
+              "Skyrim Special Edition"
+            ],
+            "Plugin": [
+              "ESL"
+            ],
+            "Resources": [
+              "BSA"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "uiextensions",
+      "mo2_name": "UIExtensions",
+      "version": "latest",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17561",
+      "nexus": {
+        "mod": 17561,
+        "file": 55628
+      },
+      "tier": "optional",
+      "enabled": true,
+      "install_order": 170,
+      "archives": [
+        {
+          "file": "UIExtensions v1-2-0-17561-1-2-0.7z"
+        }
+      ]
+    },
+    {
+      "id": "native-editorid-fix",
+      "mo2_name": "Native EditorID Fix",
+      "version": "1.2.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/85260",
+      "nexus": {
+        "mod": 85260,
+        "file": 808241
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 180,
+      "archives": [
+        {
+          "file": "Native EditorID Fix 85260 1.2.3 2026-09-20T12-57Z uhRBKsDf9.7z"
+        }
+      ],
+      "post_install": "Never turn off the po3 Tweaks 'Load EditorIDs' tweak because this mod is installed."
+    },
+    {
+      "id": "crash-logger",
+      "mo2_name": "Crash Logger SSE AE VR",
+      "version": "1.27.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/59818",
+      "nexus": {
+        "mod": 59818,
+        "file": 825684
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 190,
+      "archives": [
+        {
+          "file": "CrashLogger 59818 1.27.0 2026-10-25T06-21Z 31i7IoqRd.7z"
+        },
+        {
+          "file": "Skyrim PDBs 59818 2026.10.24 2026-10-24T08-56Z Ks18n0kP4.7z",
+          "fomod": {
+            "Symbol file for your installed Skyrim version": [
+              "SkyrimSE 1.6.1170.0"
+            ]
+          }
+        }
+      ],
+      "post_install": "This is the only crash logger (no Trainwreck). Install it on both PCs; its config may differ per PC. Logs go to Documents\\My Games\\Skyrim Special Edition\\SKSE."
+    },
+    {
+      "id": "bug-fixes-sse",
+      "mo2_name": "Bug Fixes SSE",
+      "version": "10 (1.6.629+ file)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/33261",
+      "nexus": {
+        "mod": 33261,
+        "file": 368384
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 200,
+      "archives": [
+        {
+          "file": "Bug Fixes SSE - Anniversary Edition (1.6.629.0 and later)-33261-10-1678780224.7z"
+        }
+      ],
+      "post_install": "Keep the default config, with the Movement Speed fix ON: Scrambled Bugs' slope patch needs it."
+    },
+    {
+      "id": "scrambled-bugs",
+      "mo2_name": "Scrambled Bugs",
+      "version": "21 (1.6.629+ file)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/43532",
+      "nexus": {
+        "mod": 43532,
+        "file": 368378
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 210,
+      "archives": [
+        {
+          "file": "Scrambled Bugs - Anniversary Edition (1.6.629.0 and later)-43532-21-1678779028.7z"
+        }
+      ],
+      "post_install": "In SKSE/Plugins/ScrambledBugs.json, keep the defaults ('Perk Entry Points: Apply Multiple Spells' stays false, so the Ordinator patch 51965 is not installed) and set modifyArmorWeightPerkEntryPoint = false. Ship the same ScrambledBugs.json to both PCs."
+    },
+    {
+      "id": "actor-limit-fix",
+      "mo2_name": "Actor Limit Fix",
+      "version": "9 (1.6.629+ file)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32349",
+      "nexus": {
+        "mod": 32349,
+        "file": 368385
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 220,
+      "archives": [
+        {
+          "file": "Actor Limit Fix - Anniversary Edition (1.6.629.0 and later)-32349-9-1678780488.7z"
+        }
+      ]
+    },
+    {
+      "id": "papyrus-tweaks",
+      "mo2_name": "Papyrus Tweaks NG",
+      "version": "4.1.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/77779",
+      "nexus": {
+        "mod": 77779,
+        "file": 678973
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 230,
+      "archives": [
+        {
+          "file": "Papyrus Tweaks 4.1.1-77779-4-1-1-1761101872.rar"
+        }
+      ],
+      "post_install": "Keep the default INI."
+    },
+    {
+      "id": "display-tweaks",
+      "mo2_name": "SSE Display Tweaks",
+      "version": "0.5.25",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/34705",
+      "nexus": {
+        "mod": 34705,
+        "file": 797175
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 240,
+      "archives": [
+        {
+          "file": "SSE Display Tweaks 34705 0.5.25 2026-08-29T20-20Z QRde31FV2.zip"
+        }
+      ],
+      "post_install": "In the shared SKSE/Plugins/SSEDisplayTweaks.ini, set Borderless=true and BorderlessUpscale=false (Community Shaders handles upscaling). Set [HAVOK] Enabled=true on BOTH PCs. Set FreeCameraVerticalSensitivityFix=false and FreeCameraMovementSpeedFix=false, since Engine Fixes already patches these. Put each player's framerate cap in SSEDisplayTweaks_Custom.ini. Do not also set Havok FPS in BethINI."
+    },
+    {
+      "id": "skyrim-souls-re",
+      "mo2_name": "Skyrim Souls RE",
+      "version": "3.2.0 (1.6.1170 file)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/27859",
+      "nexus": {
+        "mod": 27859,
+        "file": 810395
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 250,
+      "archives": [
+        {
+          "file": "Skyrim Souls RE - Unpaused Menus 27859 3.2.0 2026-09-25T11-17Z hfH9s6crn.zip"
+        }
+      ],
+      "post_install": "Use the same SkyrimSoulsRE config on both PCs. It needs Engine Fixes MemoryManager = true; see the Engine Fixes recipe."
+    },
+    {
+      "id": "inventory-lag-fix",
+      "mo2_name": "Inventory Lag Fix",
+      "version": "1.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/199697",
+      "nexus": {
+        "mod": 199697,
+        "file": 843283
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 260,
+      "archives": [
+        {
+          "file": "Inventory Lag Fix 199697 1.2.0 2026-11-22T11-10Z GkqKVnKaC.zip"
+        }
+      ],
+      "post_install": "Keep the InventoryLagFix.ini defaults; setting bEnabled=0 turns the fix off. Test solo first."
+    },
+    {
+      "id": "inventory-refresh-fix",
+      "mo2_name": "Inventory Refresh Fix",
+      "version": "0.7.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/192814",
+      "nexus": {
+        "mod": 192814,
+        "file": 809930
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 270,
+      "archives": [
+        {
+          "file": "InventoryRefreshFix 192814 0.7.1 2026-09-24T06-44Z PuQ2UKxMr.zip"
+        }
+      ]
+    },
+    {
+      "id": "leveledlist-crash-fix",
+      "mo2_name": "LeveledList Crash Fix",
+      "version": "2.0.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/129136",
+      "nexus": {
+        "mod": 129136,
+        "file": 761293
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 280,
+      "archives": [
+        {
+          "file": "Leveled List Crash Fix-129136-2-0-0-1780951476.7z"
+        }
+      ]
+    },
+    {
+      "id": "animation-queue-fix",
+      "mo2_name": "Animation Queue Fix",
+      "version": "1.0.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/82395",
+      "nexus": {
+        "mod": 82395,
+        "file": 348271
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 290,
+      "archives": [
+        {
+          "file": "Animation Queue Fix-82395-1-0-1-1673338766.7z"
+        }
+      ]
+    },
+    {
+      "id": "btps",
+      "mo2_name": "Better Third Person Selection",
+      "version": "0.8.9",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/64339",
+      "nexus": {
+        "mod": 64339,
+        "file": 635566
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 300,
+      "archives": [
+        {
+          "file": "Better Third Person Selection (AE - SE)-64339-0-8-9-1749297418.7z"
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "mo2_name": "Inventory Interface Information Injector",
+      "version": "1.1.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/85702",
+      "nexus": {
+        "mod": 85702,
+        "file": 796498
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 310,
+      "archives": [
+        {
+          "file": "Inventory Interface Information Injector (SE) 85702 1.1.1 2026-08-28T16-24Z JrECN23ds.7z"
+        }
+      ]
+    },
+    {
+      "id": "morehud",
+      "mo2_name": "moreHUD SE",
+      "version": "5.2.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12688",
+      "nexus": {
+        "mod": 12688,
+        "file": 845200
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 320,
+      "archives": [
+        {
+          "file": "moreHUD Light Master - SE and AE 12688 5.4.9.0 2026-11-25T22-05Z vlGiBFDlx.7z",
+          "subdir": "Data"
+        }
+      ],
+      "post_install": "Solo-test on 1.6.1170 and confirm skse64.log shows AHZmoreHUDPlugin.dll loading before using it with STR. Do not switch between the ESL and ESP versions mid-save."
+    },
+    {
+      "id": "skyrim-together-tweaks",
+      "mo2_name": "Skyrim Together Tweaks",
+      "version": "1.0.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/135782",
+      "nexus": {
+        "mod": 135782,
+        "file": 822956
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 330,
+      "archives": [
+        {
+          "file": "Skyrim Together Tweaks 135782 1.0.3 2026-10-19T17-49Z 31i7Ioq7D.zip"
+        }
+      ],
+      "post_install": "Keep the interpolation settings at default; they are obsolete with STR 1.8.4."
+    },
+    {
+      "id": "skypatcher",
+      "mo2_name": "SkyPatcher",
+      "version": "7.1.3 AE",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/106659",
+      "nexus": {
+        "mod": 106659,
+        "file": 815495
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 340,
+      "archives": [
+        {
+          "file": "SkyPatcher - AE 106659 7.1.3 2026-10-06T15-11Z uhRBKsNBh.zip"
+        }
+      ],
+      "post_install": "In the SkyPatcher INI, leave 'add leveled lists to containers' OFF."
+    },
+    {
+      "id": "skse-menu-framework",
+      "mo2_name": "SKSE Menu Framework",
+      "version": "3.23",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/120352",
+      "nexus": {
+        "mod": 120352,
+        "file": 832309
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 350,
+      "archives": [
+        {
+          "file": "SKSE Menu Framework 120352 3.23 2026-11-04T22-46Z GkqKVnLro.7z"
+        }
+      ],
+      "post_install": "Ship the same SKSEMenuFramework.ini to both PCs."
+    },
+    {
+      "id": "imgui-icons",
+      "mo2_name": "ImGui Icons",
+      "version": "1.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/114790",
+      "nexus": {
+        "mod": 114790,
+        "file": 690123
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 360,
+      "archives": [
+        {
+          "file": "imGui Icons-114790-1-2-0-1763843695.7z"
+        }
+      ]
+    },
+    {
+      "id": "fuz-ro-doh",
+      "mo2_name": "Fuz Ro D'oh",
+      "version": "2.5",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/15109",
+      "nexus": {
+        "mod": 15109,
+        "file": 464222
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 370,
+      "archives": [
+        {
+          "file": "Fuz Ro D'oh-15109-2-5-1706039953.7z"
+        }
+      ]
+    },
+    {
+      "id": "strpm",
+      "mo2_name": "STR Plugin Messaging API",
+      "version": "0.10.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/188907",
+      "nexus": {
+        "mod": 188907,
+        "file": 828024
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 380,
+      "archives": [
+        {
+          "file": "STRPluginMessagingAPI 188907 0.10.1 2026-10-28T21-21Z 9LMpgb90T.zip",
+          "fomod": {
+            "Choose where STRPM should be installed": [
+              "Client + Server"
+            ],
+            "Choose your Skyrim executable version": [
+              "Skyrim 1.6.1170"
+            ]
+          }
+        }
+      ],
+      "post_install": "The server relay must end up in Data/SkyrimTogetherReborn/resources/strpm-chat-relay/ next to SkyrimTogetherServer.exe. The server log must show '[STRPM] Chat relay v4 loaded'. The mod is DLL-only, so bEnableModCheck cannot see it: compare STRPluginMessagingAPI.dll and STRPluginMessagingBridge.dll versions on both PCs by hand."
+    },
+    {
+      "id": "face-discoloration-fix",
+      "mo2_name": "Face Discoloration Fix",
+      "version": "1.0.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/42441",
+      "nexus": {
+        "mod": 42441,
+        "file": 796432
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 390,
+      "archives": [
+        {
+          "file": "Face Discoloration Fix SE 42441 1.0.4 2026-08-28T13-51Z 8gJHT4U5l.7z"
+        }
+      ]
+    },
+    {
+      "id": "ussep",
+      "mo2_name": "Unofficial Skyrim Special Edition Patch",
+      "version": "4.3.9c",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/266",
+      "nexus": {
+        "mod": 266,
+        "file": 800977
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 400,
+      "archives": [
+        {
+          "file": "Unofficial Skyrim Special Edition Patch 266 4.3.9c 2026-09-05T22-22Z lNkz9LChN.7z"
+        }
+      ],
+      "post_install": "Do not extract the BSAs. Both PCs must use the hybrid Stock Game (1.7.104 data + 1.6.1170 exe), because 4.3.9c needs 1.7.99+ masters."
+    },
+    {
+      "id": "smim",
+      "mo2_name": "Static Mesh Improvement Mod - SMIM",
+      "version": "2.08",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/659",
+      "nexus": {
+        "mod": 659,
+        "file": 59069
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 410,
+      "archives": [
+        {
+          "file": "SMIM SE 2-08-659-2-08.7z",
+          "fomod": {
+            "Skyrim Game Version and Install Choices": [
+              "Skyrim 2016 Special Edition: Everything"
+            ]
+          }
+        }
+      ],
+      "post_install": "Plugin: SMIM-SE-Merged-All.esp, sorted by LOOT. Keep SMIM low in the MO2 left pane (install_order 410) so Assorted Mesh Fixes, 202X, Majestic Mountains and HLT overwrite its meshes."
+    },
+    {
+      "id": "assorted-mesh-fixes",
+      "mo2_name": "Assorted Mesh Fixes",
+      "version": "0.148",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32117",
+      "nexus": {
+        "mod": 32117,
+        "file": 825109
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 420,
+      "archives": [
+        {
+          "file": "Assorted Mesh Fixes 32117 0.148 2026-10-24T00-56Z n0oTCmMFG.7z"
+        }
+      ]
+    },
+    {
+      "id": "skyrim-202x-downscale",
+      "mo2_name": "Skyrim 202X Downscale (2K)",
+      "version": "10.5.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/68307",
+      "nexus": {
+        "mod": 68307,
+        "file": 652625
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 430,
+      "archives": [
+        {
+          "file": "- Skyrim 202X - 2K-68307-10-5-2-1754266901.rar"
+        }
+      ],
+      "post_install": "None. MO2 priority: above SMIM and Assorted Mesh Fixes, below Majestic Mountains and Cathedral Landscapes, so CL wins landscape textures and MM wins mountains (install_order already does this). A per-player texture swap (4K for player 1, 1K for a low-VRAM friend) goes in a separate per-player MO2 mod. Never swap the mesh set."
+    },
+    {
+      "id": "majestic-mountains",
+      "mo2_name": "Majestic Mountains",
+      "version": "4.02",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11052",
+      "nexus": {
+        "mod": 11052,
+        "file": 324452
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 440,
+      "archives": [
+        {
+          "file": "1. Majestic Mountains Main File-11052-4-02-1665910537.7z",
+          "fomod": {
+            "Landscape ESM": [
+              "AE version"
+            ],
+            "Optionals": [
+              "Moss Rocks ESL Version"
+            ],
+            "Sun Direction (choose one or none)": []
+          }
+        },
+        {
+          "file": "DynDoLod V 3.0 Lod pack (all versions)-11052-4-01-1665301976.7z",
+          "fomod": {
+            "Lod Meshes": [
+              "Lod Meshes"
+            ],
+            "Lod Textures": [
+              "Main"
+            ]
+          }
+        }
+      ],
+      "post_install": "Plugin order: MajesticMountains.esp (and MajesticMountains_Landscape.esm / _Moss) before Cathedral Landscapes. Use identical FOMOD choices on both PCs."
+    },
+    {
+      "id": "cathedral-landscapes",
+      "mo2_name": "Cathedral Landscapes",
+      "version": "3.0.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/21954",
+      "nexus": {
+        "mod": 21954,
+        "file": 472045
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 450,
+      "archives": [
+        {
+          "file": "Landscapes - Cathedral Concept-21954-3-0-3-1708230043.7z",
+          "fomod": {
+            "Choose Plugin Type": [
+              "Use fat ESP (recommended for compatibility)"
+            ],
+            "Select Install": [
+              "Full Install, Brown Tundra"
+            ],
+            "Select Roads": [
+              "Blended Roads"
+            ]
+          }
+        }
+      ],
+      "post_install": "Load Cathedral Landscapes.esp after MajesticMountains.esp (LOOT). The installed plugin INI Cathedral Landscapes.ini sets [Grass] bAllowLoadGrass=0 and iMinGrassSize=60, plus snow shader values. Keep it identical on both PCs and build the shared NGIO grass cache with it active. For xLODGen terrain LOD, enable the separate 'Cathedral Landscapes - LODGEN Textures (xLODGen only)' mod above this one, generate, then disable it before playing."
+    },
+    {
+      "id": "water-for-enb",
+      "mo2_name": "Water for ENB (Community Shaders)",
+      "version": "2.21",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/37061",
+      "nexus": {
+        "mod": 37061,
+        "file": 784038
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 460,
+      "archives": [
+        {
+          "file": "Water for ENB 37061 2.21 2026-08-01T12-24Z N2AYL5rWs.zip",
+          "fomod": {
+            "Water Style/Style": [
+              "Shades of Skyrim for CS"
+            ],
+            "Texture Resolution": [
+              "2K"
+            ],
+            "Waterfalls And Effects Add-On/Resolution": [
+              "2K"
+            ],
+            "Waterfalls And Effects Add-On/Parallax": [
+              "No Parallax"
+            ],
+            "New Worldspaces": []
+          }
+        }
+      ],
+      "post_install": "Plugin: Water for ENB (Shades of Skyrim).esp, sorted by LOOT. Use identical choices on both PCs, because the plugin edits water records. Generate DynDOLOD/xLODGen with it installed."
+    },
+    {
+      "id": "hlt",
+      "mo2_name": "Happy Little Trees",
+      "version": "2.03 + 2.05 patch",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50961",
+      "nexus": {
+        "mod": 50961,
+        "file": 320481
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 470,
+      "archives": [
+        {
+          "file": "Happy Little Trees-50961-2-03-1664548401.7z",
+          "fomod": {
+            "Trees": [
+              "All Trees"
+            ],
+            "Add on": [
+              "Tree size"
+            ],
+            "Snowy Pine Textures": [
+              "Alternate 3"
+            ]
+          }
+        },
+        {
+          "file": "HLT Patch-50961-2-05-1703364361.7z"
+        }
+      ],
+      "post_install": "Load Treescale.esm as high as possible, at least above USSEP (author). Check the LOOT result and add a userlist rule if needed. The 2.05 HLT Patch archive is installed second and overwrites two 2.03 meshes. Regenerate DynDOLOD with the HLT Add-On DynDOLOD 3 installed."
+    },
+    {
+      "id": "community-shaders",
+      "mo2_name": "Community Shaders",
+      "version": "2.0.3",
+      "url": "https://github.com/community-shaders/skyrim-community-shaders/releases/tag/v2.0.3",
+      "tier": "core",
+      "enabled": true,
+      "install_order": 480,
+      "archives": [
+        {
+          "file": "CommunityShaders-2026-12-04T10-32Z.zip"
+        }
+      ],
+      "post_install": "CS core and its feature add-ons (Skylighting, Wetness Effects, Upscaling, Screen Space GI) come from the SAME GitHub release (v2.0.3); update them together, never mix releases. 1.9.1 crashed STR on some PCs (Detours trampoline for UpdateJitter out of RIP range, fixed upstream in 2.0.0, #3016). SettingsUser.json (SKSE/Plugins/CommunityShaders/) lives in the PER-PLAYER mod; CS 2.0 upgrades an older one itself. Feature toggles and presets may differ per PC; the DLL must be identical. Disable RTSS for SkyrimSE.exe if the END menu will not open."
+    },
+    {
+      "id": "cs-skylighting",
+      "mo2_name": "Skylighting - Community Shaders",
+      "version": "1.6.2 (CS 2.0.3)",
+      "url": "https://github.com/community-shaders/skyrim-community-shaders/releases/tag/v2.0.3",
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 490,
+      "archives": [
+        {
+          "file": "Skylighting-2026-12-04T10-32Z.zip"
+        }
+      ],
+      "post_install": "Friend's PC: lower Skylighting quality or turn it off in the CS menu."
+    },
+    {
+      "id": "cs-wetness",
+      "mo2_name": "Wetness Effects - Community Shaders",
+      "version": "4.0.1 (CS 2.0.3)",
+      "url": "https://github.com/community-shaders/skyrim-community-shaders/releases/tag/v2.0.3",
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 500,
+      "archives": [
+        {
+          "file": "Wetness.Effects-2026-12-04T10-32Z.zip"
+        }
+      ]
+    },
+    {
+      "id": "cs-upscaling",
+      "mo2_name": "Upscaling - Community Shaders",
+      "version": "1.4.0 (CS 2.0.3)",
+      "url": "https://github.com/community-shaders/skyrim-community-shaders/releases/tag/v2.0.3",
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 510,
+      "archives": [
+        {
+          "file": "Upscaling-2026-12-04T10-32Z.zip"
+        }
+      ],
+      "post_install": "CS menu > Upscaling: friend uses DLSS/FSR/XeSS Quality; player 1 uses DLAA or Off. Frame Generation OFF in co-op. Borderless windowed only (SSE Display Tweaks)."
+    },
+    {
+      "id": "cs-ssgi",
+      "mo2_name": "Screen Space GI - Community Shaders",
+      "version": "4.3.3 (CS 2.0.3)",
+      "url": "https://github.com/community-shaders/skyrim-community-shaders/releases/tag/v2.0.3",
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 520,
+      "archives": [
+        {
+          "file": "Screen.Space.GI-2026-12-04T10-32Z.zip"
+        }
+      ],
+      "post_install": "Enable SSGI only on the RTX 4090 PC. Turn vanilla SSAO off in BethINI on that PC."
+    },
+    {
+      "id": "light-placer",
+      "mo2_name": "Light Placer",
+      "version": "5.1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/127557",
+      "nexus": {
+        "mod": 127557,
+        "file": 833087
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 530,
+      "archives": [
+        {
+          "file": "Light Placer 127557 5.1.0 2026-11-06T04-12Z hfH9sgjxn.7z",
+          "fomod": {
+            "DLL": [
+              "SSE/AE v1.6.1170 (\"Anniversary/Special Edition\")"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "luma-utility",
+      "mo2_name": "Luma Utility",
+      "version": "2.1.0.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/177961",
+      "nexus": {
+        "mod": 177961,
+        "file": 832718
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 540,
+      "archives": [
+        {
+          "file": "Luma Utility 177961 2.1.0.0 2026-11-05T16-47Z izKcFkPTA.7z"
+        }
+      ],
+      "post_install": "LOAD-TEST FIRST in the solo SKSE profile: skse64.log must show LumaUtil.dll loaded on 1.6.1170. If it fails, try 2.0.0.3 (file 812367). If that also fails, drop True Light + ATLM + WSU and keep CS Light + Light Placer. Never combine with MMSF 1.1."
+    },
+    {
+      "id": "xemi-utility",
+      "mo2_name": "XEMI Utility",
+      "version": "1.7.0.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/159084",
+      "nexus": {
+        "mod": 159084,
+        "file": 810289
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 550,
+      "archives": [
+        {
+          "file": "XEMI Util 159084 1.7.0.0 2026-09-25T01-44Z Ae46W7pz2.7z"
+        }
+      ],
+      "post_install": "Check skse64.log on 1.6.1170. If XEMIUtil.dll fails to load, drop Window Shadows Ultimate."
+    },
+    {
+      "id": "atlm",
+      "mo2_name": "Ambient Templates for Lighting Mods",
+      "version": "3.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/153425",
+      "nexus": {
+        "mod": 153425,
+        "file": 747273
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 560,
+      "archives": [
+        {
+          "file": "Ambient Templates For Lighting Mods-153425-3-2-1777555185.zip",
+          "fomod": {
+            "Do you want HDR Image Spaces?": [
+              "Yes"
+            ],
+            "Choose your brightness level:": [
+              "Level 40 (Cinematic Default)"
+            ],
+            "Choose your brightness level for dungeons:": [
+              "Level 40 (Cinematic Default)"
+            ]
+          },
+          "exclude": [
+            "skse/plugins/lumautil.dll"
+          ]
+        }
+      ],
+      "post_install": "Use the identical FOMOD choice on both PCs. Incompatible with Lux, SLT, Ambiance and SkyPatcher lighting mods (none used)."
+    },
+    {
+      "id": "cs-light",
+      "mo2_name": "CS Light",
+      "version": "2.0.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/138443",
+      "nexus": {
+        "mod": 138443,
+        "file": 756910
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 570,
+      "archives": [
+        {
+          "file": "CS Light-138443-2-0-1-1779929946.zip",
+          "fomod": {
+            "Soulgems": [
+              "Regular soulgems"
+            ],
+            "Potions": [
+              "Dim"
+            ],
+            "Creations": [
+              "Saints and Seducers"
+            ],
+            "Interior": []
+          }
+        }
+      ],
+      "post_install": "Use identical choices on both PCs. Optional extra on its own Nexus page: First person magic hand light fix (142757), not part of this archive."
+    },
+    {
+      "id": "wsu",
+      "mo2_name": "Window Shadows Ultimate",
+      "version": "1.4.6",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/150494",
+      "nexus": {
+        "mod": 150494,
+        "file": 788411
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 580,
+      "archives": [
+        {
+          "file": "Window Shadows Ultimate 150494 1.4.6 2026-08-11T10-55Z eVtX7JUFV.zip",
+          "fomod": {
+            "Mask Textures": [],
+            "Window Glow Emissive/Window Glow": [
+              "Brightest"
+            ],
+            "Light Rays": [
+              "Normal"
+            ]
+          }
+        }
+      ],
+      "post_install": "Install patches from the WSU Patch Hub (mod 151548) only for interior mods that are installed. Depends on XEMI Utility loading on 1.6.1170."
+    },
+    {
+      "id": "isl-helper",
+      "mo2_name": "ISL Helper SKSE",
+      "version": "1.0.6",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/179132",
+      "nexus": {
+        "mod": 179132,
+        "file": 804622
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 590,
+      "archives": [
+        {
+          "file": "ISL Helper SKSE 179132 1.0.6 2026-09-13T14-38Z N2AYL5xjr.zip"
+        }
+      ],
+      "post_install": "Experimental: check skse64.log on 1.6.1170 and remove the mod if SKSE_ISL.dll fails to load. Requires SKSE Menu Framework."
+    },
+    {
+      "id": "shadow-scene-node-crash-fix",
+      "mo2_name": "Shadow Scene Node Crash Fix",
+      "version": "1.0.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/193863",
+      "nexus": {
+        "mod": 193863,
+        "file": 842390
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 600,
+      "archives": [
+        {
+          "file": "SCN Fix 193863 1.0.3 2026-11-21T03-52Z izKcFkcUx.zip"
+        }
+      ],
+      "post_install": "Experimental: enable only if crash logs name ShadowSceneNode."
+    },
+    {
+      "id": "embers-xd",
+      "mo2_name": "Embers XD",
+      "version": "3.2.x (hold; 3.3.0 is 5 days old)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/37085",
+      "nexus": {
+        "mod": 37085,
+        "file": 800804
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 610,
+      "archives": [
+        {
+          "file": "Embers XD 37085 3.2.8 2026-09-05T16-12Z pQ0AZ3wRX.zip",
+          "fomod": {
+            "Flames Style": [
+              "Embers XD Flames (Community Shaders)"
+            ],
+            "Particle Lights": [
+              "None (CS/OS)"
+            ],
+            "Plugin Selection/Select One": [
+              "Standard (Master + ESP)"
+            ],
+            "Compatibility Patches/Select Required": [
+              "Survival Mode"
+            ]
+          }
+        }
+      ],
+      "post_install": "Plugins: Embers XD.esm, Embers XD.esp and Embers XD - Patch - Survival Mode.esp, sorted by LOOT. Base Object Swapper must stay installed for the Solitude Braziers _SWAP.ini. Do not install the separate Embers XD Light Placer add-on, because True Light handles that. The iMaxDesired particle-light INI advice does not apply, since particle lights are off. Use identical choices on both PCs."
+    },
+    {
+      "id": "true-light",
+      "mo2_name": "True Light",
+      "version": "3.6.5",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/135488",
+      "nexus": {
+        "mod": 135488,
+        "file": 779174
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 620,
+      "archives": [
+        {
+          "file": "True Light 135488 3.6.5 2026-07-20T21-36Z s6Og0dw7N.zip",
+          "fomod": {
+            "WSU": [
+              "Yes"
+            ],
+            "Window fill lights": [
+              "Yes (Reccomended)"
+            ],
+            "Colour": [
+              "Regular"
+            ],
+            "Add-Ons": [
+              "True Light - Exteriors"
+            ],
+            "Add-Ons and Patches/Patches": [
+              "USSEP",
+              "Alternate Perspective"
+            ]
+          }
+        }
+      ],
+      "post_install": "Lock at 3.6.5. Add interior-overhaul plugin names to True Light's JSON blacklist instead of using patches. Requires Luma Utility. Rerun PGPatcher after install. Identical choices on both PCs."
+    },
+    {
+      "id": "azurite",
+      "mo2_name": "Azurite Weathers III",
+      "version": "3.35",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/42731",
+      "nexus": {
+        "mod": 42731,
+        "file": 734909
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 630,
+      "archives": [
+        {
+          "file": "Azurite Weathers III-42731-3-35-1774408023.7z"
+        },
+        {
+          "file": "Azurite Weather III - Darker Nights-42731-3-x-1736096568.7z"
+        }
+      ],
+      "post_install": "Load after USSEP so it wins weather records. Do not install the MCM/settings loader (mod 139858)."
+    },
+    {
+      "id": "dyndolod-resources",
+      "mo2_name": "DynDOLOD Resources SE 3",
+      "version": "3.00 Alpha-60",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/52897",
+      "nexus": {
+        "mod": 52897,
+        "file": 840833
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 640,
+      "archives": [
+        {
+          "file": "DynDOLOD Resources SE 3.00 52897 Alpha-60 2026-11-18T07-31Z Z3mWyv3RD.7z",
+          "fomod": {
+            "Visual Options": [
+              "Whiterun Exterior Grass",
+              "Solitude Occlusion Planes",
+              "High Hrothgar Window Glow",
+              "DLC2 Vvardenfell 3D Plume"
+            ],
+            "Performance Options": [],
+            "Misc Options": [
+              "Desync Birds of Prey"
+            ]
+          }
+        }
+      ],
+      "post_install": "Keep this mod enabled; it is needed for DynDOLOD generation and at runtime."
+    },
+    {
+      "id": "dyndolod-dll-ng",
+      "mo2_name": "DynDOLOD DLL NG and Scripts",
+      "version": "3.00 Alpha-43",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/97720",
+      "nexus": {
+        "mod": 97720,
+        "file": 802882
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 650,
+      "archives": [
+        {
+          "file": "DynDOLOD DLL NG and Scripts 3.00 97720 Alpha-43 2026-09-09T17-15Z 4t2yDc38N.7z"
+        }
+      ],
+      "post_install": "Generate with DynDOLOD 3 Alpha-193 or newer. Read the 'Large Reference Bugs Workarounds' page."
+    },
+    {
+      "id": "a-quality-world-map",
+      "mo2_name": "A Quality World Map - Vivid with Stone Roads",
+      "version": "9.0.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/5804",
+      "nexus": {
+        "mod": 5804,
+        "file": 13792
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 660,
+      "archives": [
+        {
+          "file": "9.0.1 A Quality World Map - Vivid with Stone Roads-5804-9-0-1.zip"
+        }
+      ],
+      "post_install": "On the host, resave IcePenguinWorldMap.esp to form 44 in SSEEdit, then ship the resaved plugin through Wabbajack so both PCs get the same file. Do not add Clear Map Skies or other styles."
+    },
+    {
+      "id": "infinity-ui",
+      "mo2_name": "Infinity UI",
+      "version": "2.0.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/74483",
+      "nexus": {
+        "mod": 74483,
+        "file": 556134
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 670,
+      "archives": [
+        {
+          "file": "Infinity UI-74483-2-0-3-1730049690.rar"
+        }
+      ]
+    },
+    {
+      "id": "compass-navigation-overhaul",
+      "mo2_name": "Compass Navigation Overhaul",
+      "version": "2.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/74484",
+      "nexus": {
+        "mod": 74484,
+        "file": 481665
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 680,
+      "archives": [
+        {
+          "file": "Compass Navigation Overhaul-74484-2-2-0-1710712304.rar"
+        }
+      ]
+    },
+    {
+      "id": "ngio-grass-cache",
+      "mo2_name": "No Grass In Objects NG",
+      "version": "NGIO NG pinned at 2.2.x (not 2.3.0) + GCH NG 1.0.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/42161",
+      "nexus": {
+        "mod": 42161,
+        "file": 843512
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 690,
+      "archives": [
+        {
+          "file": "NGIO - NG 42161 2.2.0 2026-11-22T18-10Z cE8hksh08.7z"
+        }
+      ],
+      "post_install": "Set iMinGrassSize=60 under [Grass] in the profile Skyrim.ini on both PCs. Keep the NGIO config ini identical on both PCs. Precache grass on the host only and ship Data/Grass/*.cgid. Rebuild the cache whenever NGIO or any grass/landscape plugin changes."
+    },
+    {
+      "id": "xpmsse",
+      "mo2_name": "XP32 Maximum Skeleton Special Extended",
+      "version": "5.06",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1988",
+      "nexus": {
+        "mod": 1988,
+        "file": 469854
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 700,
+      "archives": [
+        {
+          "file": "XP32 Maximum Skeleton Special Extended-1988-5-06-1707663131.7z",
+          "fomod": {
+            "Installation": [
+              "Extended"
+            ],
+            "Animation Rig Map": [
+              "XPMS(S)E Latest"
+            ],
+            "Character and Weapons": [
+              "None or other mods"
+            ],
+            "Weapon Style": []
+          },
+          "exclude": [
+            "xpmse.esp"
+          ]
+        }
+      ],
+      "post_install": "Use identical installs on both PCs. XPMSE.esp must not be in the plugin list or the server loadorder.txt. Run Pandora after install."
+    },
+    {
+      "id": "auto-skeleton-patch",
+      "mo2_name": "Skeleton Auto Patch",
+      "version": "1.0.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/176724",
+      "nexus": {
+        "mod": 176724,
+        "file": 746196
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 710,
+      "archives": [
+        {
+          "file": "Skeleton Auto Patch-176724-v1-0-4-1777223954.zip"
+        }
+      ],
+      "post_install": "Do NOT also install 'Pandora XPMSE Behavior Patch' (788564)."
+    },
+    {
+      "id": "racemenu",
+      "mo2_name": "RaceMenu",
+      "version": "0.4.20.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19080",
+      "nexus": {
+        "mod": 19080,
+        "file": 743640
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 720,
+      "archives": [
+        {
+          "file": "RaceMenu Anniversary Edition v0-4-20-0-19080-0-4-20-0-1776620918.7z"
+        }
+      ],
+      "post_install": "Keep skee64.ini at its defaults and identical on both PCs, except for the shared OBody change (bEnableEarlyRegistration) if OBody NG is used."
+    },
+    {
+      "id": "cbbe",
+      "mo2_name": "Caliente's Beautiful Bodies Enhancer - CBBE",
+      "version": "2.0.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/198",
+      "nexus": {
+        "mod": 198,
+        "file": 489053
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 730,
+      "archives": [
+        {
+          "file": "Caliente's Beautiful Bodies Enhancer CBBE - v2.0.3-198-2-0-3-1712683181.7z",
+          "fomod": {
+            "Body Shape": [
+              "Slim"
+            ],
+            "Underwear Options": [
+              "NeverNude"
+            ],
+            "Eyebrow Options": [],
+            "SKEE (RaceMenu)": [
+              "RaceMenu Morphs (BodyMorph)"
+            ],
+            "Morph Files": [
+              "Morph Files (Body)",
+              "Morph Files (Outfits)"
+            ]
+          }
+        },
+        {
+          "file": "RoughSpun Tunic and Prisoner Bloody Fix-198-2-0-3-1736604371.7z"
+        }
+      ],
+      "post_install": "On the host, in BodySlide: CBBE body (NeverNude/underwear), Zeroed Sliders preset, 'Build Morphs' ON, batch-build all outfits including the RoughSpun/Prisoner fix. Ship the BodySlide output. If CBBE 3BA is adopted, build from 3BA instead."
+    },
+    {
+      "id": "himbo",
+      "mo2_name": "HIMBO - Nevernude",
+      "version": "5.8 + 5.8a refits",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/46311",
+      "nexus": {
+        "mod": 46311,
+        "file": 728973
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 740,
+      "archives": [
+        {
+          "file": "01a) HIMBO V5 - Core (Nevernude Body)-46311-5-8-1772908656.7z"
+        },
+        {
+          "file": "02) HIMBO V5 - BG-DG-DB Refits-46311-5-8a-1773592661.7z"
+        }
+      ],
+      "post_install": "Enable HIMBO.esp and RaceMenuMorphsHIMBO.esp. On the host only, open BodySlide (male). Batch-build the 'HIMBO Body for Vanilla' group (Nevernude body, not the SOS group) plus the HIMBO refit groups. Use preset 'HIMBO Zero for OBody' with 'Build Morphs' ticked and output to the BodySlide Output mod. When batch build asks, pick 'HIMBO Body - Vanilla Nevernude' (or its High Poly twin) consistently. Ship that output to the friend."
+    },
+    {
+      "id": "morphsync",
+      "mo2_name": "MorphSync Together",
+      "version": "0.4.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/188240",
+      "nexus": {
+        "mod": 188240,
+        "file": 794453
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 750,
+      "archives": [
+        {
+          "file": "MorphSync Together 188240 0.4.2 2026-08-24T15-36Z tSBIcE09m.zip",
+          "fomod": {
+            "Select the BodyHairSliders providers you have installed": [],
+            "Optional integrations": []
+          }
+        }
+      ],
+      "post_install": "Keep MorphSyncTogether.ini identical on both PCs. In a 2-client test, confirm 'MST STRPM transport READY' in the log. Never install alongside RaceMenu Together (199400)."
+    },
+    {
+      "id": "efm",
+      "mo2_name": "Expressive Facegen Morphs SE",
+      "version": "1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/35785",
+      "nexus": {
+        "mod": 35785,
+        "file": 151138
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 760,
+      "archives": [
+        {
+          "file": "Expressive Facegen Morphs SE-35785-1-0-1595174141.7z"
+        }
+      ]
+    },
+    {
+      "id": "ks-hairdos",
+      "mo2_name": "KS Hairdos SSE",
+      "version": "1.10",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6817",
+      "nexus": {
+        "mod": 6817,
+        "file": 628148
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 770,
+      "archives": [
+        {
+          "file": "KS Hairdos SSE-6817-1-10-1747506054.7z"
+        }
+      ],
+      "post_install": "Keep KS Hairdo's.esp exactly as shipped, with no ESL-flagging or compacting, and identical on both PCs. Do not add any KS Hairdos SPID/NPC hair distribution add-on, because those desync in STR."
+    },
+    {
+      "id": "eyes-of-beauty",
+      "mo2_name": "The Eyes of Beauty SSE",
+      "version": "1.2.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16185",
+      "nexus": {
+        "mod": 16185,
+        "file": 157401
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 780,
+      "archives": [
+        {
+          "file": "The Eyes of Beauty SSE-16185-1-2-1-1598238698.7z"
+        }
+      ]
+    },
+    {
+      "id": "brows",
+      "mo2_name": "Hvergelmir's Aesthetics - Brows",
+      "version": "4.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1062",
+      "nexus": {
+        "mod": 1062,
+        "file": 85706
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 790,
+      "archives": [
+        {
+          "file": "Hvergelmir's Aesthetics - Brows 4.1-1062-4-1-1553175906.rar",
+          "fomod": {
+            "Choose full or vanilla replacer": [
+              "Full install"
+            ],
+            "Choose resolution": [
+              "Low: 512"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fair-skin",
+      "mo2_name": "Fair Skin Complexion for CBBE",
+      "version": "13.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/798",
+      "nexus": {
+        "mod": 798,
+        "file": 716396
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 800,
+      "archives": [
+        {
+          "file": "Fair Skin Complexion for CBBE v13.0-798-13-0-1770011213.7z",
+          "fomod": {
+            "Optional Files": [
+              "Makeup Tweaks",
+              "Face Detail Maps",
+              "Eyes",
+              "Mouth"
+            ]
+          }
+        }
+      ],
+      "post_install": "None. It installs textures only, with no plugin."
+    },
+    {
+      "id": "skysight-skins",
+      "mo2_name": "SkySight Skins",
+      "version": "2.0.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6580",
+      "nexus": {
+        "mod": 6580,
+        "file": 631260
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 810,
+      "archives": [
+        {
+          "file": "03 - Skysight Skins PERFORMANCE - FOMOD Installer-6580-2-0-2-1748220446.rar",
+          "fomod": {
+            "Body Type": [
+              "Better Males / HIMBO - Uncut"
+            ],
+            "Head Type": [
+              "Vanilla"
+            ],
+            "Subsurface Scattering": [
+              "Default Subsurface Maps"
+            ]
+          }
+        }
+      ],
+      "post_install": "Place below HIMBO and above BodySlide Output so SkySight's textures win but the HIMBO BodySlide build wins any body or feet mesh conflict. Use the same FOMOD choices on both PCs. This mod is textures and feet meshes only and is not synced by STR, so the host can later swap in the 02 HIGH (4K) archive locally without breaking co-op."
+    },
+    {
+      "id": "mfg-fix",
+      "mo2_name": "Mfg Fix",
+      "version": "latest",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11669",
+      "nexus": {
+        "mod": 11669,
+        "file": 320400
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 820,
+      "archives": [
+        {
+          "file": "MfgFix-11669-1-6-1-1664520342.7z"
+        }
+      ],
+      "post_install": "Place Mfg Fix NG below this mod so its MfgFix.dll and scripts win."
+    },
+    {
+      "id": "mfg-fix-ng",
+      "mo2_name": "Mfg Fix NG",
+      "version": "1.0.10",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133568",
+      "nexus": {
+        "mod": 133568,
+        "file": 806155
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 830,
+      "archives": [
+        {
+          "file": "MfgFix NG 133568 1.0.10 2026-09-16T14-32Z Dc5uGkvbx.zip"
+        }
+      ],
+      "post_install": "Must load after (overwrite) Mfg Fix in MO2."
+    },
+    {
+      "id": "obody-ng",
+      "mo2_name": "OBody NG",
+      "version": "5.3.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/77016",
+      "nexus": {
+        "mod": 77016,
+        "file": 839425
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 840,
+      "archives": [
+        {
+          "file": "OBody NG 77016 5.3.1 2026-11-15T19-49Z EwgfA6w3g.zip"
+        },
+        {
+          "file": "OBody NG Configuration File 77016 5.2.0 2026-10-24T21-24Z xDLPwGmTd.zip"
+        }
+      ],
+      "post_install": "In skee64.ini set bEnableEarlyRegistration as the OBody guide says, identically on both PCs. Use the HIMBO '(for OBody)' refit/core variants. Turn off NPC distribution in the OBody config if per-client NPC body differences are a problem. Ship identical JSON configs to both PCs. Requires SKSE Menu Framework."
+    },
+    {
+      "id": "cbpc",
+      "mo2_name": "CBPC - Physics with Collisions",
+      "version": "1.7.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/21224",
+      "nexus": {
+        "mod": 21224,
+        "file": 814665
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 850,
+      "archives": [
+        {
+          "file": "CBPC - Fomod installer - MAIN FILE 21224 1.7.3 2026-10-04T19-40Z tSBIcE4WG.7z",
+          "fomod": {
+            "Select Game": [
+              "Skyrim Special Edition"
+            ],
+            "Select SSE Version": [
+              "SSE 1.6.1170"
+            ],
+            "Body Shape": [
+              "CBBE Slim at 0 Curvy at 100 weight"
+            ],
+            "Select Your FPS": [
+              "60 fps"
+            ],
+            "Bounce Config/Bounce Config for 1 Breast Bone Body": [
+              "5"
+            ]
+          }
+        }
+      ],
+      "post_install": "If the game runs above 60 fps, set timeStep in Data\\SKSE\\Plugins\\CBPConfig*.txt to 48/FPS, or reinstall with '120 fps'. Use identical choices on both PCs."
+    },
+    {
+      "id": "cbbe-3ba",
+      "mo2_name": "CBBE 3BA (3BBB)",
+      "version": "2.48 + Underwear Options 1.6",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/30174",
+      "nexus": {
+        "mod": 30174,
+        "file": 600100
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 860,
+      "archives": [
+        {
+          "file": "CBBE 3BA (3BBB)-30174-2-48-1740765899.zip",
+          "fomod": {
+            "CBBE 3BA Base": [
+              "Base install",
+              "Nevernude"
+            ],
+            "Physics Select": [
+              "Only CBPC"
+            ],
+            "Boobs Physics Preset (CBBE 3BBB)": [
+              "Elasticity"
+            ],
+            "Boobs Gravity": [
+              "Add Gravity"
+            ],
+            "Boobs More Gravity": [
+              "Don't add More Gravity effect"
+            ],
+            "Boobs Push-Up": [
+              "Add Auto Push-Up"
+            ],
+            "SOS Physics": [
+              "No SOS"
+            ],
+            "Change vagina collision": [
+              "don't change"
+            ],
+            "Add anal collision": [
+              "Don't add anal collision"
+            ],
+            "Racemenu": [
+              "CBBE 3BA v1.6.x Morph Sliders"
+            ]
+          }
+        }
+      ],
+      "post_install": "Both PCs: enable CBPC (currently disabled in install.json) and keep 3BA below CBPC and CBBE, so 3BA's SKSE\\Plugins\\CBPConfig*.txt and RaceMenuMorphsCBBE.esp win. 3BBB.esp (ESL-flagged) must be active on both PCs and in the server load order. Host only, in BodySlide: build 'CBBE 3BBB NeverNude' with the Zeroed Sliders preset and 'Build Morphs' ticked, then batch-build the 3BA group and outfits into BodySlide Output. In the batch-build conflict dialog pick 'CBBE 3BBB NeverNude', not 'CBBE 3BBB Body Amazing' (nude). Ship the output to the friend. No pre-built mesh is installed, so female bodies are missing until BodySlide Output exists. Use identical FOMOD choices on both PCs."
+    },
+    {
+      "id": "pandorables-npcs",
+      "mo2_name": "Pandorable's NPCs",
+      "version": "1.4 (+ male/DG/DB pages)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19012",
+      "nexus": {
+        "mod": 19012,
+        "file": 229960
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 870,
+      "archives": [
+        {
+          "file": "PAN_NPCs-19012-1-4-1632324450.rar",
+          "fomod": {
+            "Select version": [
+              "USLEEP"
+            ]
+          }
+        }
+      ],
+      "post_install": "Host only: once all NPC appearance mods are installed, run EasyNPC Next once (through MO2) and choose Pandorable's faces for the covered NPCs. Output to a new MO2 mod at the bottom of the left pane, and follow EasyNPC's post-build instructions on which source plugins stay active. Ship the merged plugin and facegen to the friend; never regenerate on the friend's PC. The merged plugin must be in both PCs' load orders and the server load order. Keep Face Discoloration Fix enabled."
+    },
+    {
+      "id": "amr",
+      "mo2_name": "Animation Motion Revolution",
+      "version": "1.5.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50258",
+      "nexus": {
+        "mod": 50258,
+        "file": 320113
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 880,
+      "archives": [
+        {
+          "file": "Animation Motion Revolution-50258-1-5-3-1664395662.rar"
+        }
+      ],
+      "post_install": "After the first launch, confirm in Documents\\My Games\\Skyrim Special Edition\\SKSE\\skse64.log that AnimationMotionRevolution.dll loaded."
+    },
+    {
+      "id": "payload-interpreter",
+      "mo2_name": "Payload Interpreter",
+      "version": "1.1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/65089",
+      "nexus": {
+        "mod": 65089,
+        "file": 394150
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 890,
+      "archives": [
+        {
+          "file": "Payload Interpreter-65089-1-1-0-1685672813.zip",
+          "exclude": [
+            "meta.ini"
+          ]
+        }
+      ],
+      "post_install": "Run Pandora afterwards. Confirm in skse64.log that PayloadInterpreter.dll loaded on 1.6.1170."
+    },
+    {
+      "id": "behavior-data-injector",
+      "mo2_name": "Behavior Data Injector",
+      "version": "0.13 + US 0.13.0.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/78146",
+      "nexus": {
+        "mod": 78146,
+        "file": 328879
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 900,
+      "archives": [
+        {
+          "file": "Behavior Data Injector-78146-v0-13-1667564855.7z",
+          "exclude": [
+            "skse/plugins/behaviordatainjector/test_bdi.json"
+          ]
+        }
+      ],
+      "post_install": "Put 'Behavior Data Injector Universal Support' directly below this mod so its DLL wins."
+    },
+    {
+      "id": "bdi-universal-support",
+      "mo2_name": "Behavior Data Injector Universal Support",
+      "version": "0.13.0.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/78159",
+      "nexus": {
+        "mod": 78159,
+        "file": 794609
+      },
+      "tier": "core",
+      "enabled": true,
+      "archives": [
+        {
+          "file": "Behavior Data Injector Universal Support 78159 v0.13.0.4 2026-08-24T20-55Z 2Bej58obO.zip"
+        }
+      ]
+    },
+    {
+      "id": "paired-animation-improvements",
+      "mo2_name": "Paired Animation Improvements",
+      "version": "1.0.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/99621",
+      "nexus": {
+        "mod": 99621,
+        "file": 466426
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 910,
+      "archives": [
+        {
+          "file": "Paired Animation Improvements-99621-1-0-2-1706671876.7z"
+        }
+      ],
+      "post_install": "Confirm in skse64.log that PairedAnimationImprovements.dll loaded on 1.6.1170."
+    },
+    {
+      "id": "oar",
+      "mo2_name": "Open Animation Replacer",
+      "version": "3.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/92109",
+      "nexus": {
+        "mod": 92109,
+        "file": 781784
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 920,
+      "archives": [
+        {
+          "file": "Open Animation Replacer 92109 3.2.0 2026-07-26T22-20Z Yj6wQRvYX.7z"
+        }
+      ]
+    },
+    {
+      "id": "truehud",
+      "mo2_name": "TrueHUD",
+      "version": "1.1.9",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/62775",
+      "nexus": {
+        "mod": 62775,
+        "file": 454617
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 940,
+      "archives": [
+        {
+          "file": "TrueHUD-62775-1-1-9-1703382929.7z"
+        }
+      ]
+    },
+    {
+      "id": "tdm",
+      "mo2_name": "True Directional Movement",
+      "version": "2.2.7",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/51614",
+      "nexus": {
+        "mod": 51614,
+        "file": 768996
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 950,
+      "archives": [
+        {
+          "file": "True Directional Movement 51614 2.2.7 2026-06-27T22-20Z OyYrPuHkX.7z"
+        }
+      ],
+      "post_install": "MCM on both PCs: turn TDM's own dodge OFF (TK Dodge RE is the dodge system) and set headtracking mode to 'Behavior'. Run Pandora."
+    },
+    {
+      "id": "bfco",
+      "mo2_name": "BFCO - Attack Behavior Framework",
+      "version": "3.101.1 + US 1.0.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/117052",
+      "nexus": {
+        "mod": 117052,
+        "file": 836246
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 960,
+      "archives": [
+        {
+          "file": "BFCO - Attack Behavior Framework 117052 3.101.1 2026-11-10T16-50Z Sx9oEfmVY.zip",
+          "fomod": {
+            "GameVersion 游戏版本": [
+              "1.5.97-1.6+"
+            ],
+            "MCM language 语言": [
+              "English"
+            ],
+            "Install 安装选项": [
+              "BFCO-Attack Behavior (must)",
+              "BFCO-Bash Behavior"
+            ]
+          }
+        }
+      ],
+      "post_install": "Put 'BFCO Universal Support' directly below this mod. Run Pandora afterwards. Use the same fomod choices on both PCs."
+    },
+    {
+      "id": "bfco-universal-support",
+      "mo2_name": "BFCO Universal Support",
+      "version": "1.0.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/120091",
+      "nexus": {
+        "mod": 120091,
+        "file": 794908
+      },
+      "tier": "core",
+      "enabled": true,
+      "archives": [
+        {
+          "file": "BFCO Universal Support 120091 1.0.1 2026-08-25T10-01Z gbrZ4tKPz.zip"
+        }
+      ]
+    },
+    {
+      "id": "dmk",
+      "mo2_name": "Directional Movement Keys",
+      "version": "1.5.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/174499",
+      "nexus": {
+        "mod": 174499,
+        "file": 814265
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 970,
+      "archives": [
+        {
+          "file": "Directional Movement Keys 174499 1.5.1 2026-10-03T22-50Z eVtX7JAjK.zip"
+        }
+      ]
+    },
+    {
+      "id": "scar",
+      "mo2_name": "SCAR - Skyrim Combos AI Revolution",
+      "version": "1.06b + AE Support 1.06.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/72014",
+      "nexus": {
+        "mod": 72014,
+        "file": 352198
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 980,
+      "archives": [
+        {
+          "file": "SCAR - Skyrim Combos AI Revolution-72014-v1-06b-1674447816.7z",
+          "fomod": {}
+        }
+      ],
+      "post_install": "Put 'SCAR AE Support' directly below this mod. Run Pandora. Use identical choices on both PCs."
+    },
+    {
+      "id": "scar-ae-support",
+      "mo2_name": "SCAR AE Support",
+      "version": "1.06.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/77285",
+      "nexus": {
+        "mod": 77285,
+        "file": 794621
+      },
+      "tier": "core",
+      "enabled": true,
+      "archives": [
+        {
+          "file": "SCAR AE Support 77285 v1.06.2 2026-08-24T20-59Z kATsMWjJj.zip"
+        }
+      ]
+    },
+    {
+      "id": "er-movesets",
+      "mo2_name": "Elden Rim Moveset Collection (OAR)",
+      "version": "1.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/72220",
+      "nexus": {
+        "mod": 72220,
+        "file": 396900
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 990,
+      "archives": [
+        {
+          "file": "ER moveset collection (OAR)-72220-1-1-1686482090.zip"
+        }
+      ],
+      "post_install": "Use the same set on both PCs."
+    },
+    {
+      "id": "tk-dodge",
+      "mo2_name": "TK Dodge RE",
+      "version": "RE 0.55-rc3 + NG 1.1.0 + For-RE 3.18",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/56956",
+      "nexus": {
+        "mod": 56956,
+        "file": 402680
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1000,
+      "archives": [
+        {
+          "file": "TK Dodge RE-v0.55-rc3-56956-v0-55-rc3-1688194322.zip",
+          "fomod": {}
+        }
+      ],
+      "post_install": "MO2 priority: TK Dodge For RE meshes < Precision < TK Dodge RE < TK Dodge NG. Run Pandora afterwards. Leave TDM's own dodge off."
+    },
+    {
+      "id": "precision",
+      "mo2_name": "Precision",
+      "version": "2.0.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/72347",
+      "nexus": {
+        "mod": 72347,
+        "file": 351862
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1010,
+      "archives": [
+        {
+          "file": "Precision-72347-2-0-4-1674360214.7z",
+          "fomod": {
+            "Compatibility": [
+              "TK Dodge RE"
+            ]
+          }
+        }
+      ],
+      "post_install": "MCM on both PCs: weapon collisions, trails and impacts ON; Hitstop OFF; Hit Impulse OFF; Active Actor Distance at DEFAULT. Run Pandora."
+    },
+    {
+      "id": "precision-creatures",
+      "mo2_name": "Precision Creatures",
+      "version": "2.42",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/74887",
+      "nexus": {
+        "mod": 74887,
+        "file": 692174
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1020,
+      "archives": [
+        {
+          "file": "Precision Creatures-74887-2-42-1764337858.7z",
+          "fomod": {
+            "Required": [
+              "Main File"
+            ],
+            "Draugr Forward Get Up Fix": [
+              "No Get Up Fix"
+            ]
+          }
+        }
+      ],
+      "post_install": "Run Pandora with Precision Creatures ticked."
+    },
+    {
+      "id": "simple-timed-block",
+      "mo2_name": "Simple Timed Block",
+      "version": "2.3.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/130763",
+      "nexus": {
+        "mod": 130763,
+        "file": 800841
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1040,
+      "archives": [
+        {
+          "file": "Simple Timed Block - STBL 130763 2.3.0 2026-09-05T17-08Z XnIqaC805.7z",
+          "fomod": {
+            "Game Version": [
+              "Skyrim AE"
+            ]
+          }
+        }
+      ],
+      "post_install": "Use the same settings on both PCs."
+    },
+    {
+      "id": "killmove-fixes",
+      "mo2_name": "Killmove Fixes",
+      "version": "1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/140398",
+      "nexus": {
+        "mod": 140398,
+        "file": 588979
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1050,
+      "archives": [
+        {
+          "file": "Killmove Fixes-140398-1-0-1738208773.rar"
+        }
+      ]
+    },
+    {
+      "id": "saving-on-steed",
+      "mo2_name": "Saving on Steed - Horse Save Load Fix",
+      "version": "0.2.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/173629",
+      "nexus": {
+        "mod": 173629,
+        "file": 794284
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1060,
+      "archives": [
+        {
+          "file": "Saving on Steed - Horse Save Load Fix SKSE 173629 0.2.1 2026-08-24T05-20Z cE8hkAmRs.7z"
+        }
+      ],
+      "post_install": "After the first launch, confirm in skse64.log that SavingOnHorse.dll loaded on 1.6.1170."
+    },
+    {
+      "id": "dtry-elden-counter-dll",
+      "mo2_name": "dTry Plugin Updates - Elden Counter DLL",
+      "version": "1.0.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/85740",
+      "nexus": {
+        "mod": 85740,
+        "file": 794613
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1070,
+      "archives": [
+        {
+          "file": "Elden Counter 85740 1.0.4 2026-08-24T20-58Z GkqKVMY7i.zip"
+        }
+      ],
+      "post_install": "MO2 priority: Elden Counter < this DLL < Elden Counter - BFCO MCO Fix."
+    },
+    {
+      "id": "elden-counter",
+      "mo2_name": "Elden Counter",
+      "version": "1.6",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/65579",
+      "nexus": {
+        "mod": 65579,
+        "file": 279662
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1080,
+      "archives": [
+        {
+          "file": "Elden Counter-65579-1-6-1650933767.7z",
+          "fomod": {
+            "Elden Counter": [
+              "SSE v1.6+ (\"Anniversary Edition\")"
+            ]
+          }
+        }
+      ],
+      "post_install": "Run Pandora (Core includes Nemesis_engine files)."
+    },
+    {
+      "id": "elden-counter-bfco-fix",
+      "mo2_name": "Elden Counter - BFCO MCO Fix",
+      "version": "1.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/174642",
+      "nexus": {
+        "mod": 174642,
+        "file": 731195
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1090,
+      "archives": [
+        {
+          "file": "Elden Counter - BFCO-MCO fix-174642-1-1-1773479526.7z"
+        }
+      ],
+      "post_install": "Put it below Elden Counter and the dTry DLL so it overwrites them."
+    },
+    {
+      "id": "combat-pathing-revolution",
+      "mo2_name": "Combat Pathing Revolution",
+      "version": "0.30 + AE 0.30.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/86950",
+      "nexus": {
+        "mod": 86950,
+        "file": 369090
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1100,
+      "archives": [
+        {
+          "file": "Combat Pathing Revolution-86950-v0-30-1678975298.7z",
+          "exclude": [
+            "*.bak"
+          ]
+        }
+      ],
+      "post_install": "Put CPR AE (1.6.1170) directly below this mod."
+    },
+    {
+      "id": "project-gap-close",
+      "mo2_name": "Project Gap Close",
+      "version": "1.8.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/130830",
+      "nexus": {
+        "mod": 130830,
+        "file": 810271
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1110,
+      "archives": [
+        {
+          "file": "Project Gap Close 130830 1.8.2 2026-09-25T01-29Z hfH9s6ctZ.7z"
+        }
+      ]
+    },
+    {
+      "id": "ultimate-dragons",
+      "mo2_name": "Ultimate Dragons SE",
+      "version": "2.55/2.56 (1.6.1170 file)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/26374",
+      "nexus": {
+        "mod": 26374,
+        "file": 843855
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1120,
+      "archives": [
+        {
+          "file": "UltimateDragons AE 1.6.1170 26374 2.56 2026-11-23T08-32Z pQ0AZWAiU.7z"
+        }
+      ],
+      "post_install": "Install no NG DLL update (163377) and no Stomp Crash Fix optional. After running Pandora, check in-game that UD dragon attacks play."
+    },
+    {
+      "id": "oar-locomotion-packs",
+      "mo2_name": "Leviathan Animations II - Sprint",
+      "version": "Leviathan II Sprint 2.4; HAO OAR 2.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/82603",
+      "nexus": {
+        "mod": 82603,
+        "file": 350466
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1130,
+      "archives": [
+        {
+          "file": "Leviathan Animations II - Sprint-82603-2-4-1673973245.7z",
+          "subdir": "Leviathan Animations II - Sprint/data"
+        }
+      ]
+    },
+    {
+      "id": "smoothcam",
+      "mo2_name": "SmoothCam",
+      "version": "1.7.1 (ERT) or 1.8.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/41252",
+      "nexus": {
+        "mod": 41252,
+        "file": 813109
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1140,
+      "archives": [
+        {
+          "file": "SmoothCam 41252 1.8.1 2026-10-01T13-51Z QRde31pap.zip",
+          "fomod": {
+            "Select Version": [
+              "SmoothCam AE, Pre-1.7.99"
+            ],
+            "Select Plugin Type": [
+              "ESL"
+            ]
+          }
+        }
+      ],
+      "post_install": "Use a test profile only, and drop it on the first save-load failure."
+    },
+    {
+      "id": "animsync-together",
+      "mo2_name": "AnimSync Together",
+      "version": "0.12.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/189136",
+      "nexus": {
+        "mod": 189136,
+        "file": 792795
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1150,
+      "archives": [
+        {
+          "file": "AnimSyncTogether V0.12.1 189136 0.12.1 2026-08-21T15-30Z zYsEpQIDl.zip"
+        }
+      ],
+      "post_install": "Add rules in Data\\SKSE\\Plugins\\AnimSyncTogether\\Rules\\*.rules (in a separate MO2 mod) only for mods seen desyncing. Use identical rules on both PCs."
+    },
+    {
+      "id": "dynamic-animation-casting",
+      "mo2_name": "Dynamic Animation Casting NG",
+      "version": "3.2.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/73293",
+      "nexus": {
+        "mod": 73293,
+        "file": 398206
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1160,
+      "archives": [
+        {
+          "file": "Dynamic Animation Casting NG Plus-73293-3-2-4-1686888583.zip"
+        }
+      ],
+      "post_install": "Test that a remote player's cast animation does not double-fire."
+    },
+    {
+      "id": "idrc",
+      "mo2_name": "Intuitive Dragon Ride Control",
+      "version": "8.2.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/64679",
+      "nexus": {
+        "mod": 64679,
+        "file": 806692
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1170,
+      "archives": [
+        {
+          "file": "IDRC 64679 8.2.1 2026-09-17T16-48Z OyYrPu0eH.7z"
+        }
+      ],
+      "post_install": "First test vanilla Bend Will with the party leader riding, then IDRC."
+    },
+    {
+      "id": "ride-dragon-shouts",
+      "mo2_name": "Ride Dragon Shouts",
+      "version": "1.1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/65208",
+      "nexus": {
+        "mod": 65208,
+        "file": 271652
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1180,
+      "archives": [
+        {
+          "file": "RideDragonShouts_SE_ESPFO-65208-1-1-0-1647898042.7z"
+        }
+      ]
+    },
+    {
+      "id": "ordinator",
+      "mo2_name": "Ordinator - Perks of Skyrim",
+      "version": "9.35.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1137",
+      "nexus": {
+        "mod": 1137,
+        "file": 675234
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 1190,
+      "archives": [
+        {
+          "file": "Ordinator 9.35.0-1137-9-35-0-1760289511.zip"
+        }
+      ],
+      "post_install": "Load order: below all other perk-editing mods, above its patches. No optional perk-point files."
+    },
+    {
+      "id": "apocalypse",
+      "mo2_name": "Apocalypse - Magic of Skyrim",
+      "version": "10.3.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1090",
+      "nexus": {
+        "mod": 1090,
+        "file": 793875
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 1200,
+      "archives": [
+        {
+          "file": "Apocalypse 10.3.0 1090 10.3.0 2026-08-23T13-59Z 587RqTfqi.zip"
+        }
+      ],
+      "post_install": "On a new game, wait about 2 min in the start hub so the tome distribution script runs."
+    },
+    {
+      "id": "apocalypse-ordinator-patch",
+      "mo2_name": "Apocalypse - Ordinator Compatibility Patch",
+      "version": "15 Jan 2026 file",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1090",
+      "nexus": {
+        "mod": 1090,
+        "file": 709656
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 1210,
+      "archives": [
+        {
+          "file": "Apocalypse - Ordinator Compatibility Patch-1090-10-0-2-1768468501.zip"
+        }
+      ],
+      "post_install": "Load after both Apocalypse and Ordinator."
+    },
+    {
+      "id": "odin",
+      "mo2_name": "Odin - Skyrim Magic Overhaul",
+      "version": "3.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/46000",
+      "nexus": {
+        "mod": 46000,
+        "file": 793864
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1220,
+      "archives": [
+        {
+          "file": "Odin 3.2.0 46000 3.2.0 2026-08-23T13-29Z vlGiB9OB5.zip"
+        }
+      ],
+      "post_install": "Tomes are added by script about 90 s after load."
+    },
+    {
+      "id": "odin-ordinator-patch",
+      "mo2_name": "Odin - Ordinator Compatibility Patch",
+      "version": "24 Aug 2025 file",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/46000",
+      "nexus": {
+        "mod": 46000,
+        "file": 658698
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1230,
+      "archives": [
+        {
+          "file": "Odin - Ordinator Compatibility Patch-46000-3-0-0-1756035478.zip"
+        }
+      ],
+      "post_install": "Load after Odin and Ordinator."
+    },
+    {
+      "id": "edm-redux",
+      "mo2_name": "Elemental Destruction Magic Redux",
+      "version": "1.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/37211",
+      "nexus": {
+        "mod": 37211,
+        "file": 324214
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1240,
+      "archives": [
+        {
+          "file": "Elemental Destruction Magic Redux - 1.2.0-37211-1-2-0-1665843546.zip"
+        }
+      ]
+    },
+    {
+      "id": "edm-ordinator-patch",
+      "mo2_name": "EDM Redux - Ordinator Patch (Stormhand)",
+      "version": "1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/78026",
+      "nexus": {
+        "mod": 78026,
+        "file": 328348
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1250,
+      "archives": [
+        {
+          "file": "Elemental Destruction Magic Redux - Ordinator Patch - by Stormhand-78026-1-0-1-1667355596.7z"
+        }
+      ],
+      "post_install": "Load after EDM Redux and Ordinator. Its stale perk values are forwarded in the Co-op Conflict Resolution ESP."
+    },
+    {
+      "id": "no-time-slow-ordinator",
+      "mo2_name": "Spells Shouts Perks No Time Slow - Ordinator",
+      "version": "1.1 ('No Time Slow Ordinator' file)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/121611",
+      "nexus": {
+        "mod": 121611,
+        "file": 709507
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1260,
+      "archives": [
+        {
+          "file": "Spells Shouts Perks No Time Slow Ordinator-121611-1-1-1768428970.7z"
+        }
+      ],
+      "post_install": "Load after Ordinator; the Skyrim Together Reborn plugins load after it. The conflict ESP forwards the Ordinator 9.35.0 values over this plugin, which is built on 9.31.0."
+    },
+    {
+      "id": "triumvirate",
+      "mo2_name": "Triumvirate - Mage Archetypes",
+      "version": "1.8.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/39170",
+      "nexus": {
+        "mod": 39170,
+        "file": 237933
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1270,
+      "archives": [
+        {
+          "file": "Triumvirate 1.8.0-39170-1-8-0-1635603585.zip"
+        }
+      ],
+      "post_install": "House rule: no Horned Lord or Deer transformations in co-op."
+    },
+    {
+      "id": "thunderchild",
+      "mo2_name": "Thunderchild - Epic Shouts and Immersion",
+      "version": "4.11SSE",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1460",
+      "nexus": {
+        "mod": 1460,
+        "file": 40320
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1280,
+      "archives": [
+        {
+          "file": "Thunderchild v411-1460-4-11SSE.zip"
+        }
+      ],
+      "post_install": "Must be installed on BOTH PCs (shout mods present on only one PC caused crashes before STR 1.8.4)."
+    },
+    {
+      "id": "summermyst",
+      "mo2_name": "Summermyst - Enchantments of Skyrim",
+      "version": "4.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6285",
+      "nexus": {
+        "mod": 6285,
+        "file": 796022
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1290,
+      "archives": [
+        {
+          "file": "Summermyst 4.2.0 6285 4.2.0 2026-08-27T17-52Z bqv3tSsQQ.zip"
+        }
+      ]
+    },
+    {
+      "id": "wintersun",
+      "mo2_name": "Wintersun - Faiths of Skyrim",
+      "version": "3.3.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/22506",
+      "nexus": {
+        "mod": 22506,
+        "file": 809298
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1300,
+      "archives": [
+        {
+          "file": "Wintersun 3.3.0 22506 3.3.0 2026-09-22T18-56Z pQ0AZ397J.zip"
+        }
+      ]
+    },
+    {
+      "id": "andromeda",
+      "mo2_name": "Andromeda - Unique Standing Stones",
+      "version": "1.1.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/14910",
+      "nexus": {
+        "mod": 14910,
+        "file": 125471
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1310,
+      "archives": [
+        {
+          "file": "Andromeda 1.1.2-14910-1-1-2-1582458812.zip"
+        }
+      ],
+      "post_install": "House rule: nobody takes the Lover stone."
+    },
+    {
+      "id": "mickeys-healing",
+      "mo2_name": "Mickeys Healing Spells for Skyrim Together",
+      "version": "1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/164329",
+      "nexus": {
+        "mod": 164329,
+        "file": 686863
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1320,
+      "archives": [
+        {
+          "file": "Mickeys spells-164329-1-0-1762991834.zip"
+        }
+      ]
+    },
+    {
+      "id": "phenderix-magic-evolved",
+      "mo2_name": "Phenderix Magic Evolved",
+      "version": "4.2.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/172",
+      "nexus": {
+        "mod": 172,
+        "file": 268965
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1330,
+      "archives": [
+        {
+          "file": "Phenderix Magic Evolved - 4.2.1-172-4-2-1-1646786075.7z"
+        }
+      ],
+      "post_install": "Load ABOVE Ordinator."
+    },
+    {
+      "id": "fabulous-familiars",
+      "mo2_name": "Fabulous Familiars",
+      "version": "1.6.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/52320",
+      "nexus": {
+        "mod": 52320,
+        "file": 351113
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1340,
+      "archives": [
+        {
+          "file": "Fabulous Familiars-52320-1-6-1-1674160705.7z"
+        }
+      ],
+      "post_install": "Load after Odin and forward Odin's familiar stats in the Co-op Conflict Resolution ESP. Test that both clients see the same familiar species."
+    },
+    {
+      "id": "fury",
+      "mo2_name": "Fury - Animal Taming of Skyrim",
+      "version": "1.0.6",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/108212",
+      "nexus": {
+        "mod": 108212,
+        "file": 461410
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1350,
+      "archives": [
+        {
+          "file": "Fury 1.0.6-108212-1-0-6-1705262994.zip"
+        }
+      ],
+      "post_install": "Party leader owns at most 1-2 pets; tell them to wait before connecting or reloading."
+    },
+    {
+      "id": "fury-ordinator-patch",
+      "mo2_name": "Fury - Ordinator Compatibility Patch",
+      "version": "1.0.3",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/108212",
+      "nexus": {
+        "mod": 108212,
+        "file": 458067
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1360,
+      "archives": [
+        {
+          "file": "Fury - Ordinator Compatibility Patch-108212-1-0-3-1704448919.zip"
+        }
+      ],
+      "post_install": "Load after Fury and Ordinator."
+    },
+    {
+      "id": "waccf",
+      "mo2_name": "Weapons Armor Clothing and Clutter Fixes",
+      "version": "2.11.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/18994",
+      "nexus": {
+        "mod": 18994,
+        "file": 756901
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1370,
+      "archives": [
+        {
+          "file": "Weapons Armor Clothing and Clutter Fixes-18994-2-11-4-1779928314.7z",
+          "fomod": {
+            "WACCF": [
+              "Main File"
+            ],
+            "WACCF SkyPatched": [
+              "None"
+            ],
+            "Bashed Patch": [
+              "waccf_bashedpatchlvllistfix.esp"
+            ]
+          }
+        }
+      ],
+      "post_install": "Keep waccf_bashedpatchlvllistfix.esp near the end of the load order (above the Bashed Patch) when building the Bashed Patch. Install before Heavy Armory and OWL, and keep it active so those FOMODs detect it."
+    },
+    {
+      "id": "rare-curios-waccf-patch",
+      "mo2_name": "Rare Curios and WACCF Patch",
+      "version": "1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/162816",
+      "nexus": {
+        "mod": 162816,
+        "file": 680763
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1380,
+      "archives": [
+        {
+          "file": "Rare Curios and WACCF Patch-162816-1-0-1761514626.7z"
+        }
+      ],
+      "post_install": "Load after WACCF and ccBGSSSE037-Curios.esl."
+    },
+    {
+      "id": "ave",
+      "mo2_name": "Armor Variants Expansion",
+      "version": "2.0 (+ Patch Collection 2.6)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/34100",
+      "nexus": {
+        "mod": 34100,
+        "file": 140458
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1390,
+      "archives": [
+        {
+          "file": "Armor Variants Expansion-34100-2-0-1589724219.zip"
+        },
+        {
+          "file": "Armor Variants Expansion - Atronach Forge Addon-34100-2-5-2-1637624371.7z"
+        },
+        {
+          "file": "AVE-Hide normal fix-34100-2-1-1612912474.zip"
+        }
+      ],
+      "post_install": "Load the Atronach Forge Addon after AVExpansion.esp."
+    },
+    {
+      "id": "heavy-armory",
+      "mo2_name": "Heavy Armory - New Weapons",
+      "version": "6.4.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6308",
+      "nexus": {
+        "mod": 6308,
+        "file": 839777
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1400,
+      "archives": [
+        {
+          "file": "Heavy Armory FOMOD Installer 6308 6.4.2 2026-11-16T11-17Z XnIqaSnE0.7z",
+          "fomod": {
+            "Heavy Armory": [
+              "Main"
+            ],
+            "Meshes": [
+              "BSA"
+            ],
+            "Mod Options/OAR Folders": [
+              "Full Install"
+            ],
+            "WACCF and CCOR": [
+              "WACCF only"
+            ],
+            "Unofficial Skyrim Special Edition Patch": [
+              "USSEP"
+            ],
+            "Creation Club: Crossbow and Bolts": [],
+            "CC: Fishing": []
+          }
+        }
+      ],
+      "post_install": "In HA's MCM, choose Lite or full mode identically on both PCs at character creation and never switch. HA's leveled-list edits go through the Bashed Patch. Updating from any version before 6.3 needs a new game. OAR polearm animations must be identical on both PCs."
+    },
+    {
+      "id": "immersive-armors-iarr",
+      "mo2_name": "Immersive Armors",
+      "version": "IA 8.1 + Retexture 1.6 (half res) + Asdasfa 1.15.0 + IARR 3.5",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/3479",
+      "nexus": {
+        "mod": 3479,
+        "file": 5924
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1410,
+      "archives": [
+        {
+          "file": "Immersive Armors 8.1 SSE Test-3479-8-1.7z",
+          "fomod": {
+            "Options": []
+          }
+        }
+      ],
+      "post_install": "With only IA 8.1 installed, leave Hothtrooper44_ArmorCompilation.esp and Hothtrooper44_Armor_Ecksstra.esp active. After adding IA Retexture and Mesh Fixes (75891, Half Resolution), Asdasfa Tweaks (85433 + CBBE variant) and IARR (85913; FOMOD with the OWL Patch add-on, NOT the SPID add-on), hide both Hothtrooper44 .esp files and the Asdasfa .esp in MO2 on both PCs, as IARR instructs. Rebuild BodySlide Output on the host if IARR ships CBBE/HIMBO BodySlide projects. Rebuild the Bashed Patch and rerun the OWL Synthesis patcher, then ship."
+    },
+    {
+      "id": "zia",
+      "mo2_name": "Zim's Immersive Artifacts",
+      "version": "1.7.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/9138",
+      "nexus": {
+        "mod": 9138,
+        "file": 307456
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1420,
+      "archives": [
+        {
+          "file": "Zim's Immersive Artifacts V1.7.4-9138-V1-7-4-1660487328.rar",
+          "fomod": {
+            "Which artifacts would you like to install?": [
+              "All artifacts"
+            ]
+          }
+        }
+      ],
+      "post_install": "Use the identical install on both PCs."
+    },
+    {
+      "id": "owl",
+      "mo2_name": "Open World Loot",
+      "version": "2.8",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/49681",
+      "nexus": {
+        "mod": 49681,
+        "file": 743907
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1430,
+      "archives": [
+        {
+          "file": "Open World Loot-49681-2-8-1776686146.zip"
+        }
+      ]
+    },
+    {
+      "id": "owl-2x-patches",
+      "mo2_name": "Open World Loot 2.x Patches",
+      "version": "1.7.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/157537",
+      "nexus": {
+        "mod": 157537,
+        "file": 763900
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1440,
+      "archives": [
+        {
+          "file": "Open World Loot 2.X Patches 157537 1.7.1 2026-06-15T09-42Z Ae46W7Yn3.7z",
+          "fomod": {
+            "No Special Requirements": [
+              "Heavy Armory",
+              "Weapons Armor Clothing and Clutter Fixes",
+              "Immersive Weapons",
+              "Lock Related Loot"
+            ]
+          },
+          "exclude": [
+            "open world loot - immersive weapons.esp",
+            "open world loot - lock related loot.esp"
+          ]
+        },
+        {
+          "file": "OWL - Pre-Bash Delevelers 157537 1.7 2026-06-14T17-09Z MWx0rvpdK.7z",
+          "fomod": {
+            "Delevelers": [
+              "Heavy Armory WACCF"
+            ]
+          },
+          "exclude": [
+            "open world loot - immersive weapons.esp",
+            "open world loot - lock related loot.esp"
+          ]
+        }
+      ],
+      "post_install": "The Pre-Bash Deleveler (Prvti HA WACCF - Delev.esp) stays unticked in game: tools/loot_patches.py feeds it to the leveled-list merge only (build_only_plugins). Load the OWL 2.x patch plugins after OWL, HA, WACCF, IW and LRL.",
+      "build_only_plugins": [
+        "Prvti HA WACCF - Delev.esp"
+      ]
+    },
+    {
+      "id": "owl-ave-patch",
+      "mo2_name": "Open World Loot - AVE Patch",
+      "version": "1.3.1",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/49681",
+      "nexus": {
+        "mod": 49681,
+        "file": 237868
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1450,
+      "archives": [
+        {
+          "file": "Patch - Armor Variants Expansion-49681-1-3-1-1635563515.7z"
+        }
+      ],
+      "post_install": "Load after OWL and AVExpansion.esp."
+    },
+    {
+      "id": "immersive-weapons",
+      "mo2_name": "Immersive Weapons",
+      "version": "2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16788",
+      "nexus": {
+        "mod": 16788,
+        "file": 52498
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1460,
+      "archives": [
+        {
+          "file": "Immersive Weapons-16788-2.7z"
+        }
+      ],
+      "post_install": "Turn on the OWL 2.x Immersive Weapons patch. The 'Immersive Weapons' option is already ticked in the owl-2x-patches recipe, but 'open world loot - immersive weapons.esp' is excluded there. Remove that exclude from both owl-2x-patches archive entries, rebuild that mod, and load the patch after OWL and Immersive Weapons.esp. Then rebuild the Bashed Patch and rerun the OWL Synthesis patcher, and ship to the friend. Install identically on both PCs."
+    },
+    {
+      "id": "skyrim-weapons-expansion",
+      "mo2_name": "Skyrim Weapons Expansion",
+      "version": "1.3 (2K BSA) + Full Leveled List 1.4",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32500",
+      "nexus": {
+        "mod": 32500,
+        "file": 166392
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1470,
+      "archives": [
+        {
+          "file": "SWE - Full Leveled List Intergation 1.4-32500-1-4-1605342636.7z"
+        }
+      ],
+      "post_install": "Keep this mod disabled until 'Skyrim Weapons Expansion - 2k BSA' (Nexus 32500, file 166392) is downloaded and added as the first archive. Then enable it on both PCs, place SWE - Full Leveled List Integration.esp after USSEP and Skyrim Weapons Expansion.esp, rebuild the Bashed Patch, rerun the OWL Synthesis patcher, and ship. Do not install 'SWE - Traditional Leveled Lists' or the Listmaker patch."
+    },
+    {
+      "id": "lock-related-loot",
+      "mo2_name": "Lock Related Loot",
+      "version": "1.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11342",
+      "nexus": {
+        "mod": 11342,
+        "file": 32126
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1480,
+      "archives": [
+        {
+          "file": "Lock Related Loot-11342-1-2.rar"
+        }
+      ]
+    },
+    {
+      "id": "rich-skyrim-merchants",
+      "mo2_name": "Rich Skyrim Merchants",
+      "version": "2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1772",
+      "nexus": {
+        "mod": 1772,
+        "file": 29328
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1490,
+      "archives": [
+        {
+          "file": "Rich Skyrim Merchants-1772-2-0.rar",
+          "fomod": {
+            "Gold Multiplier": [
+              "2x More Gold"
+            ],
+            "Perk Changes": [
+              "No"
+            ]
+          }
+        }
+      ],
+      "post_install": "Use the same variant on both PCs."
+    },
+    {
+      "id": "immersive-citizens",
+      "mo2_name": "Immersive Citizens - AI Overhaul",
+      "version": "0.4.0.2 (AE file)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/173",
+      "nexus": {
+        "mod": 173,
+        "file": 292849
+      },
+      "tier": "recommended",
+      "enabled": true,
+      "install_order": 1500,
+      "archives": [
+        {
+          "file": "Immersive Citizens - AI Overhaul-173-0-4-0-2-1655813855.7z",
+          "fomod": {
+            "Install Options": [
+              "Core"
+            ]
+          }
+        }
+      ],
+      "post_install": "Use the same in-game options on both PCs. Load near the bottom, before Alternate Perspective."
+    },
+    {
+      "id": "fonixdata",
+      "mo2_name": "FonixData Lip Sync Fix",
+      "version": "latest",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/40971",
+      "nexus": {
+        "mod": 40971,
+        "file": 163332
+      },
+      "tier": "experimental",
+      "enabled": true,
+      "install_order": 1510,
+      "archives": [
+        {
+          "file": "FonixData File Mod Manager Install-40971-1-0-1601510699.7z"
+        }
+      ]
+    },
+    {
+      "id": "world-encounter-hostility-fix",
+      "mo2_name": "World Encounter Hostility Fix - Performance",
+      "version": "latest",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/91403",
+      "nexus": {
+        "mod": 91403,
+        "file": 396164
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1520,
+      "archives": [
+        {
+          "file": "World Encounter Hostility Fix -Performance Version-91403-0-4-1686275909.7z"
+        }
+      ]
+    },
+    {
+      "id": "mantella",
+      "mo2_name": "Mantella",
+      "version": "0.14",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/98631",
+      "nexus": {
+        "mod": 98631,
+        "file": 746801
+      },
+      "tier": "experimental",
+      "enabled": true,
+      "install_order": 1530,
+      "archives": [
+        {
+          "file": "Mantella-98631-0-14-1777401380.zip"
+        }
+      ],
+      "post_install": "Both PCs install and enable it with UIExtensions and FonixData Lip Sync Fix (plugins and scripts must match). HOST ONLY runs the backend: MantellaLauncher.dll starts SKSE\\Plugins\\MantellaSoftware\\Mantella.exe with the game (it skips this if one is already running), and it reads Documents\\My Games\\Mantella\\config.ini. That file points at the local Ollama model mantella-qwen3.5-9b (reasoning_effort none, 8K context), Piper TTS and Moonshine STT. Fast Response Mode must stay OFF: it plays the first line from Mantella.exe instead of in-game, so Skyrim Together never sends that line to the partner. Before connecting, the host runs `python -I tools\\mantella_mirror.py host`, which pushes each generated voice line to the friend over TCP 10579. FRIEND: `python -I tools\\mantella_mirror.py join <host-ip>` hides Mantella.exe (renames it .mohidden, outside the fingerprint) and receives the voice files, so Skyrim Together's dialogue sync plays the real line. Only the leader starts Mantella conversations, and only with NPCs the leader's client owns. Test in the Solo profile first (crash reports with Fuz Ro D'oh). See MANTELLA.md."
+    },
+    {
+      "id": "forgotten-city",
+      "mo2_name": "The Forgotten City",
+      "version": "1.8",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1179",
+      "nexus": {
+        "mod": 1179,
+        "file": 32847
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1540,
+      "archives": [
+        {
+          "file": "The Forgotten City-1179-1-8.zip"
+        }
+      ],
+      "post_install": "Create an MO2 profile 'Solo' by copying Coop. Enable The Forgotten City only there, together with Forgotten City Music Fixer, Forgotten City - Decree Spell Music Fix and Forgotten City - Azurite Weathers 3 Patch. Keep all four disabled in 'Coop' and out of the STR server load order. Launch Solo with skse64_loader, without STR. Solo saves cannot be moved into co-op."
+    },
+    {
+      "id": "fc-music-fixer",
+      "mo2_name": "Forgotten City Music Fixer",
+      "version": "2.2",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/54019",
+      "nexus": {
+        "mod": 54019,
+        "file": 222082
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1550,
+      "archives": [
+        {
+          "file": "The Forgotten City Music Bug Fixer - Version 2.2 (esl flagged)-54019-2-2-1629298590.zip"
+        }
+      ],
+      "post_install": "Enable only in the Solo profile."
+    },
+    {
+      "id": "fc-decree-music-fix",
+      "mo2_name": "Forgotten City - Decree Spell Music Fix",
+      "version": "1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/64730",
+      "nexus": {
+        "mod": 64730,
+        "file": 269113
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1560,
+      "archives": [
+        {
+          "file": "The Forgotten City decree Music Spell Fix-64730-1-0-1646864520.7z"
+        }
+      ],
+      "post_install": "Enable only in the Solo profile."
+    },
+    {
+      "id": "fc-azurite-patch",
+      "mo2_name": "Forgotten City - Azurite Weathers 3 Patch",
+      "version": "16 Oct 2026",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/195589",
+      "nexus": {
+        "mod": 195589,
+        "file": 821240
+      },
+      "tier": "experimental",
+      "enabled": false,
+      "install_order": 1570,
+      "archives": [
+        {
+          "file": "ForgottenCity Azurite3 Patch Plugin 195589 1 2026-10-16T17-42Z kATsMWLxZ.7z"
+        }
+      ],
+      "post_install": "Enable only in the Solo profile."
+    },
+    {
+      "id": "alternate-perspective",
+      "mo2_name": "Alternate Perspective",
+      "version": "4.1.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50307",
+      "nexus": {
+        "mod": 50307,
+        "file": 696437
+      },
+      "tier": "core",
+      "enabled": true,
+      "install_order": 1580,
+      "archives": [
+        {
+          "file": "Alternate Perspective-50307-4-1-0-1765368778.zip"
+        }
+      ],
+      "post_install": "Load at the bottom, after Immersive Citizens (before STR plugins and the conflict ESP). Talk to Matlara, then sleep in Helgen's Inn to start. Each player makes the character and picks a start OFFLINE, leaves the hub, saves, then connects (never during the vanilla Helgen cart)."
+    },
+    {
+      "id": "ap-reborn",
+      "mo2_name": "Alternate Perspective Reborn - Sovngarde Edition",
+      "version": "latest (23 Feb 2026)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/157405",
+      "nexus": {
+        "mod": 157405,
+        "file": 725144
+      },
+      "tier": "optional",
+      "enabled": false,
+      "install_order": 1590,
+      "archives": [
+        {
+          "file": "Alternate Perspective Reborn - Sovngarde Edition-157405-1-4-1771908899.7z"
+        }
+      ],
+      "post_install": "Load after AlternatePerspective.esp."
+    },
+    {
+      "id": "bodyslide",
+      "mo2_name": "BodySlide and Outfit Studio",
+      "version": "6.2.0",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/201",
+      "nexus": {
+        "mod": 201,
+        "file": 842905
+      },
+      "tier": "core",
+      "enabled": true,
+      "archives": [
+        {
+          "file": "BodySlide and Outfit Studio - v6.2.0 201 6.2.0 2026-11-21T21-35Z xDLPwUPQK.7z",
+          "exclude": [
+            "fomod/*"
+          ]
+        }
+      ]
+    },
+    {
+      "separator": "Generated Outputs"
+    },
+    {
+      "id": "pandora-output",
+      "mo2_name": "Pandora Output",
+      "generated": true,
+      "enabled": true,
+      "tool": "Pandora Behaviour Engine+ 5.0.0-beta"
+    },
+    {
+      "id": "bodyslide-output",
+      "mo2_name": "BodySlide Output",
+      "generated": true,
+      "enabled": true,
+      "tool": "python -I tools/skymod.py bodyslide (deterministic: same files on every PC; verified by sha1 in kit-info.json)",
+      "regenerate": "bodyslide"
+    },
+    {
+      "id": "loot-patches",
+      "mo2_name": "Loot Patches",
+      "generated": true,
+      "enabled": true,
+      "plugins_last": [
+        "LeveledListResolver.esp",
+        "OpenWorldLootPatch.esp"
+      ],
+      "tool": "python -I tools/loot_patches.py (Leveled List Resolver + OWL Synthesis patcher, built from source in Tools/LootPatchers; deterministic, sha256 in modlist/loot-patches.sha256). Rebuild after any plugin change, then re-sort so both esps load last."
+    },
+    {
+      "id": "local-settings",
+      "mo2_name": "Local Settings (per player)",
+      "local": true,
+      "enabled": true,
+      "note": "Per-player only (shader cache, frame cap, CS settings). Never shipped in the friend kit; ignored by the fingerprint."
+    }
+  ]
+}

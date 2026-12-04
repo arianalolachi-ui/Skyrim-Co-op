@@ -1,0 +1,42 @@
+[
+  {
+    "code": "bfco",
+    "active": true,
+    "priority": 1
+  },
+  {
+    "code": "evfmgo",
+    "active": true,
+    "priority": 2
+  },
+  {
+    "code": "colis",
+    "active": true,
+    "priority": 3
+  },
+  {
+    "code": "scar",
+    "active": true,
+    "priority": 4
+  },
+  {
+    "code": "tkuc",
+    "active": true,
+    "priority": 5
+  },
+  {
+    "code": "tdmh",
+    "active": true,
+    "priority": 6
+  },
+  {
+    "code": "tdmv",
+    "active": true,
+    "priority": 7
+  },
+  {
+    "code": "tdmlen",
+    "active": true,
+    "priority": 8
+  }
+]

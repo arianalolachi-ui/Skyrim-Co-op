@@ -1,0 +1,353 @@
+{
+  "coop_fingerprint": "5df7d986acac",
+  "target": "1.6.1170.0",
+  "parts": {
+    "game_exe": "1c9636207b4613254b03d76c410540e10b539dc9",
+    "plugins": [
+      [
+        "Skyrim.esm",
+        "4ddb1442ca6546cf47c6043b23aa3e8f43393ce2"
+      ],
+      [
+        "Update.esm",
+        "3a57a962c39588a4dfdd3193224063a20e03b450"
+      ],
+      [
+        "Dawnguard.esm",
+        "ddaa3f01e177dce2d293e3d08e3513da62ce4710"
+      ],
+      [
+        "HearthFires.esm",
+        "c5bef0e60a237a2f0a12beeedd57067411d6d017"
+      ],
+      [
+        "Dragonborn.esm",
+        "e5ba131cb443bd53c3898d751e538422678b6450"
+      ],
+      [
+        "ccBGSSSE001-Fish.esm",
+        "3bb605c3f110702790838c9d13a6490e5d5096a8"
+      ],
+      [
+        "ccQDRSSE001-SurvivalMode.esl",
+        "7a1c720d687c58358f7e703d6996901eb35304cf"
+      ],
+      [
+        "ccBGSSSE037-Curios.esl",
+        "cd9959a5f5eb9b7c8bef7c03272373f33036456d"
+      ],
+      [
+        "ccBGSSSE025-AdvDSGS.esm",
+        "1ea46821e843d9804e5b19962da4d00121efc4ac"
+      ],
+      [
+        "_ResourcePack.esl",
+        "1cdfb9b32552f73da2928c033853c678686a3031"
+      ],
+      [
+        "unofficial skyrim special edition patch.esp",
+        "aa9ff4dd0c56c916b33c57e58dd3ffe17628c639"
+      ],
+      [
+        "True Light.esp",
+        "e80dd58c17d22e8abf5048fd5f329fc1a86cb45a"
+      ],
+      [
+        "MajesticMountains_Landscape.esm",
+        "c0a52d6395dd7e6dde2fedeca534587293200671"
+      ],
+      [
+        "MajesticMountains_Moss.esp",
+        "9cf79817020ec82e47be9fbfa02504b3c2e72620"
+      ],
+      [
+        "ATLM.esp",
+        "38cfd4f9f199a2bb7e5cb6e600f2669af9e55e50"
+      ],
+      [
+        "Expressive Facegen Morphs.esl",
+        "a8c2d804a72aed882291a6886049436151d05768"
+      ],
+      [
+        "TrueHUD.esl",
+        "57c8fb8e246893ac163882e4777a2d578929ad1b"
+      ],
+      [
+        "SCSI-ACTbfco-Main.esp",
+        "7897a01224b485375c4f9a27b1ebea90f25e773b"
+      ],
+      [
+        "SkyUI_SE.esp",
+        "c63793d2eb60ecb19552eaf350469caa53799125"
+      ],
+      [
+        "SMIM-SE-Merged-All.esp",
+        "8fd943fa0a39dd080966d3fadb96b789cea6a0cb"
+      ],
+      [
+        "SkyrimTogether.esp",
+        "bd50801818076dcde63f6a48c23a4def70ee713a"
+      ],
+      [
+        "SkyrimTogetherQuestPatches.esp",
+        "ecae0304f37219b551c6fb83e24760451a750985"
+      ],
+      [
+        "MCMHelper.esp",
+        "db01f73b20eac3cdb917db5ac7b78307061a3436"
+      ],
+      [
+        "UIExtensions.esp",
+        "5f0a51e438f632a8e86a39d31abe2df45ca1e975"
+      ],
+      [
+        "BetterThirdPersonSelection.esp",
+        "37c46e7796f6c780e893485d4090244f73be03a3"
+      ],
+      [
+        "weapons armor clothing & clutter fixes.esp",
+        "0ffa45a9b02a3c038d423b7c113cbc423a380162"
+      ],
+      [
+        "Open World Loot.esp",
+        "dbd27d8295bbaa47f0c882aa5b55e3a217ea7861"
+      ],
+      [
+        "AVExpansion.esp",
+        "ff9826f207b695e06e46683cbd7a4abbbf3b4092"
+      ],
+      [
+        "Open World Loot - AVExpansion Patch.esp",
+        "850833de4883eeeea623af6442f9abc226b07ad1"
+      ],
+      [
+        "Hothtrooper44_ArmorCompilation.esp",
+        "60b63942f4c3a11558e8abf6ce667bfdc41baba5"
+      ],
+      [
+        "MajesticMountains.esp",
+        "de3127df05aa985a40b1a131bbb5167b15367a79"
+      ],
+      [
+        "Cathedral Landscapes.esp",
+        "19750aa2eae8b557d399d3d605136c120266fd9e"
+      ],
+      [
+        "Window Shadows Ultimate.esp",
+        "5cb08d58a097c0d7e4fb3425f34cc70a17dce82f"
+      ],
+      [
+        "CS Light.esp",
+        "2a57f4c06340a211d3031b306c606b92b7d78538"
+      ],
+      [
+        "Window Shadows Ultimate Supplement.esp",
+        "4ba774b18aeb198cf5be3249cb3d92c98d0d7a66"
+      ],
+      [
+        "True Light - WSU patch.esp",
+        "b9ca2893210077bbff78fe857f390d6f48b1e343"
+      ],
+      [
+        "True Light Exteriors.esp",
+        "114a1ba21d9fa0deec9ce66f7e7ac4b9b7671a9a"
+      ],
+      [
+        "True Light - USSEP Patch.esp",
+        "56a5e4a62835e3d6747576029e99859c7b9a0f53"
+      ],
+      [
+        "Azurite Weathers III.esp",
+        "97544f164a6767e0ced3d0f6cb1f9f9e4e0984f0"
+      ],
+      [
+        "Azurite Weathers III - Darker Nights.esp",
+        "1ea6d03fcf37a5fdd72302039386435636753546"
+      ],
+      [
+        "IcePenguinWorldMap.esp",
+        "2fe6d01fdc301a37105cefbd1cac22a14ccad5ce"
+      ],
+      [
+        "RaceMenu.esp",
+        "c7f97f37c6229296a04d8fa1f3a7c54c949d10d6"
+      ],
+      [
+        "RaceMenuPlugin.esp",
+        "c98d047c63954bde4ab44f9789c15417c7caf5ce"
+      ],
+      [
+        "CBBE.esp",
+        "c88c959d62986b0102892feb51dccf859a0b5bd9"
+      ],
+      [
+        "RaceMenuMorphsCBBE.esp",
+        "a69c7e11bfea738fd87c4fa195f1e3a32d426037"
+      ],
+      [
+        "HIMBO.esp",
+        "1b175a26f1f29e58973de65bafcaa5a3f654a240"
+      ],
+      [
+        "RaceMenuMorphsHIMBO.esp",
+        "322b129468e953cecffa8ace4b2db7ee066dca14"
+      ],
+      [
+        "KS Hairdo's.esp",
+        "2b5fdc5c980b22ca3aeea7991bf3592ce5e3a494"
+      ],
+      [
+        "TheEyesOfBeauty.esp",
+        "055e2404b89be7c16b6bb266b2790cb7d6c86d07"
+      ],
+      [
+        "Brows.esp",
+        "15aa50e3a654d1c18f18f734d525b617f102b986"
+      ],
+      [
+        "TrueDirectionalMovement.esp",
+        "c8928f8a09b6712aee36c60059d18bc5ae43bd05"
+      ],
+      [
+        "scar-adxp-patch.esp",
+        "a0e18b7da9683caff7528324df96ad5daeb8828e"
+      ],
+      [
+        "Precision.esp",
+        "089ca9a61ed502b8ac94e96d28e079202f2173ac"
+      ],
+      [
+        "SimpleTimedBlock.esp",
+        "be7ba84c5a7c3e79e738225c0d3ea887c26d69ae"
+      ],
+      [
+        "EVE - KillMove Fixes.esp",
+        "2e427ebbf737ae22ed8c011181e45e15d3afdd22"
+      ],
+      [
+        "Odin - Skyrim Magic Overhaul.esp",
+        "851eb9e5a86681421b2a99ffe2c9d84fbc263c57"
+      ],
+      [
+        "Open World Loot - WACCF.esp",
+        "9890ccca52882639a9cc8adfadaee03a79278309"
+      ],
+      [
+        "PrvtI_HeavyArmory.esp",
+        "6e0041a87d0282efb827e3aab185c8b6b1dd2f1d"
+      ],
+      [
+        "ZIA_Complete Pack.esp",
+        "87a55231881445ce09272bfff05099d73b1f9ca5"
+      ],
+      [
+        "Apocalypse - Magic of Skyrim.esp",
+        "7e5c55b7361ff9a8a5ea81d4575be58ea3ed4d1d"
+      ],
+      [
+        "Elemental Destruction Magic Redux.esp",
+        "59e7faddf9c37a9d1778cc119dee2a43a408696e"
+      ],
+      [
+        "Rare Curios + WACCF Patch.esp",
+        "2a85117a0aaf9cf3d80b46d1a23a83b9eeecb9cc"
+      ],
+      [
+        "Armor Variants Expansion - Atronach Forge Addon.esp",
+        "9608ecb8781dfe56def7f2979aecc26382837242"
+      ],
+      [
+        "PrvtI_HeavyArmory_WACCF_Patch.esp",
+        "a30d83eec5bddc3d4a509b0c2590ba79bc2c46bf"
+      ],
+      [
+        "PrvtI_HeavyArmory_USSEP_Patch.esp",
+        "f009394a2014815e81f702ac1e7872d0cc73ecae"
+      ],
+      [
+        "Hothtrooper44_Armor_Ecksstra.esp",
+        "ac2809beef6b097bfa73ef1afca3aebe3a307919"
+      ],
+      [
+        "Open World Loot - Heavy Armory.esp",
+        "07c1188f853fa7025b899355ce6d9ca46d157dcd"
+      ],
+      [
+        "Mantella.esp",
+        "904443490cf9a930c50e76a01d83daa8b9a12d54"
+      ],
+      [
+        "Immersive Citizens - AI Overhaul.esp",
+        "2a8a0e26c0c7f9fdc47058a5ec198c04a85067c4"
+      ],
+      [
+        "Ordinator - Perks of Skyrim.esp",
+        "62373fb8ee8cba57b8a285d6f115297ff7b5269a"
+      ],
+      [
+        "Apocalypse - Ordinator Compatibility Patch.esp",
+        "34c3a7cac9e342664b520602c0d698eab71a343f"
+      ],
+      [
+        "Odin - Ordinator Compatibility Patch.esp",
+        "a31eb20be2718229ba1987b705fb4f245fe30414"
+      ],
+      [
+        "ElementalDestructionReduxOrdinatorPatch.esp",
+        "4fcc027ab09e4734d2a687bf694de4127aaa8c23"
+      ],
+      [
+        "SpellsShoutsPerks_No_TimeSlow_Ordinator.esp",
+        "cd3622d0e56aa47df97b4d4729cee3d427284ed9"
+      ],
+      [
+        "AlternatePerspective.esp",
+        "ce05b9708b8740c5c16ae3b21be966576d37bae8"
+      ],
+      [
+        "TL - Alternate Perspective Patch.esp",
+        "f47c7826dbb14c0b385bdf7cbd724e3900632b95"
+      ],
+      [
+        "Water for ENB (Shades of Skyrim).esp",
+        "54107812c22b891c80eca319e2168ec79ac28515"
+      ],
+      [
+        "WACCF_BashedPatchLvlListFix.esp",
+        "e1f01924c017d77c7305e9ee8cc6305ae04f1445"
+      ],
+      [
+        "LeveledListResolver.esp",
+        "c5ab8b285242eaf6a01dcdecf6aafed5ac5c976d"
+      ],
+      [
+        "OpenWorldLootPatch.esp",
+        "6ee22fc4a83a002f864cdc0ba6ab1410817a2d47"
+      ]
+    ],
+    "skse_dlls": {
+      "count": 168,
+      "sha1": "067ddd206903c8c5bcf7725df052483a338d77ef"
+    },
+    "scripts": {
+      "count": 321,
+      "sha1": "c45488aa6a6b9f2a7e5bacf2b8e7264dcc625e5e"
+    },
+    "behaviors": {
+      "count": 21,
+      "sha1": "813aa048a0507bb1f1e6c34c459477bbebae1cda"
+    },
+    "skse_configs": {
+      "count": 217,
+      "sha1": "fda2ae5305c1479f9135353e4d65e9a7cda0df7e"
+    },
+    "spid_kid_bos": {
+      "count": 5,
+      "sha1": "420b29bab5e66b654c9af7426278bb199cd51ac6"
+    },
+    "multiplayer_client": {
+      "count": 298,
+      "sha1": "8044d70051eaaa08ff6075418c4b3dfccedde0a0"
+    }
+  }
+}

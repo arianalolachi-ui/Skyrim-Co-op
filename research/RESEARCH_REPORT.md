@@ -1,0 +1,228 @@
+# Co-op Modded Skyrim: Research Report
+
+*For both players. Compiled 2026-11-25. The machine-readable version of every decision below is `research/manifest.json`. It passes `python -I tools/skymod.py check-manifest` with 0 errors at both `--tier recommended` and `--tier experimental`.*
+
+## At a glance
+
+| | Decision |
+|---|---|
+| Multiplayer | **Skyrim Together Reborn (STR) 1.8.4**, official build, the "sse1.6.1170" file |
+| Game version on both PCs | **SkyrimSE.exe 1.6.1170.0** in an MO2 "Stock Game" folder, using the **hybrid layout**: the 1.6.1170 exe and Shaders BSA, with all other game data from the 1.7.104 Steam install |
+| Script extender | SKSE64 **2.2.8** for 1.6.1170. Address Library **All in One v13** |
+| Mod manager / sync | Mod Organizer 2.5.2 portable. A private **Wabbajack** list gives the friend a byte-identical copy |
+| Host and party leader | **Player 1** (RTX 4090 / i9-13900K): runs the server and leads the party for the whole playthrough |
+| Size | Co-op core plus recommended mods ≈ **25 GB**. Everything including the experimental tier ≈ **39 GB** (budget 65 GB) |
+| Mods in the manifest | 166 entries: 47 core, 61 recommended, 34 optional, 24 experimental. 50 more are listed as excluded, each with a reason |
+
+Wishlist outcome: **14 delivered** (8 of them with co-op caveats), **3 delivered with heavy caveats or experimental** (LLM NPCs, pets, dragon flying), **1 single-player only** (The Forgotten City) and **2 not possible in co-op** (seeing each other as map markers, and two players on one horse). Details are in section 4.
+
+---
+
+## 1. The multiplayer foundation
+
+### What Skyrim Together Reborn is
+STR ([Nexus 69993](https://www.nexusmods.com/skyrimspecialedition/mods/69993), [GitHub](https://github.com/tiltedphoques/TiltedEvolution)) is the open-source co-op mod for 2 to 8 players. It lets you play the normal Skyrim campaign together. Version 1.8.4 came out on 22 Oct 2026, and the team released four versions between September and October 2026. Steam only supplies the game licence: STR has its own server and connects by IP address, with no Steam invites.
+
+### Hosting and joining
+1. **The host (player 1)** runs `SkyrimTogetherServer.exe` from the same STR 1.8.4 package. Edit `SkyrimTogetherReborn\config\STServer.ini` only while the server is stopped:
+   - `sPassword=<secret>`, `bAnnounceServer=false`
+   - `bEnableModCheck=true`, then copy the Coop profile's `loadorder.txt` into a `Data` folder next to the server exe. The console should print "ModPolicy is active", and anyone whose plugin list differs is refused.
+   - `bAllowSKSE=true`, `bAllowMO2=true`, `bPremiumMode=true` (60 ticks per second), `bSyncPlayerCalendar=true` (Azurite's seasons follow the date), `bEnableItemDrops=false` (it has caused crashes), `bEnableMiscQuestSync=false` (experimental).
+   - For MorphSync: install the STRPM relay resource into `Data/SkyrimTogetherReborn/resources/strpm-chat-relay/`. The server log must show `[STRPM] Chat relay v4 loaded`.
+2. **Network.** STR uses port **10578, TCP and UDP**. Pick one way for the friend to reach it:
+   - **ZeroTier** (recommended, no router changes): both of you join the same ZeroTier network, and the friend connects to the host's ZeroTier IP. The STR wiki has a ZeroTier guide. Radmin VPN or Hamachi also work.
+   - **Port forwarding**: forward TCP and UDP 10578 to the host PC, and the friend connects to the host's public IP:10578.
+   - A rented server (G-Portal, Pingperfect and similar). This adds no local load, but player 1 has the stronger PC anyway.
+3. **In game**, launch the "Skyrim Together Reborn" executable *through MO2*, never through Steam (Steam must still be running). Finish the start scenario, then press **F2 or Right-Ctrl** and choose Connect. The host enters `127.0.0.1`; the friend enters the ZeroTier or public IP and the password. Run Skyrim windowed or borderless, otherwise the STR UI may not appear.
+4. **Party.** F2 > Player Manager > Launch Party. The **same leader (player 1) for the whole playthrough**. The leader talks to quest NPCs, loots quest items and enters locations first. F3 is the quest debugger.
+
+### What syncs (STR 1.8.4)
+| Synced | Partly synced | Not synced |
+|---|---|---|
+| Player movement and animations, NPCs (position, AI, combat, death, leveled NPCs), main and side quests (through the leader), combat, projectiles, summons, vanilla spells and slow-time, inventory and equipment, werewolf and Vampire Lord, mounting, world time (server-owned), weather (decided by the leader), death and respawn | Containers (chests sync; dropped items do not unless `bEnableItemDrops`; vanilla player-home chests stay private on purpose), magic from mods ("only sync by accident"), XP (combat skills only), appearance (vanilla only; body morphs through MorphSync), followers and pets (AI runs on the owning client), misc quests (experimental) | Player markers on the map or compass, two players on one horse, voice chat (use Discord), LLM-generated voices, RaceMenu sculpt, overlays, RGB hair colour and height, facial expressions, time skipping (sleep and wait are blocked) |
+
+### Limits to keep in mind
+- STR officially supports no mods beyond itself, SKSE and Address Library. Everything else is at your own risk. That is why this list leans on mods that already ship in **Elden Rim Together** (the only maintained STR Wabbajack list, which also runs on 1.6.1170) and on reports from the STR Mod-Compatibility tracker.
+- Both players must load **identical** plugins, scripts, DLLs, skeleton, behavior files and generated patches. Textures, graphics presets and INIs may differ.
+- There is no save reloading in co-op: disconnect first. The custom death system respawns you nearby.
+- NPC AI runs on whichever client "owns" the NPC. Normally that is the leader, but ownership moves to the other player when the leader leaves the cell. Stay together.
+
+---
+
+## 2. Game version: 1.6.1170 (hybrid layout) and how to set it up
+
+### Why 1.6.1170 rather than the installed 1.7.104
+STR works on both versions. The deciding factor is the SKSE plugin ecosystem. Three months after Bethesda's 1.7.99/1.7.104 update, RaceMenu still has only a beta on 1.7.104, and many combat and animation DLLs have no proper build. On 1.6.1170, every wish on the list has stable, widely used builds. Elden Rim Together and Lexy's LOTD guide both target 1.6.1170.
+
+### The USSEP conflict and how we resolved it
+The research and the two audits disagreed on one point. The current Unofficial Patch, **USSEP 4.3.9c, needs 1.7.99+ master files**, and USSEP is a hard requirement of Open World Loot, WACCF, World Encounter Hostility Fix and others. There were two valid options:
+
+- **(a) True 1.6.1170 masters + the archived USSEP 4.3.8a.** Elden Rim Together does this. 4.3.8a is still downloadable from Nexus's archived tab, but the USSEP team does not support it, and Wabbajack downloading archived files is unconfirmed.
+- **(b) Hybrid layout + current USSEP 4.3.9c (chosen).** The 1.6.1170 `SkyrimSE.exe` and `Skyrim - Shaders.bsa` from Valve's own depots, with all other data from the 1.7.104 Steam install. This is byte-for-byte the "Best of Both Worlds" patcher's layout, and it is what Lexy's 1.6.1170 guide runs, together with WACCF, Heavy Armory, Immersive Armors, ZIA, OWL and The Forgotten City.
+
+**Why (b):** player 1's Stock Game was already built this way by `tools/setup-stock-game.ps1` (verified: exe 1.6.1170.0, Skyrim.esm 249,752,131 bytes, Update.esm 19,121,864 bytes). It uses the supported USSEP, and every file is a main file Wabbajack can download. **Both PCs must use the same method.** If you ever switch to (a), switch together and swap USSEP to 4.3.8a.
+
+### Setup steps (each player)
+1. Let Steam finish installing 1.7.104. Launch it once from Steam to the main menu, then quit. Set Steam > Properties > Updates to "Only update this game when I launch it".
+2. Open the Steam console (`Win+R` → `steam://open/console`) and run:
+   - `download_depot 489830 489832 8042843504692938467` (contains `Skyrim - Shaders.bsa` 1.6.1170)
+   - `download_depot 489830 489833 1914580699073641964` (`SkyrimSE.exe` 1.6.1170)
+3. Run `pwsh -File tools\setup-stock-game.ps1` (hybrid is the default mode). It copies the Steam game into `MO2\Stock Game`, puts the 1.6.1170 exe and Shaders BSA on top, checks file sizes and points MO2 at the folder. The Steam install itself is never touched.
+4. Rename `%LOCALAPPDATA%\Skyrim Special Edition\ContentCatalog.txt` (a left-over 1.7.x catalog can crash 1.6.1170).
+5. SKSE **2.2.8** (Nexus 30379, *Old files*, "Steam 2.2.8"): put `skse64_1_6_1170.dll` and `skse64_loader.exe` into `Stock Game`, and install the Scripts folder as the MO2 mod "SKSE64 Scripts". *The instance currently has 2.2.6; it works, but replace it with 2.2.8 on both PCs and do one STR connect test.*
+6. Address Library **All in One v13** (Nexus 32444 main file). It includes `versionlib-1-6-1170-0.bin`, which corrects the foundation research's advice to avoid v13. The v11 file installed now also works, but it is archived on Nexus.
+7. STR 1.8.4 **sse1.6.1170** build (already installed as an MO2 mod with its MO2 executable).
+8. Never press Play in Steam and never "Verify integrity of game files". Keep the depot downloads as a backup.
+
+### Keeping the two PCs identical
+- Player 1 builds and tests everything, then compiles a **private Wabbajack list**. The friend installs it with "Install from disk", and Wabbajack downloads each mod from Nexus with the friend's own account.
+- **Generated outputs are built once on player 1's PC and shipped**, never rebuilt by the friend: Pandora Output, BodySlide Output, the Bashed Patch, Synthesis Output, xLODGen/TexGen/DynDOLOD Output, the conflict-resolution ESP and the STR behavior configs. After any plugin change, rebuild in this order: Bashed Patch → Synthesis → xLODGen → TexGen → DynDOLOD → Pandora and BodySlide (if their inputs changed) → recompile Wabbajack → copy the new `loadorder.txt` to the server.
+- *Update 2026-11-26:* the Bashed Patch and the Synthesis run were replaced by the generated **Loot Patches** mod (`tools/loot_patches.py`: Leveled List Resolver, then the OWL patcher, both headless and byte-reproducible). The friend kit replaced Wabbajack. See CHANGE_PROCESS.md.
+- Before each session, both run `python -I tools/skymod.py fingerprint`. The 12-character codes must match. `bEnableModCheck` only compares plugin names and order, not file contents, so the fingerprint is the real check.
+- Per-player differences (texture resolution, Community Shaders settings, BethINI preset, framerate cap) go in per-player MO2 mods or profile INIs, outside the shared files.
+
+---
+
+## 3. Version pins: where the newest file is the wrong one
+
+| Mod | Use | Do NOT use |
+|---|---|---|
+| SKSE64 | 2.2.8 (Old files) | 2.3.1 |
+| PapyrusUtil | 4.6 | 4.8 |
+| JContainers | 4.3.3 (Old files) | 4.3.2 / 4.3.4 |
+| MCM Helper | 1.6.2 (Old files) | 1.6.3 |
+| Papyrus Tweaks NG | 4.1.1 (Old files) | 4.2.1 |
+| Better Third Person Selection | 0.8.9 (Old files) | 0.9.0 |
+| Fuz Ro D'oh | 2.5 (Old files) | 2.6 |
+| LeveledList Crash Fix | 2.0.0 | 2.0.1 |
+| Bug Fixes SSE / Scrambled Bugs / Actor Limit Fix | "1.6.629.0 and later" files | "1.7.99 and later" files |
+| Engine Fixes | 7.0.20 + Preloader v7 | 7.0.21 beta |
+| Skyrim Souls RE / Ultimate Dragons / CPR AE | the dedicated 1.6.1170 file | the 1.7.104 file |
+| OAR / TDM / TrueHUD / Precision / Paired Anim. Impr. / Anim. Queue Fix | 3.2.0 / 2.2.7 / 1.1.9 / 2.0.4 / 1.0.2 / 1.0.1 | the Aug–Sep 2026 "1.7.99+" rebuilds, until `skse64.log` shows they load on 1.6.1170 |
+| moreHUD | 5.2.2.0 | 5.4.x (uploaded today) |
+| SkyPatcher | 7.1.3 AE | 8.x until checked |
+
+---
+
+## 4. The wishlist, one by one
+
+### 1. Multiplayer co-op: Skyrim Together Reborn ✅ delivered
+STR 1.8.4 official, sse1.6.1170 build, with STRPM 0.10.1 (the messaging layer for add-ons). *Alternatives:* the Skyrim Together Plus fork adds proximity voice and party saves, but it is less tested and makes players invisible with SSE Engine Fixes, which Community Shaders needs. SkyMP is an MMO-style server, not campaign co-op. **Co-op:** works. Optional: Skyrim Together Tweaks, only if F2 is unreliable.
+
+### 2. LLM voice models for NPCs ⚠️ delivered with heavy caveats (experimental)
+**Mantella 0.14** (it states support "up to .1170"). Both PCs install it so the plugins match, but **only player 1 runs the backend**. Turn off the actions that move or recruit NPCs. For low latency, use an OpenRouter model sorted by latency, Lazy lip sync and Fast Response Mode. Local Piper TTS and Moonshine STT run on the CPU, which leaves the 4090 for the game.
+**Limitation:** STR only sends a sound *filename* and subtitle text, so the friend never hears the generated voice. They hear it over Discord, or a Discord stream of the game audio. Mantella's page also reports crashes with Fuz Ro D'oh, which Alternate Perspective requires, so test Mantella in the Solo profile first. *Alternatives:* SkyrimNet 1.3.1 and CHIM 3.5.1 are richer, but they drive nearby NPCs on each client independently, so they are **Solo profile only**. Never install two LLM frameworks in one profile. Cost: Mantella's default model is free but rate-limited; paid models cost roughly cents per hour.
+
+### 3. Magic packs, lots of options ✅ delivered with caveats
+**Apocalypse 10.3.0** (175 spells, core), **Odin 3.2.0** (125 spells plus vanilla-spell fixes) and **Elemental Destruction Magic Redux 1.2.0** (earth, water and wind schools), each with its Ordinator patch. Optional: Triumvirate, Thunderchild, Summermyst, Wintersun, Andromeda, and **Mickeys Healling Spells** for healing each other. Experimental: Phenderix Magic Evolved. These packs mostly use vanilla spell types (projectiles, runes, cloaks, summons), which STR syncs.
+**House rules:** never cast Apocalypse's *Prepare for Adventure* (its items leak into the partner's inventory) or *Ocato's Recital* (its buffs are shared with the whole cell). Treat Rift Bolt, Entomb and Grace of Water as untested. No Triumvirate shapeshifts. Both PCs must have every magic and shout mod, because STR 1.8.4 fixed a crash caused by shout mods only one player had.
+*Rejected:* Mysticism (excludes Odin), Magic Together – Revisited (overwrites Odin's healing edits), Natura (duplicates EDM), and Arcanum, Forgotten Magic Redone and Sacrosanct (heavy per-client scripts; Solo only).
+
+### 4. Inventory lag fix and other lag fixes ✅ delivered with caveats
+**Inventory Lag Fix 1.2.0**: the author measured inventory opening at 1,159 items going from 4.1 s to 0.28 s. It is client-side, writes nothing to the save and has an INI kill switch, but it is 6 days old, so test it Solo first. Inventory Refresh Fix is optional. Other lag and stability fixes: SSE Engine Fixes 7, SSE Display Tweaks, Papyrus Tweaks 4.1.1, Animation Queue Fix, Actor Limit Fix, and **Skyrim Souls RE** (keeps the world running while one of you is in the map, journal or barter menus; it needs Engine Fixes `MemoryManager = true`, which you must test under STR first).
+*Caveats:* network lag comes from STR's netcode and no client mod fixes it. Use a wired connection for the host, `bPremiumMode=true` and ZeroTier or port forwarding. S.L.A.C.K. (faster save and load) is on STR's "may not load well" list, so it is Solo only.
+
+### 5. Pets you can train and interact with ⚠️ delivered with caveats (experimental)
+**Fury – Animal Taming** (tame animals, feed them, train them, they level up) plus its Ordinator patch. STR runs pet and follower AI on the owning client and has open follower bugs. Rule: **only the party leader owns 1–2 pets**, and tells them to wait before connecting or reloading. Try it in a throwaway save first. Fabulous Familiars (each player summons their own animal) is also experimental: it hard-requires SPID, randomizes NPC familiars per client, and must load after Odin. *Alternative:* A Dog's Life (dog-focused); use it instead of Fury, never both.
+
+### 6. Graphics improvements ✅ delivered
+**Community Shaders 1.9.1** on both PCs: one lighting stack, per-player settings, lighter than ENB on the friend's mid-range card. Plus Skylighting, Wetness and Upscaling (DLSS/FSR/XeSS for the friend, DLAA on the 4090, frame generation off), with SSGI as a 4090-only option. Textures: **Skyrim 202X Downscale** (2K shared; player 1 may swap in 4K, a 6 GB-VRAM friend 1K), SMIM, Assorted Mesh Fixes, **Majestic Mountains**, **Cathedral Landscapes** (grass and landscape), **Water for ENB** (Community Shaders variant). LOD: xLODGen terrain plus **DynDOLOD 3**, generated once on the host. Optional: Happy Little Trees, NGIO grass cache, PGPatcher.
+*Caveat:* Community Shaders officially supports 1.6.1170 only "for now", so pin 1.9.1 for the whole campaign. *Rejected:* ENB (it would rule out True Light, and one player on ENB with the other on Community Shaders cannot share lighting plugins), NAT.CS III (needs a weather ESP that was deleted from Nexus), the full Skyrim 202X (24 GB).
+
+### 7. Ordinator ✅ delivered with caveats
+**Ordinator 9.35.0** plus the Apocalypse, Odin and EDM Redux Ordinator patches, plus **"No Time Slow Ordinator"** (made for STR: otherwise one player's slow-time perk slows both of you). A small **Co-op Conflict Resolution.esp**, built once in SSEEdit on the host, forwards the 9.35.0 values over older patches. Scrambled Bugs runs at default settings, and the stale 2021 Ordinator–Scrambled Bugs patch is excluded.
+**House rules (STR #71):** don't stack summon perks (Dwarven Cannon with Rat King or Necromancer crashes the partner). Bone Warriors can duplicate. Avoid Simulacrum. False Light does nothing for the non-host, and Wild Shrines and workbench upgrades don't sync.
+
+### 8. Immersive Citizens AI overhaul ✅ delivered with caveats
+**Immersive Citizens 0.4.0.2** (the "AE" file, which needs the Fishing CC item). There is no STR report either way. It is plugin data (AI packages), so it works if both PCs match. Its AI runs on the client that owns the NPC, which is the leader as long as you stay together. Test a cell hand-off in Whiterun before committing. Don't add town overhauls without an Immersive Citizens patch (Open Cities is flagged by STR).
+
+### 9. Better movement overhauls ✅ delivered with caveats
+**True Directional Movement 2.2.7** (360° movement, target lock, headtracking; STR ships official sync configs for it) + TrueHUD + **TK Dodge RE/NG** (STR has a config for it) + OAR locomotion and horse clip packs. All behaviors come from **Pandora** (the one engine), generated once and shared. SmoothCam is experimental, because STR's FAQ says it "may fail to load saves", although Elden Rim Together ships it.
+
+### 10. See each other on the map ❌ not possible as player markers
+Official STR 1.8.4 has no player markers on the map or compass, and no third-party mod adds them for the official build. **What works:** STR's party-synced blue custom waypoints (drop one on yourself; use the exterior world map until STR's waypoint crash fix ships), **F4** (a green glow on players visible through walls), Player Manager "teleport to player", and the party tab showing where members are. Add-ons: **A Quality World Map** (clearer map; resave its plugin to form 44 once) and optionally **Compass Navigation Overhaul** (shows the waypoint's name and distance on the compass). *Rejected:* Custom Markers Mini Map (it disables the vanilla waypoint STR syncs) and GPS Tracker (marked incompatible by STR).
+
+### 11. Realistic lighting ✅ delivered with caveats
+**True Light 3.6.5** (real lights on every candle and brazier, inverse-square falloff) + Light Placer 5.1.0 + **Luma Utility** + **ATLM** (neutral interior ambience, HDR) + CS Light + **Window Shadows Ultimate** (with XEMI Utility and BOS) + Azurite weathers. Optional: Embers XD, ISL Helper, Shadow Scene Node Crash Fix. Light levels affect NPC stealth detection, so keep lighting identical on both PCs.
+*Caveat:* Luma Utility and XEMI Utility do not state 1.6.1170 support. **Load-test them first.** If Luma fails, fall back to CS Light + Light Placer alone. *Rejected:* Lux (incompatible with this stack), Effects 11.
+
+### 12. BethINI ✅ delivered
+**BethINI Pie 4.17** as an MO2 executable on each PC: Reset → preset (4090: High or Ultra; friend: Medium or High) → Recommended Tweaks → Borderless Windowed → Tree LOD Distance 0 (DynDOLOD). **These must match:** `uGridsToLoad=5` and `iMinGrassSize=60`. Display Tweaks owns the framerate cap and Havok; don't set Havok FPS in BethINI.
+
+### 13. Engine bug fixes (Bug Fixes SSE) ✅ delivered
+**Bug Fixes SSE v10** (1.6.629+ file), **SSE Engine Fixes 7.0.20** (endorsed by the STR FAQ), **powerofthree's Tweaks**, Scrambled Bugs, USSEP 4.3.9c, Crash Logger SSE (the only crash logger). Only the two free-camera fixes overlap between Display Tweaks and Engine Fixes; turn them off in Display Tweaks. Engine Fixes TOML settings, with EF7 key names: `RegularQuicksaves = true`, `SaveGameMaxSize = true`.
+
+### 14. More items ✅ delivered
+**WACCF 2.11.4** (with the Rare Curios patch), **Heavy Armory 6.4.2** (about 150 weapons; choose Lite or Full mode identically at character creation), **Immersive Armors through IARR** (the version without the MCM and scripted distribution, which makes it co-op safe), **Armor Variants Expansion** (STR-tested), **Zim's Immersive Artifacts**. Optional: Immersive Weapons, Skyrim Weapons Expansion (both STR-tested).
+
+### 15. Modded loot tables ✅ delivered
+**Open World Loot 2.8** (ships in Elden Rim Together) + OWL 2.x Patches + the OWL AVE patch + a **Wrye Bash Bashed Patch** (leveled lists only; never import True Light's light or cell records; no Timescale tweak) + the **OWL Synthesis Patcher** output. All generated once on the host. Optional: Lock Related Loot, Rich Skyrim Merchants. *Rejected:* Morrowloot Ultimate, RoleRim (random breakage rolls differently on each client), Synthesis RPG Loot. Avoid loot added at runtime or at random (SPID chance rules): STR #195 shows it desyncs.
+
+### 16. Tandem riding ❌ not possible
+STR breaks the second rider's camera and animation. Issue #545 was closed "not planned", and a pull request to block double mounting was closed unmerged. Ride Sharing / RSE only seat NPCs. *Closest:* each of you rides your own horse, with TDM's 360° mounted movement (synced by STR) and the Saving on Steed load fix.
+
+### 17. Flying on dragons ⚠️ delivered with caveats (experimental)
+Vanilla Dragonborn **Bend Will** dragon riding exists, and STR syncs dragons as creatures. Player dragon riding under STR is undocumented, though. Test it first with the leader riding. Then add **Intuitive Dragon Ride Control 8.2.1** (proper steering and combat; no TDM target-lock patch needed with TDM 2.2.7) and Ride Dragon Shouts. Free flight (Dragon Aspect Flight) is Solo only.
+
+### 18. Pretty combat animations ✅ delivered with caveats
+**BFCO** attack framework (+ Universal Support DLL, + DMK for directional power attacks), **SCAR** (NPCs use combos; STR has a config), **Elden Rim moveset collection** (OAR), **Precision** (real weapon hitboxes; hitstop and impulse off), **Simple Timed Block**, **Killmove Fixes** (no killmoves on players, which would fight STR's death system), on OAR 3.2.0 + AMR + Payload Interpreter + BDI. Optional: Elden Counter (with the dTry DLL update and BFCO fix), Project Gap Close + Combat Pathing Revolution, Ultimate Dragons (STR has a dragon config), Precision Creatures.
+*Caveat:* STR syncs only the graph variables it has configs for. BFCO has none, so we add a small local **"STR Behavior Configs"** mod listing BFCO's variables, using STR's documented mechanism. If the partner still sees wrong attack clips, swap BFCO for the ADXP MCO framework, which has an official STR config. AnimSync Together is the experimental fallback.
+
+### 19. The Forgotten City 🎮 single-player only
+The author designed it for solo play. Its time-loop reset rolls NPCs and quests back on one client, while STR only syncs quest progress forward. So it lives in the **Solo MO2 profile** (same list + `ForgottenCity.esp` + Music Fixer + Decree music fix + the Azurite patch, launched without STR). Each of you plays it on a solo character. Solo characters cannot later move into co-op.
+
+### 20. RaceMenu and character creation ✅ delivered with caveats
+**RaceMenu 0.4.20.0** (built for 1.6.1170), **XPMSSE** (Character Creation = None, so no ESP), **CBBE** and **HIMBO** (no nudity by default), BodySlide output built once with zeroed sliders and morphs on, **MorphSync Together 0.4.2** via STRPM (your partner sees your RaceMenu *body* sliders), Expressive Facegen Morphs, KS Hairdos (non-physics), Eyes of Beauty, Hvergelmir's Brows, Fair Skin / SkySight skins (resolution per player), Face Discoloration Fix, and **Alternate Perspective** as the start, with Fuz Ro D'oh 2.5 and JContainers.
+*Caveats:* face sculpt, overlays and tattoos, custom RGB hair colour and height do **not** reach the partner. Use vanilla face sliders and preset hair colours, and edit appearance while disconnected. Experimental: OBody NG, 3BA + CBPC, Pandorable's NPCs + EasyNPC (STR has FaceGen issues). *Rejected:* RaceMenu Together (claims full sculpt sync but is 9 days old; it may replace MorphSync later, never alongside it), High Poly Head (hosted off Nexus), physics hair (crashes with several players nearby).
+
+---
+
+## 5. Compatibility rules (summary of manifest `rules`)
+1. Identical hybrid Stock Game, SKSE 2.2.8, Address Library v13 and STR 1.8.4 build on both PCs and the server. Update STR, STRPM and MorphSync together.
+2. The 4 free CC items and `_ResourcePack.esl` stay **enabled** on both PCs (USSEP needs them). **Never switch Survival Mode on.**
+3. Server: `bEnableModCheck=true` with the host's `loadorder.txt`; player 1 hosts and leads; the friend stays in the leader's cell.
+4. Everything with a plugin, script, DLL, skeleton or behavior file is installed only through Wabbajack. Compare fingerprints before each session.
+5. Generated outputs are built once on the host, in the regeneration order from section 2.
+6. Pandora is the only behavior engine. XPMSSE has no ESP. Use Auto Skeleton Patch, not the Pandora XPMSE patch.
+7. Follow the version pins in section 3. New or unverified DLLs are load-tested in the Solo profile and checked in `skse64.log` first.
+8. Exactly one of each: crash logger, ConsoleUtil, weather mod, lighting stack, loot overhaul, perk overhaul, vanilla-spell overhaul, attack framework, dodge system, alternate start, appearance-sync add-on, LLM framework per profile, pet mod.
+9. The Bashed Patch must never import True Light/ATLM/WSU light or cell records, and gets no Timescale tweak.
+10. Load-order tail: … → Immersive Citizens → Alternate Perspective → STR plugins → Co-op Conflict Resolution → Bashed Patch → Synthesis → DynDOLOD.esp/Occlusion.esp. Perk mods load above Ordinator.
+11. Magic house rules (section 4, wishes 3 and 7). SPID, KID and BOS get no chance-based configs.
+12. INIs may differ, except `uGridsToLoad=5`, `iMinGrassSize=60` and the Display Tweaks borderless and Havok settings.
+13. Create and edit characters offline. Finish the start before connecting. Wait about 2 minutes on a new game for the spell-tome scripts. Disconnect before loading a save.
+14. Solo-only mods go in the Solo profile. Add mods in batches: research → manifest → `check-manifest` → `build` → `check` → solo test → co-op test → fingerprint.
+
+## 6. Deliberately excluded (50 entries in `manifest.excluded`)
+The main groups:
+- **Conflicts with the chosen stack:** Trainwreck (Community Shaders lists it as incompatible), Lux and Effects 11 (lighting), ENB, Terrain Helper with Cathedral Landscapes, ConsoleUtilSSE NG (Extended chosen), the TDM 2.2.6 target-lock patch, Nemesis/FNIS.
+- **Competing overhauls:** Morrowloot, RoleRim, Synthesis RPG Loot, Mysticism, Magic Together – Revisited, Natura, Adamant and Vokrii, Attack MCO|DXP (alternative to BFCO), TK Dodge AE/Redux/TUDM, Parry for All, DCA, Live Another Life, A Dog's Life (alternative to Fury), RaceMenu Together (alternative to MorphSync).
+- **Stale patches that would undo newer records:** the Ordinator–Scrambled Bugs patch (2021), the Summermyst–WACCF patches, old Apocalypse script and Ocato add-ons, the EDM patches for the original EDM.
+- **Co-op hazards:** S.L.A.C.K., SmoothCam (kept as experimental only), Custom Markers Mini Map, GPS Tracker, the Unofficial Skyrim Modder's Patch (memory leak under STR), physics hair, Immersive Horses, Dragon Aspect Flight, RSE/Ride Sharing, SkyrimNet and CHIM (Solo only), Floating Subtitles, conversation-camera mods.
+- **Unavailable or over budget:** NAT.CS III, full Skyrim 202X, High Poly Head (off Nexus), the Skyrim Together Plus fork.
+
+## 7. Disk and hardware
+- Co-op core plus recommended: **≈ 24.6 GB** installed. Adding all optional mods: ≈ 29 GB. Everything including experimental (Mantella about 7 GB): **≈ 39 GB**. Budget: 65 GB. Wabbajack downloads add roughly 25–40 GB, and the Stock Game about 16 GB.
+- **The friend's PC needs about 90 GB free** (Stock Game + mods + downloads), and its VRAM decides the texture tier. Friend tier: 202X 2K or 1K, SkySight PERFORMANCE skins, SSGI off, DLSS/FSR Quality, no local LLM.
+- Plugin budget: about 31 full plugins at the recommended tier, far below the 254 limit.
+
+## 8. Open questions and things to verify
+1. **Luma Utility 2.1.0.0, XEMI Utility 1.7.0.0, ISL Helper, Saving on Steed, SKSE Menu Framework, IDRC, AMR 1.5.3 and Payload Interpreter 1.1.0** do not state 1.6.1170 support. Check `skse64.log` on first launch. The lighting stack depends on Luma.
+2. **SKSE 2.2.8 with STR 1.8.4**: STR's 1.6.1170 build names 2.2.6. Do one connect test.
+3. **MorphSync 0.4.2 with STRPM 0.10.1**: the author hasn't stated they work together. Test with two clients and look for "MST STRPM transport READY".
+4. **Engine Fixes MemoryManager=true under STR** (needed by Skyrim Souls RE) is untested. Revert to false if unstable.
+5. **Community Shaders Upscaling under STR**: the CS FAQ mentions STR issues. Test in a real session.
+6. **BFCO remote sync** with the hand-written STR behavior config is an untested community technique.
+7. **Immersive Citizens across an NPC ownership hand-off**: test in Whiterun.
+8. **Player dragon riding** under STR: test vanilla Bend Will first.
+9. **Mantella with Fuz Ro D'oh**: crash reports exist; test Solo first.
+10. **The friend's hardware** (GPU VRAM, free disk) is unknown; confirm before compiling Wabbajack.
+11. **Plugin file names** marked `names_verified: false` in the manifest (shown as `<confirm: …>`) need replacing with the real names after the first install. Nexus IDs are all confirmed by the researchers or audits. Entries for generated or local outputs have `null` IDs.
+12. Whether Wabbajack can rebuild the hybrid Stock Game on the friend's PC. The safe assumption is that the friend runs `setup-stock-game.ps1` manually first.
+
+## 9. Sources (main)
+- STR: [GitHub releases](https://github.com/tiltedphoques/TiltedEvolution/releases), [README-ANIMATION-MODS](https://github.com/tiltedphoques/TiltedEvolution/blob/dev/README-ANIMATION-MODS.md), [wiki FAQ](https://wiki.tiltedphoques.com/tilted-online/general-information/faq), [features](https://wiki.tiltedphoques.com/tilted-online/general-information/features.md), [server configuration](https://wiki.tiltedphoques.com/tilted-online/guides/server-guide/server-configuration.md), [Mod-Compatibility tracker](https://github.com/tiltedphoques/Mod-Compatibility) (issues 1, 3, 7, 10, 12, 15, 16, 29, 30, 34, 35, 37, 55, 57, 71, 93, 103, 111, 131, 146, 161, 184, 192, 195, 196, 197, 203, 224, 230, 232), PRs #613, #854, #868, #931, #934, #944, issues #545 and #810.
+- Reference lists: [Elden Rim Together](https://github.com/DJLegends1011/Elden-Rim-Together) (STR co-op, 1.6.1170), [Lexy's LOTD guide](https://lexyslotd.com/guide/preinstallation-instructions/) (1.6.1170 with the BoBW layout), the [STEP SkyrimSE guide](https://stepmodifications.org/wiki/SkyrimSE:2.4).
+- Graphics: [Community Shaders FAQ](https://modding.wiki/en/skyrim/developers/community-shaders/faq), Nexus pages for every mod listed (URLs in `manifest.json`).
+- LLM: [Mantella docs](https://art-from-the-machine.github.io/Mantella/), [SkyrimNet](https://github.com/MinLL/SkyrimNet-GamePlugin).
+- The full research, with per-mod sources: `research/raw/foundation.json` and `research/raw/categories_and_audits.json`.
