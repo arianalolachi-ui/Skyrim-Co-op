@@ -21,17 +21,18 @@ effect. [CHANGE_PROCESS.md](CHANGE_PROCESS.md) explains how that is enforced.
 ## Every session (host = you)
 
 1. **Start Steam** and leave it running. Do **not** press Play in Steam, and never use *Verify integrity of game files*.
-2. **Start the server.** In this folder run `pwsh -File tools\start-server.ps1`. It opens two console windows: the server, and the Mantella voice relay that sends AI NPC voice lines to your friend. The first time, Windows Firewall asks about each one: allow it on **Private networks**. Leave both open.
+2. **Start the server.** In this folder run `pwsh -File tools\start-server.ps1`. It opens two console windows: the server, and the Mantella voice relay that sends AI NPC voice lines to your friend. A server left running from an earlier session is restarted, so its mod check always uses the current load order. The first time, Windows Firewall asks about each one: allow it on **Private networks**. Leave both open.
 3. **Open Mod Organizer**: `MO2\ModOrganizer.exe`. Profile **Coop**. In the executable dropdown at the top right choose **Skyrim Together Reborn** and press **Run**.
 4. In game, press **F2** (or Right Ctrl), choose **Connect**, enter `127.0.0.1:10578` and the password.
 5. **Party**: F2 > Player Manager > Launch Party (your friend joins automatically).
 
 Your friend does steps 1, 3 and 4, but connects to **your** address (see Networking). Before step 3 they also run `python -I tools\mantella_mirror.py join <your-address>` and leave that window open, so they hear Mantella's AI voices. See [MANTELLA.md](MANTELLA.md).
 
-### Networking (pick one)
+### Networking
 
-- **ZeroTier (easiest, no router changes):** both install ZeroTier One, the host creates a network at my.zerotier.com, both join it, and the host ticks "Auth" for the friend. The friend connects to the host's ZeroTier IP, for example `10.147.x.x:10578`.
-- **Port forward:** forward **TCP and UDP 10578** (the server), plus **TCP 10579** (the Mantella voice relay), on your router to this PC. The friend connects to your public IP.
+We use **port forwarding through UPnP**: your router forwards **UDP and TCP 10578** (the server) and **TCP 10579** (the Mantella voice relay) to this PC, and your friend connects to your public IP, `<your public IP>:10578`. `start-server.ps1` checks those three forwards every session and re-adds any that a router reboot or a new LAN address for this PC dropped (`tools\upnp.ps1`; `-Check` only reports). If it warns that the router did not answer UPnP, turn UPnP back on in the router, or add the three forwards by hand. A DHCP reservation for this PC in the router stops the address from changing at all.
+
+Fallback if the router can't forward (for example a carrier-grade NAT): **ZeroTier**. Both install ZeroTier One, the host creates a network at my.zerotier.com, both join it, and the host ticks "Auth" for the friend. The friend then connects to the host's ZeroTier IP, for example `10.147.x.x:10578`.
 
 ## Starting a new game
 
@@ -78,7 +79,7 @@ Skyrim Together has **no player markers on the world map or compass**. Use these
 | More items / loot | WACCF, Heavy Armory, Immersive Armors, Armor Variants Expansion, Zim's Artifacts, Open World Loot. The **Loot Patches** mod merges every mod's leveled lists, so the new items actually drop, and routes them through OWL's loot tables (`tools\loot_patches.py`) |
 | Tandem riding | Not possible in STR (breaks the second rider). Each rides their own horse. |
 | Dragon flying | Vanilla Bend Will dragon riding. Intuitive Dragon Ride Control is installed **off**: test with the leader riding first |
-| Forgotten City | Solo only (its time loop can't sync). Use the **Solo** profile. |
+| Forgotten City | Solo only (its time loop can't sync). Host: in Mod Organizer pick the **Solo** profile and run **SKSE (solo test)**, not Skyrim Together. Solo saves stay in that profile and can't go back into co-op. |
 | RaceMenu | RaceMenu + XPMSSE + CBBE/HIMBO + MorphSync Together |
 
 ## Per-player settings (may differ between you two)
@@ -92,4 +93,6 @@ may also differ. Everything else must match.
 
 - **The server refuses your friend (mod check):** both run `python -I tools\skymod.py fingerprint --out me.json`, swap files, then run `python -I tools\skymod.py compare me.json friend.json`. It lists exactly what differs.
 - **A crash:** the newest `crash-*.log` in `Documents\My Games\Skyrim Special Edition\SKSE\` names the culprit.
+- **Loading an older save asks to activate "prvti ha waccf - delev.esp":** answer **No**. That plugin is only an input to the Loot Patches; ticking it would make the server refuse you. "No" cancels the load, so load the save from the console instead: press `~`, type `load` and the save's file name without `.ess`, press Enter. Save once; newer saves don't ask.
+- **The server says it started but your friend can't connect:** run `pwsh -File tools\upnp.ps1 -Check` (see Networking).
 - **Before adding or removing any mod:** follow [CHANGE_PROCESS.md](CHANGE_PROCESS.md).

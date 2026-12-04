@@ -1,8 +1,8 @@
 {
-  "kit_id": "20261204-0612-5df7d986acac",
-  "host_fingerprint": "5df7d986acac",
-  "built": "2026-12-04T06:12:01",
-  "notes": "Fix: an optional mod is never switched on by an update",
+  "kit_id": "20261204-0824-856474446e11",
+  "host_fingerprint": "856474446e11",
+  "built": "2026-12-04T08:24:49",
+  "notes": "Combat and body fixes: BFCO and Directional Movement Keys attacks now stay in step on your partner's screen; a broken magic patch (EDM Ordinator) is replaced by a corrected Co-op Conflict Resolution plugin; body sliders (MorphSync Together) now actually load. Click Update, then check that the launcher says this PC matches the host.",
   "overrides": [
     "SSE Engine Fixes/SKSE/Plugins/EngineFixes_SNCT.ini",
     "Skyrim Souls RE/SKSE/Plugins/SkyrimSoulsRE.ini"

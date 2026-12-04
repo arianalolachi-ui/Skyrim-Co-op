@@ -434,7 +434,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "'Version 4.6 for SKSE 2.2.6, Skyrim 1.6.1170, & Address Library AE'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "One PapyrusUtil for the whole list (the movement research's '4.8' was wrong for this runtime)."
     },
     {
@@ -504,7 +504,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Explicitly supports '1.5.97, 1.6.1170, 1.7.104 and VR' (ConsoleUtilSSE NG 1.6.1 only states 1.7.99).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Chosen over ConsoleUtilSSE NG (76649). Used by Lexy's 1.6.1170 guide."
     },
     {
@@ -648,7 +648,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "CommonLibSSE-NG multi-runtime (Sep 2024).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Hard requirement of Heavy Armory."
     },
     {
@@ -720,7 +720,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "'Compatible with Skyrim Special Edition 1.6.1130+ (Steam)... Requires SkyUI 6+'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -752,7 +752,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "Papyrus/Scaleform only, runtime independent.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -857,7 +857,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "Address Library build used by Lexy's 1.6.1170 guide.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Old (2023) but no newer pre-1.7.99 build exists."
     },
     {
@@ -894,7 +894,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "Address Library build used by Lexy/STEP on 1.6.1170.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -929,7 +929,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Lexy uses v9 on 1.6.1170.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -964,7 +964,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "Lexy uses 4.1.1 on 1.6.1170.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Optional companion: Recursion Monitor 1.2 (Nexus 76867)."
     },
     {
@@ -1121,7 +1121,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "LeveledListCrashFix.dll"
+        "LeveledListCrashPrevention.dll"
       ],
       "requires": [
         "skse",
@@ -1140,7 +1140,7 @@
       "must_match_between_players": true,
       "size_gb": 0.004,
       "game_version_support": "2.0.0 is the last 1.6 build.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -1267,7 +1267,7 @@
       "tier": "optional",
       "kind": "mixed",
       "plugins": [
-        "AHZmoreHUD.esp"
+        "AHZmoreHUD.esl"
       ],
       "skse_dlls": [
         "AHZmoreHUDPlugin.dll"
@@ -1290,7 +1290,7 @@
       "must_match_between_players": true,
       "size_gb": 0.005,
       "game_version_support": "5.2.2.0 is used on 1.6.1170 by Lexy.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -1361,7 +1361,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "7.1.3 AE names 1.6.1170.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -1398,7 +1398,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "Works on 1.6.1170 per one #230 report.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Required only by experimental mods (OBody NG, ISL Helper)."
     },
     {
@@ -1444,7 +1444,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "fuz_ro_d_oh_64.dll"
+        "Fuz Ro D'oh.dll"
       ],
       "requires": [
         "skse",
@@ -1463,7 +1463,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "2.5 = 1.6.1170 build.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -1516,7 +1516,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "FaceDiscolorationFix.dll"
+        "FaceGenFixes.dll"
       ],
       "requires": [
         "skse",
@@ -1535,7 +1535,7 @@
       "must_match_between_players": true,
       "size_gb": 0.003,
       "game_version_support": "'Compatible with Skyrim Special Edition 1.6.318-1.7.104'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -1678,7 +1678,9 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "MajesticMountains.esp"
+        "MajesticMountains.esp",
+        "MajesticMountains_Landscape.esm",
+        "MajesticMountains_Moss.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -1697,7 +1699,7 @@
       "must_match_between_players": true,
       "size_gb": 0.4,
       "game_version_support": "Plugin/assets, runtime independent (2022).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Load before Cathedral Landscapes."
     },
     {
@@ -1731,7 +1733,7 @@
       "must_match_between_players": true,
       "size_gb": 1.0,
       "game_version_support": "Plugin/assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Terrain Helper and 202X Complex Terrain Parallax are excluded while CL is used."
     },
     {
@@ -1746,7 +1748,7 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Water for ENB main plugin per FOMOD>"
+        "Water for ENB (Shades of Skyrim).esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -1766,7 +1768,7 @@
       "must_match_between_players": true,
       "size_gb": 0.8,
       "game_version_support": "Plugin/assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -1839,7 +1841,7 @@
       "must_match_between_players": true,
       "size_gb": 0.3,
       "game_version_support": "Single DLL; 2.0.x still ships LegacyGraphicsCompatibility for runtimes <= 1.6.1170 (checked in the v2.0.3 source).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "The DLL must be identical on both PCs; feature toggles and presets may differ. Fallback if CS regresses: ENB + Lux on BOTH PCs (full lighting swap)."
     },
     {
@@ -1984,7 +1986,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "LightPlacer.dll"
+        "po3_LightPlacer.dll"
       ],
       "requires": [
         "skse",
@@ -2004,7 +2006,7 @@
       "must_match_between_players": true,
       "size_gb": 0.02,
       "game_version_support": "Explicit 1.6.1170 FOMOD option.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2020,7 +2022,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "LumaUtility.dll"
+        "LumaUtil.dll"
       ],
       "requires": [
         "skse",
@@ -2039,7 +2041,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "UNVERIFIED for 1.6.1170 (single NG DLL, no runtime named).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Do not use with 'MMSF 1.1' (crash)."
     },
     {
@@ -2055,7 +2057,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "XEMIUtility.dll"
+        "XEMIUtil.dll"
       ],
       "requires": [
         "skse",
@@ -2076,7 +2078,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "UNVERIFIED for 1.6.1170 (NG DLL, no runtime named).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2091,7 +2093,7 @@
       "tier": "core",
       "kind": "plugin",
       "plugins": [
-        "<confirm: ATLM plugin per FOMOD>"
+        "ATLM.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -2111,7 +2113,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "Plugin, runtime independent.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Incompatible with Lux, SLT, Ambiance and the SkyPatcher lighting mods (none used)."
     },
     {
@@ -2160,7 +2162,8 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Window Shadows Ultimate plugin>"
+        "Window Shadows Ultimate Supplement.esp",
+        "Window Shadows Ultimate.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -2182,7 +2185,7 @@
       "must_match_between_players": true,
       "size_gb": 0.05,
       "game_version_support": "Plugin/meshes; depends on XEMI Utility DLL (unverified on 1.6.1170).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2198,7 +2201,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "ISLHelper.dll"
+        "SKSE_ISL.dll"
       ],
       "requires": [
         "community-shaders",
@@ -2217,7 +2220,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "UNVERIFIED for 1.6.1170.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2252,7 +2255,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "UNVERIFIED runtime list.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2301,7 +2304,11 @@
       "tier": "core",
       "kind": "mixed",
       "plugins": [
-        "<confirm: True Light plugins per FOMOD>"
+        "TL - Alternate Perspective Patch.esp",
+        "True Light - USSEP Patch.esp",
+        "True Light - WSU patch.esp",
+        "True Light Exteriors.esp",
+        "True Light.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -2330,7 +2337,7 @@
       "must_match_between_players": true,
       "size_gb": 0.05,
       "game_version_support": "Plugin/JSON; runs on 1.6.1170 if Luma Utility does.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2345,7 +2352,8 @@
       "tier": "core",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Azurite Weathers III plugin>"
+        "Azurite Weathers III - Darker Nights.esp",
+        "Azurite Weathers III.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -2364,7 +2372,7 @@
       "must_match_between_players": true,
       "size_gb": 0.15,
       "game_version_support": "Plugin/assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Load after USSEP; wins weather records."
     },
     {
@@ -2429,7 +2437,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "'For Skyrim SE/AE 1.5.x/1.6.x/1.7.x'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "",
       "overrides": [
         "dyndolod-resources"
@@ -2447,7 +2455,7 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: A Quality World Map plugin>"
+        "IcePenguinWorldMap.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -2466,8 +2474,8 @@
       "must_match_between_players": true,
       "size_gb": 0.1,
       "game_version_support": "Textures + small ESP.",
-      "names_verified": false,
-      "notes": ""
+      "names_verified": true,
+      "notes": "Form 43 (checked 2026-12-04): the plugin holds only an override of the world-map weather (WorldMapWeather, image spaces) and a settings quest with a script. The game reads form-43 records of these types; resaving needs the Creation Kit and would change the plugin for both players, so the 'form version 43' warning is accepted."
     },
     {
       "id": "infinity-ui",
@@ -2501,7 +2509,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "Pick the 1.6.1170 build.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2537,7 +2545,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "'compatible with Skyrim SE: 1.5.97 and 1.6.1170'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2553,8 +2561,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "GrassControl.dll",
-        "GrassCacheHelper.dll"
+        "NGIO-NG.dll"
       ],
       "requires": [
         "skse",
@@ -2573,7 +2580,7 @@
       "must_match_between_players": true,
       "size_gb": 2.0,
       "game_version_support": "NG multi-runtime builds.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2619,7 +2626,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "<confirm: Auto Skeleton Patch DLL>"
+        "SkeletonAutoPatch.dll"
       ],
       "requires": [
         "xpmsse",
@@ -2639,7 +2646,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "Address Library universal patcher (ERT on 1.6.1170).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2724,7 +2731,8 @@
       "tier": "core",
       "kind": "mixed",
       "plugins": [
-        "<confirm: HIMBO outfit weight-fix ESP>"
+        "HIMBO.esp",
+        "RaceMenuMorphsHIMBO.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -2743,7 +2751,7 @@
       "must_match_between_players": true,
       "size_gb": 0.85,
       "game_version_support": "Assets + ESP.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2781,7 +2789,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "1.6.1170 only (tested 1.6.1170 + SKSE 2.2.6 + STR 1.8.0; user report on STR 1.8.4).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Never install together with RaceMenu Together (199400)."
     },
     {
@@ -2828,7 +2836,7 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "KSHairdosSSE.esp"
+        "KS Hairdo's.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -2845,7 +2853,7 @@
       "must_match_between_players": true,
       "size_gb": 1.2,
       "game_version_support": "Plugin/assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2860,7 +2868,7 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: The Eyes of Beauty player-edition plugin>"
+        "TheEyesOfBeauty.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -2877,7 +2885,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "Plugin/assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -2909,7 +2917,7 @@
       "must_match_between_players": true,
       "size_gb": 0.07,
       "game_version_support": "Plugin/textures.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3005,7 +3013,7 @@
       "must_match_between_players": true,
       "size_gb": 0.005,
       "game_version_support": "Runtime-independent base files.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3040,7 +3048,7 @@
       "must_match_between_players": true,
       "size_gb": 0.005,
       "game_version_support": "'1.5.97, 1.6.117x, 1.7.x and VR'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3053,9 +3061,9 @@
       "category": "character",
       "wish": "20. Character creation",
       "tier": "experimental",
-      "kind": "skse_plugin",
+      "kind": "mixed",
       "plugins": [
-        "<confirm: OBody plugin>"
+        "OBody.esp"
       ],
       "skse_dlls": [
         "OBody.dll"
@@ -3080,7 +3088,7 @@
       "must_match_between_players": true,
       "size_gb": 0.02,
       "game_version_support": "CommonLibSSE NG, all current runtimes.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3131,7 +3139,8 @@
       "tier": "experimental",
       "kind": "mixed",
       "plugins": [
-        "<confirm: 3BA plugin>"
+        "RaceMenuMorphsCBBE.esp",
+        "3BBB.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -3153,7 +3162,7 @@
       "must_match_between_players": true,
       "size_gb": 0.4,
       "game_version_support": "Assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3168,8 +3177,7 @@
       "tier": "experimental",
       "kind": "mixed",
       "plugins": [
-        "<confirm: PAN_NPCs plugins>",
-        "<generated: EasyNPC merged plugin>"
+        "PAN_NPCs.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -3189,7 +3197,7 @@
       "must_match_between_players": true,
       "size_gb": 2.5,
       "game_version_support": "Plugins/FaceGen.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3224,7 +3232,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Evidence from use only (ERT on 1.6.1170).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3259,7 +3267,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Evidence from use only (ERT on 1.6.1170).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3294,7 +3302,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "US 0.13.0.4: 'previous versions are still compatible' (1.6.1170).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3329,7 +3337,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "1.0.3 is the 1.7.99 rebuild; 1.0.2 predates it.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3453,7 +3461,7 @@
       "tier": "core",
       "kind": "mixed",
       "plugins": [
-        "<confirm: TDM MCM plugin>"
+        "TrueDirectionalMovement.esp"
       ],
       "skse_dlls": [
         "TrueDirectionalMovement.dll"
@@ -3477,7 +3485,7 @@
       "must_match_between_players": true,
       "size_gb": 0.005,
       "game_version_support": "2.2.7 predates 1.7.99; ERT runs it on 1.6.1170.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3492,10 +3500,11 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: BFCO plugin>"
+        "SCSI-ACTbfco-Main.esp"
       ],
       "skse_dlls": [
-        "<confirm: BFCO Universal Support DLL>"
+        "BFCO.dll",
+        "BFCO_Functions.dll"
       ],
       "requires": [
         "amr",
@@ -3520,7 +3529,7 @@
       "must_match_between_players": true,
       "size_gb": 0.02,
       "game_version_support": "US 1.0.1 CommonLibSSE-NG ('previous versions still compatible').",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3536,7 +3545,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "<confirm: DMK DLL>"
+        "DirectionalMovement.dll"
       ],
       "requires": [
         "behavior-data-injector",
@@ -3555,7 +3564,7 @@
       "must_match_between_players": true,
       "size_gb": 0.002,
       "game_version_support": "Depends on BDI US + OAR (1.6.1170 builds).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3568,8 +3577,10 @@
       "category": "combat",
       "wish": "18. Pretty combat animations (NPCs)",
       "tier": "recommended",
-      "kind": "skse_plugin",
-      "plugins": [],
+      "kind": "mixed",
+      "plugins": [
+        "scar-adxp-patch.esp"
+      ],
       "skse_dlls": [
         "SCAR.dll"
       ],
@@ -3593,7 +3604,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "AE Support 1.06.2: 'previous versions are still compatible'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3640,12 +3651,10 @@
       "category": "movement",
       "wish": "9. Better movement",
       "tier": "recommended",
-      "kind": "mixed",
-      "plugins": [
-        "<confirm: TK Dodge RE plugin>"
-      ],
+      "kind": "skse_plugin",
+      "plugins": [],
       "skse_dlls": [
-        "<confirm: TK Dodge NG DLL>"
+        "TK_Dodge_RE.dll"
       ],
       "requires": [
         "pandora-output",
@@ -3665,7 +3674,7 @@
       "must_match_between_players": true,
       "size_gb": 0.02,
       "game_version_support": "NG DLL for AE runtimes.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3680,7 +3689,7 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Precision plugin>"
+        "Precision.esp"
       ],
       "skse_dlls": [
         "Precision.dll"
@@ -3708,7 +3717,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "2.0.4 predates the 1.7.99 CommonLib layout change.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3745,10 +3754,10 @@
     },
     {
       "id": "str-behavior-configs",
-      "name": "STR Behavior Configs (local mod: BFCO variable lists)",
+      "name": "STR Behavior Configs (generated: BFCO + Directional Movement Keys variable lists)",
       "nexus_mod_id": null,
       "url": "https://github.com/tiltedphoques/TiltedEvolution/blob/dev/README-ANIMATION-MODS.md",
-      "file_hint": "Create an MO2 mod placed after STR with Data\\SkyrimTogetherRebornBehaviors\\humanoid_Master\\BFCO__bool.txt / BFCO__int.txt / BFCO__float.txt (one graph-variable name per line, from BFCO's 'GraphVariable for Modders' file). Ship via Wabbajack.",
+      "file_hint": "Generated by tools/str_behavior_configs.py from the BFCO and Directional Movement Keys behavior patches and BDI files.",
       "version": "local",
       "category": "patch",
       "wish": "18. Pretty combat animations (remote sync)",
@@ -3788,10 +3797,10 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Simple Timed Block plugin>"
+        "SimpleTimedBlock.esp"
       ],
       "skse_dlls": [
-        "<confirm: Simple Timed Block DLL>"
+        "simple-timed-block.dll"
       ],
       "requires": [
         "skse",
@@ -3810,7 +3819,7 @@
       "must_match_between_players": true,
       "size_gb": 0.011,
       "game_version_support": "FOMOD 1.6 option.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3825,7 +3834,7 @@
       "tier": "recommended",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Killmove Fixes plugin>"
+        "EVE - KillMove Fixes.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -3842,7 +3851,7 @@
       "must_match_between_players": true,
       "size_gb": 0.0001,
       "game_version_support": "ESL plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3858,7 +3867,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "<confirm: Saving on Steed DLL>"
+        "SavingOnHorse.dll"
       ],
       "requires": [
         "skse",
@@ -3877,7 +3886,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "UNVERIFIED runtime list (CommonLib).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3911,7 +3920,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "CommonLibSSE-NG, 'previous versions are still compatible'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -3924,8 +3933,10 @@
       "category": "combat",
       "wish": "18. Pretty combat animations",
       "tier": "optional",
-      "kind": "skse_plugin",
-      "plugins": [],
+      "kind": "mixed",
+      "plugins": [
+        "EldenCounter.esp"
+      ],
       "skse_dlls": [
         "EldenCounter.dll"
       ],
@@ -3949,7 +3960,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Only with the dTry replacement DLL.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4018,7 +4029,7 @@
       "must_match_between_players": true,
       "size_gb": 0.005,
       "game_version_support": "Dedicated 1.6.1170 AE file.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4031,11 +4042,11 @@
       "category": "combat",
       "wish": "18. Combat feel",
       "tier": "optional",
-      "kind": "mixed",
-      "plugins": [
-        "<confirm: Project Gap Close plugin>"
+      "kind": "skse_plugin",
+      "plugins": [],
+      "skse_dlls": [
+        "ProjectGapClose.dll"
       ],
-      "skse_dlls": [],
       "requires": [
         "behavior-data-injector"
       ],
@@ -4054,7 +4065,7 @@
       "must_match_between_players": true,
       "size_gb": 0.004,
       "game_version_support": "'SE/AE/VR'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4069,10 +4080,11 @@
       "tier": "optional",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Ultimate Dragons plugin>"
+        "UltimateDragons.esp"
       ],
       "skse_dlls": [
-        "<confirm: Ultimate Dragons DLL>"
+        "InsertAttackData.dll",
+        "UltimateDragons64.dll"
       ],
       "requires": [
         "skse",
@@ -4091,7 +4103,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Explicit 1.6.1170 file.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4138,7 +4150,7 @@
       "tier": "experimental",
       "kind": "mixed",
       "plugins": [
-        "<confirm: SmoothCam plugin>"
+        "SmoothCam.esl"
       ],
       "skse_dlls": [
         "SmoothCam.dll"
@@ -4161,7 +4173,7 @@
       "must_match_between_players": true,
       "size_gb": 0.045,
       "game_version_support": "'Anniversary ... and Special Edition compatible'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4199,7 +4211,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "CommonLibSSE-NG SE/AE.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4215,7 +4227,7 @@
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
-        "<confirm: DAC NG DLL>"
+        "loki_DynamicAnimationCasting.dll"
       ],
       "requires": [
         "skse",
@@ -4234,7 +4246,7 @@
       "must_match_between_players": true,
       "size_gb": 0.009,
       "game_version_support": "'Support SE / AE 1.6.353 / AE 1.6.629+'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4249,10 +4261,10 @@
       "tier": "experimental",
       "kind": "mixed",
       "plugins": [
-        "<confirm: IDRC plugin>"
+        "IntuitiveDragonRideControl.esp"
       ],
       "skse_dlls": [
-        "<confirm: IDRC DLL>"
+        "IntuitiveDragonRideControl.dll"
       ],
       "requires": [
         "skse",
@@ -4275,7 +4287,7 @@
       "must_match_between_players": true,
       "size_gb": 0.005,
       "game_version_support": "UNVERIFIED on 1.6.1170 (check skse64.log).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4290,7 +4302,7 @@
       "tier": "experimental",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Ride Dragon Shouts plugin>"
+        "RideDragonShouts.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -4309,7 +4321,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4490,7 +4502,7 @@
       "tier": "recommended",
       "kind": "plugin",
       "plugins": [
-        "<confirm: EDM Redux plugin>"
+        "Elemental Destruction Magic Redux.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -4507,7 +4519,7 @@
       "must_match_between_players": true,
       "size_gb": 0.016,
       "game_version_support": "Plain ESP/ESL (2022).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4519,10 +4531,10 @@
       "version": "1.0",
       "category": "patch",
       "wish": "3/7 Magic + Ordinator",
-      "tier": "recommended",
+      "tier": "optional",
       "kind": "plugin",
       "plugins": [
-        "<confirm: EDM Redux Ordinator patch plugin>"
+        "ElementalDestructionReduxOrdinatorPatch.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -4535,15 +4547,16 @@
       "install_order": 1250,
       "load_after": [],
       "coop": {
-        "verdict": "works_with_caveats",
-        "notes": "Record patch (2022, predates Ordinator 9.35.0).",
-        "source": "https://www.nexusmods.com/skyrimspecialedition/mods/78026"
+        "verdict": "risky",
+        "notes": "Built for EDM Redux before 1.2.0: its FormIDs no longer exist (6 collide with EDM magic effects). Keep unticked; Co-op Conflict Resolution.esp carries its changes.",
+        "source": "tools/LootPatchers/src/ccr/Build.cs"
       },
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plain ESP.",
-      "names_verified": false,
-      "notes": ""
+      "names_verified": true,
+      "notes": "Build input only (unticked).",
+      "superseded_by": "coop-conflict-resolution"
     },
     {
       "id": "no-time-slow-ordinator",
@@ -4557,7 +4570,7 @@
       "tier": "recommended",
       "kind": "plugin",
       "plugins": [
-        "<confirm: No Time Slow Ordinator plugin>"
+        "SpellsShoutsPerks_No_TimeSlow_Ordinator.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -4576,7 +4589,7 @@
       "must_match_between_players": true,
       "size_gb": 0.0001,
       "game_version_support": "'1.6.1170.0 and up'.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "STR plugins load after this one."
     },
     {
@@ -4751,7 +4764,7 @@
       "tier": "optional",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Mickeys spells plugin>"
+        "MickeysAllyHealingSpells.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -4768,7 +4781,7 @@
       "must_match_between_players": true,
       "size_gb": 0.0001,
       "game_version_support": "Tiny ESP.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4783,7 +4796,7 @@
       "tier": "experimental",
       "kind": "plugin",
       "plugins": [
-        "<confirm: PME plugin>"
+        "Phenderix Magic Evolved.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -4800,7 +4813,7 @@
       "must_match_between_players": true,
       "size_gb": 0.003,
       "game_version_support": "Plain ESP (2022).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4815,7 +4828,7 @@
       "tier": "experimental",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Fabulous Familiars plugin>"
+        "Fabulous Familiars.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -4837,7 +4850,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin + Papyrus.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4852,7 +4865,7 @@
       "tier": "experimental",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Fury plugin>"
+        "Fury - Animal Taming of Skyrim.esl"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -4869,7 +4882,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plain ESL (needs no BEES on 1.6.1170).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4884,7 +4897,7 @@
       "tier": "experimental",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Fury Ordinator patch plugin>"
+        "Fury - Ordinator Compatibility Patch.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -4904,7 +4917,7 @@
       "must_match_between_players": true,
       "size_gb": 0.0001,
       "game_version_support": "Plain ESP.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4919,8 +4932,8 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "Weapons Armor Clothing & Clutter Fixes.esp",
-        "waccf_bashedpatchlvllistfix.esp"
+        "WACCF_BashedPatchLvlListFix.esp",
+        "weapons armor clothing & clutter fixes.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -4939,7 +4952,7 @@
       "must_match_between_players": true,
       "size_gb": 0.11,
       "game_version_support": "Built on 1.6.1170 data; Lexy runs it on the hybrid layout.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4954,7 +4967,7 @@
       "tier": "recommended",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Rare Curios WACCF patch plugin>"
+        "Rare Curios + WACCF Patch.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -4974,7 +4987,7 @@
       "must_match_between_players": true,
       "size_gb": 0.0001,
       "game_version_support": "Plain plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -4989,7 +5002,8 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Armor Variants Expansion plugin>"
+        "AVExpansion.esp",
+        "Armor Variants Expansion - Atronach Forge Addon.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5006,7 +5020,7 @@
       "must_match_between_players": true,
       "size_gb": 0.02,
       "game_version_support": "Plugin/assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5021,7 +5035,9 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Heavy Armory main plugin + ESL patches>"
+        "PrvtI_HeavyArmory.esp",
+        "PrvtI_HeavyArmory_USSEP_Patch.esp",
+        "PrvtI_HeavyArmory_WACCF_Patch.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -5045,7 +5061,7 @@
       "must_match_between_players": true,
       "size_gb": 0.15,
       "game_version_support": "No own DLL; FLM and OAR have 1.6.1170 builds. 6.4.2's USSEP patch fits USSEP 4.3.9c.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5060,8 +5076,8 @@
       "tier": "recommended",
       "kind": "mixed",
       "plugins": [
-        "<confirm: IARR replacement plugin>",
-        "<confirm: IARR OWL patch plugin>"
+        "Hothtrooper44_ArmorCompilation.esp",
+        "Hothtrooper44_Armor_Ecksstra.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -5081,7 +5097,7 @@
       "must_match_between_players": true,
       "size_gb": 1.7,
       "game_version_support": "Plugins/assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5128,7 +5144,7 @@
       "tier": "recommended",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Open World Loot plugin>"
+        "Open World Loot.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -5149,7 +5165,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "Plugin only.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Pick OWL only (no Morrowloot, RoleRim or RPG Loot)."
     },
     {
@@ -5164,7 +5180,9 @@
       "tier": "recommended",
       "kind": "plugin",
       "plugins": [
-        "<confirm: OWL 2.x patch plugins per FOMOD>"
+        "Open World Loot - Heavy Armory.esp",
+        "Open World Loot - WACCF.esp",
+        "Prvti HA WACCF - Delev.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5185,7 +5203,7 @@
       "must_match_between_players": true,
       "size_gb": 0.005,
       "game_version_support": "Plugins.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": " The Immersive Weapons and Lock Related Loot patch plugins are excluded while those optional mods are disabled; re-include them if you enable those mods."
     },
     {
@@ -5200,7 +5218,7 @@
       "tier": "recommended",
       "kind": "plugin",
       "plugins": [
-        "<confirm: OWL AVE patch plugin>"
+        "Open World Loot - AVExpansion Patch.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5220,7 +5238,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5235,7 +5253,7 @@
       "tier": "optional",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Immersive Weapons plugin>"
+        "Immersive Weapons.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5252,7 +5270,7 @@
       "must_match_between_players": true,
       "size_gb": 0.43,
       "game_version_support": "Plugin/assets (2018).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5267,7 +5285,7 @@
       "tier": "optional",
       "kind": "mixed",
       "plugins": [
-        "<confirm: SWE plugin>"
+        "SWE - Full Leveled List Integration.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5284,7 +5302,7 @@
       "must_match_between_players": true,
       "size_gb": 0.7,
       "game_version_support": "Plugin/assets (2020).",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5299,7 +5317,7 @@
       "tier": "optional",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Lock Related Loot plugin>"
+        "LockRelatedLoot.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5316,7 +5334,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5331,7 +5349,7 @@
       "tier": "optional",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Rich Skyrim Merchants variant plugin>"
+        "RichMerchantsSkyrim_x2.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5348,7 +5366,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5427,10 +5445,8 @@
       "category": "fixes",
       "wish": "2. LLM NPCs (companion fix)",
       "tier": "experimental",
-      "kind": "plugin",
-      "plugins": [
-        "<confirm: WEHF plugin>"
-      ],
+      "kind": "assets",
+      "plugins": [],
       "skse_dlls": [],
       "requires": [
         "ussep"
@@ -5448,7 +5464,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5536,7 +5552,7 @@
       "tier": "experimental",
       "kind": "plugin",
       "plugins": [
-        "<confirm: FC Music Fixer plugin>"
+        "Forgotten City Music Fix.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5555,7 +5571,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5570,7 +5586,7 @@
       "tier": "experimental",
       "kind": "plugin",
       "plugins": [
-        "<confirm: Decree music fix plugin>"
+        "ForgottenCity_decreeSpellFix.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5589,7 +5605,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5604,7 +5620,7 @@
       "tier": "experimental",
       "kind": "plugin",
       "plugins": [
-        "<confirm: FC Azurite patch plugin>"
+        "ForgottenCity_Azurite3_Patch.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5624,7 +5640,7 @@
       "must_match_between_players": true,
       "size_gb": 0.001,
       "game_version_support": "Plugin.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
@@ -5677,7 +5693,7 @@
       "tier": "optional",
       "kind": "plugin",
       "plugins": [
-        "<confirm: AP Reborn plugin>"
+        "Alternate Perspective Reborn.esp"
       ],
       "skse_dlls": [],
       "requires": [
@@ -5696,16 +5712,16 @@
       "must_match_between_players": true,
       "size_gb": 0.2,
       "game_version_support": "Plugin/assets.",
-      "names_verified": false,
+      "names_verified": true,
       "notes": ""
     },
     {
       "id": "coop-conflict-resolution",
-      "name": "Co-op Conflict Resolution.esp (local, built in SSEEdit on the host)",
+      "name": "Co-op Conflict Resolution.esp (generated on the host by tools/conflict_resolution.py)",
       "nexus_mod_id": null,
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/164",
-      "file_hint": "Build once on player 1's PC in SSEEdit: forward Ordinator 9.35.0 perk values over the stale EDM/No-Time-Slow patches (keeping No Time Slow's time-slow removals), WACCF/Summermyst fixes if Summermyst is used, Odin familiar stats if Fabulous Familiars is used. Ship via Wabbajack; include in the server loadorder.txt.",
-      "version": "local",
+      "file_hint": "Generated by tools/conflict_resolution.py (Mutagen): re-targets Stormhand's EDM Ordinator patch onto EDM Redux 1.2's renumbered records, restores USSEP's Slow Time name under No Time Slow, forwards current Apocalypse/Odin values over their Ordinator patches. Shipped to the friend as a generated output.",
+      "version": "generated",
       "category": "patch",
       "wish": "dependency (keeps 'nothing contradicts')",
       "tier": "recommended",
@@ -5715,15 +5731,17 @@
       ],
       "skse_dlls": [],
       "requires": [
-        "sseedit"
+        "ordinator",
+        "edm-redux"
       ],
       "optional_requires": [],
       "conflicts": [],
       "patch_for": [
         "ordinator",
-        "edm-ordinator-patch",
+        "edm-redux",
         "no-time-slow-ordinator",
-        "odin-ordinator-patch"
+        "odin-ordinator-patch",
+        "apocalypse-ordinator-patch"
       ],
       "install_order": 1600,
       "load_after": [],
@@ -5782,7 +5800,7 @@
       "version": "generated",
       "category": "graphics",
       "wish": "6. Graphics improvements",
-      "tier": "recommended",
+      "tier": "optional",
       "kind": "assets",
       "plugins": [],
       "skse_dlls": [],
@@ -5804,7 +5822,7 @@
       "size_gb": 2.5,
       "game_version_support": "Generated.",
       "names_verified": true,
-      "notes": ""
+      "notes": "Deferred 2026-12-04, tier recommended -> optional: DynDOLOD.esm/.esp must be identical on both PCs (load order + fingerprint), so its 1-3 GB of meshes/textures would have to reach the friend with every plugin change, and the GitHub kit (one zip of the release branch, fetched on every update check) cannot carry that. Doing it needs signed GitHub release assets in publish-update.ps1/update.ps1 plus a GUI run of xLODGen, TexGen and DynDOLOD (no unattended mode). DynDOLOD 3 Alpha-222.1 is extracted in tools/DynDOLOD."
     },
     {
       "id": "texgen-output",
@@ -5815,7 +5833,7 @@
       "version": "generated",
       "category": "graphics",
       "wish": "6. Graphics improvements",
-      "tier": "recommended",
+      "tier": "optional",
       "kind": "assets",
       "plugins": [],
       "skse_dlls": [],
@@ -5837,7 +5855,7 @@
       "size_gb": 0.5,
       "game_version_support": "Generated.",
       "names_verified": true,
-      "notes": ""
+      "notes": "Deferred 2026-12-04, tier recommended -> optional: DynDOLOD.esm/.esp must be identical on both PCs (load order + fingerprint), so its 1-3 GB of meshes/textures would have to reach the friend with every plugin change, and the GitHub kit (one zip of the release branch, fetched on every update check) cannot carry that. Doing it needs signed GitHub release assets in publish-update.ps1/update.ps1 plus a GUI run of xLODGen, TexGen and DynDOLOD (no unattended mode). DynDOLOD 3 Alpha-222.1 is extracted in tools/DynDOLOD."
     },
     {
       "id": "dyndolod-output",
@@ -5848,7 +5866,7 @@
       "version": "generated with DynDOLOD 3.00 Alpha-222.x",
       "category": "graphics",
       "wish": "6. Graphics improvements",
-      "tier": "recommended",
+      "tier": "optional",
       "kind": "mixed",
       "plugins": [
         "DynDOLOD.esm",
@@ -5878,7 +5896,7 @@
       "size_gb": 4.0,
       "game_version_support": "Generated; DLL NG covers 1.6.x.",
       "names_verified": true,
-      "notes": ""
+      "notes": "Deferred 2026-12-04, tier recommended -> optional: DynDOLOD.esm/.esp must be identical on both PCs (load order + fingerprint), so its 1-3 GB of meshes/textures would have to reach the friend with every plugin change, and the GitHub kit (one zip of the release branch, fetched on every update check) cannot carry that. Doing it needs signed GitHub release assets in publish-update.ps1/update.ps1 plus a GUI run of xLODGen, TexGen and DynDOLOD (no unattended mode). DynDOLOD 3 Alpha-222.1 is extracted in tools/DynDOLOD."
     },
     {
       "id": "loot-patches",
@@ -5954,7 +5972,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "Universal/AE support build",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Added after the instance check found the parent's DLL incompatible or the research hint named it as a separate download."
     },
     {
@@ -5993,7 +6011,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "Universal/AE support build",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Added after the instance check found the parent's DLL incompatible or the research hint named it as a separate download."
     },
     {
@@ -6032,7 +6050,7 @@
       "must_match_between_players": true,
       "size_gb": 0.01,
       "game_version_support": "Universal/AE support build",
-      "names_verified": false,
+      "names_verified": true,
       "notes": "Added after the instance check found the parent's DLL incompatible or the research hint named it as a separate download."
     }
   ],

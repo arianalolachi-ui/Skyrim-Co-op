@@ -72,11 +72,11 @@ Immersive Citizens - AI Overhaul.esp
 Ordinator - Perks of Skyrim.esp
 Apocalypse - Ordinator Compatibility Patch.esp
 Odin - Ordinator Compatibility Patch.esp
-ElementalDestructionReduxOrdinatorPatch.esp
 SpellsShoutsPerks_No_TimeSlow_Ordinator.esp
 AlternatePerspective.esp
 TL - Alternate Perspective Patch.esp
 Water for ENB (Shades of Skyrim).esp
 WACCF_BashedPatchLvlListFix.esp
+Co-op Conflict Resolution.esp
 LeveledListResolver.esp
 OpenWorldLootPatch.esp

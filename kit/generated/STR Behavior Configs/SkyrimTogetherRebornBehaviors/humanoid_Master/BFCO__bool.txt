@@ -1,0 +1,6 @@
+ADTF_ShouldDelay
+bParaGliding_attack
+BFCO_IsJumping
+BFCO_IsJumpFalling
+BFCO_IsJumpLanding
+BFCO_ComboLocked

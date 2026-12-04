@@ -1,5 +1,5 @@
 {
-  "coop_fingerprint": "5df7d986acac",
+  "coop_fingerprint": "856474446e11",
   "target": "1.6.1170.0",
   "parts": {
     "game_exe": "1c9636207b4613254b03d76c410540e10b539dc9",
@@ -293,10 +293,6 @@
         "a31eb20be2718229ba1987b705fb4f245fe30414"
       ],
       [
-        "ElementalDestructionReduxOrdinatorPatch.esp",
-        "4fcc027ab09e4734d2a687bf694de4127aaa8c23"
-      ],
-      [
         "SpellsShoutsPerks_No_TimeSlow_Ordinator.esp",
         "cd3622d0e56aa47df97b4d4729cee3d427284ed9"
       ],
@@ -317,6 +313,10 @@
         "e1f01924c017d77c7305e9ee8cc6305ae04f1445"
       ],
       [
+        "Co-op Conflict Resolution.esp",
+        "2e638a287a9d532c5f7cf8ea54e4aedb8ee19f49"
+      ],
+      [
         "LeveledListResolver.esp",
         "c5ab8b285242eaf6a01dcdecf6aafed5ac5c976d"
       ],
@@ -326,8 +326,8 @@
       ]
     ],
     "skse_dlls": {
-      "count": 168,
-      "sha1": "067ddd206903c8c5bcf7725df052483a338d77ef"
+      "count": 169,
+      "sha1": "88527fc1d1126534223ca3cfdb6366596e8d305c"
     },
     "scripts": {
       "count": 321,
@@ -338,8 +338,8 @@
       "sha1": "813aa048a0507bb1f1e6c34c459477bbebae1cda"
     },
     "skse_configs": {
-      "count": 217,
-      "sha1": "fda2ae5305c1479f9135353e4d65e9a7cda0df7e"
+      "count": 218,
+      "sha1": "aa2ed8dff7472728b13ff9b3bdc14e311fc30a6e"
     },
     "spid_kid_bos": {
       "count": 5,
@@ -348,6 +348,10 @@
     "multiplayer_client": {
       "count": 298,
       "sha1": "8044d70051eaaa08ff6075418c4b3dfccedde0a0"
+    },
+    "str_behavior_vars": {
+      "count": 189,
+      "sha1": "7f51c103d81a1634ac4fe49cd6a305683d6623a7"
     }
   }
 }

@@ -85,6 +85,16 @@ def install_archive(archive: Path, mod_dir: Path, recipe: dict, active_plugins: 
             stage = tmp / "__stage__"
             stage.mkdir()
             warnings += fomod.apply_ops(ops, stage)
+            # A FOMOD that installs into "Data\..." (MorphSync Together's "00 Core\Data\SKSE"): MO2's data checker
+            # unwraps that folder, so the game sees the files. Without this they land in Data\Data and never load.
+            for inner in [c for c in stage.iterdir() if c.is_dir() and c.name.lower() == "data"]:
+                for child in list(inner.iterdir()):
+                    if child.is_dir():
+                        shutil.copytree(child, stage / child.name, dirs_exist_ok=True)
+                    else:
+                        shutil.copy2(child, stage / child.name)
+                shutil.rmtree(inner)
+                log(f"      unwrapped the FOMOD's top-level {inner.name}\\ folder")
             n = _copy_tree(stage, mod_dir, recipe.get("include"), recipe.get("exclude"))
         else:
             if recipe.get("subdir"):

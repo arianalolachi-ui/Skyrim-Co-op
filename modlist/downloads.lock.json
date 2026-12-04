@@ -1698,7 +1698,7 @@
    "md5": "480ecbb2f823da0a4047ad2cb73205b2",
    "mod": "edm-ordinator-patch",
    "mo2_name": "EDM Redux - Ordinator Patch (Stormhand)",
-   "enabled": true,
+   "enabled": false,
    "nexus": {
     "mod": 78026,
     "file": 328348,

@@ -95,6 +95,8 @@ def check_manifest(manifest: dict, max_tier: str = "recommended", enabled_ids: s
     for m in mods:
         pf = m.get("patch_for") or []
         if pf and all(p in active for p in pf) and m["id"] not in active:
+            if m.get("superseded_by") in active:
+                continue  # retired patch whose changes another active patch carries
             r.warn(f"all targets of patch '{m['id']}' are active but the patch is not (tier {m.get('tier')})")
 
     # requires cycles
@@ -350,6 +352,14 @@ def fingerprint(inst: mo2.Instance, manifest: dict) -> dict:
             h.update(k.encode())
             h.update(_sha1(view[k][1]).encode())
         parts["multiplayer_client"] = {"count": len(keys), "sha1": h.hexdigest()}
+    # The behavior variables STR syncs (STR's own lists + STR Behavior Configs): both clients must
+    # list the same variables, or the partner's animation state is decoded against the wrong list.
+    h = hashlib.sha1()
+    keys = sorted(k for k in view if k.startswith("skyrimtogetherrebornbehaviors/") and not per_player(k))
+    for k in keys:
+        h.update(k.encode())
+        h.update(_sha1(view[k][1]).encode())
+    parts["str_behavior_vars"] = {"count": len(keys), "sha1": h.hexdigest()}
     total = hashlib.sha1(json.dumps(parts, sort_keys=True).encode()).hexdigest()
     return {"coop_fingerprint": total[:12], "target": manifest.get("meta", {}).get("target_game_version"), "parts": parts}
 

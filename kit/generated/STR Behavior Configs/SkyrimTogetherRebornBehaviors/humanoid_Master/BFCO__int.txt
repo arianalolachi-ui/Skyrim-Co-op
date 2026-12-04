@@ -1,0 +1,3 @@
+BFCO_LastAttack
+BFCO_NextNormal
+BFCO_NextPower

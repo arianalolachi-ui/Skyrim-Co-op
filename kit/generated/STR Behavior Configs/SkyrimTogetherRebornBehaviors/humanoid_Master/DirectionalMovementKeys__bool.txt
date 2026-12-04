@@ -1,0 +1,6 @@
+DMKLeftShift
+DMKLeftAlt
+DMKQ
+DMKE
+DMKZ
+DMKX

@@ -1623,7 +1623,8 @@
           "fomod": {
             "Select the BodyHairSliders providers you have installed": [],
             "Optional integrations": []
-          }
+          },
+          "installed_layout": "FOMOD files sit under Data\\: unwrapped since 2026-12-04 (before, the DLL landed in Data\\Data and never loaded)"
         }
       ],
       "post_install": "Keep MorphSyncTogether.ini identical on both PCs. In a 2-client test, confirm 'MST STRPM transport READY' in the log. Never install alongside RaceMenu Together (199400)."
@@ -2711,14 +2712,14 @@
         "file": 328348
       },
       "tier": "recommended",
-      "enabled": true,
+      "enabled": false,
       "install_order": 1250,
       "archives": [
         {
           "file": "Elemental Destruction Magic Redux - Ordinator Patch - by Stormhand-78026-1-0-1-1667355596.7z"
         }
       ],
-      "post_install": "Load after EDM Redux and Ordinator. Its stale perk values are forwarded in the Co-op Conflict Resolution ESP."
+      "post_install": "Keep UNTICKED. It targets EDM Redux's pre-1.2 FormIDs (EDM 1.2.0 is a light plugin with renumbered records), so in game its overrides miss and 6 overwrite unrelated EDM magic effects. tools/conflict_resolution.py reads it and re-applies its keywords and Ordinator effects onto the EDM 1.2 records in Co-op Conflict Resolution.esp."
     },
     {
       "id": "no-time-slow-ordinator",
@@ -3482,6 +3483,13 @@
       "regenerate": "bodyslide"
     },
     {
+      "id": "coop-conflict-resolution",
+      "mo2_name": "Co-op Conflict Resolution",
+      "generated": true,
+      "enabled": true,
+      "tool": "python -I tools/conflict_resolution.py (Mutagen generator tools/LootPatchers/src/ccr; deterministic, sha256 in modlist/conflict-resolution.sha256). Rebuild after any plugin change, before the loot patches; keep it just above LeveledListResolver.esp."
+    },
+    {
       "id": "loot-patches",
       "mo2_name": "Loot Patches",
       "generated": true,
@@ -3491,6 +3499,13 @@
         "OpenWorldLootPatch.esp"
       ],
       "tool": "python -I tools/loot_patches.py (Leveled List Resolver + OWL Synthesis patcher, built from source in Tools/LootPatchers; deterministic, sha256 in modlist/loot-patches.sha256). Rebuild after any plugin change, then re-sort so both esps load last."
+    },
+    {
+      "id": "str-behavior-configs",
+      "mo2_name": "STR Behavior Configs",
+      "generated": true,
+      "enabled": true,
+      "tool": "python -I tools/str_behavior_configs.py (behavior variables STR syncs for BFCO and Directional Movement Keys, read from those mods' patches; deterministic). Rerun after updating either mod."
     },
     {
       "id": "local-settings",

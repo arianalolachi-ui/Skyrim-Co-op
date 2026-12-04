@@ -44,90 +44,90 @@
 | 38 | Directional Movement Keys | Directional Movement Keys 174499 1.5.1 2026-10-03T22-50Z eVt | 0.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/174499?tab=files&file_id=814265) |
 | 39 | DynDOLOD DLL NG and Scripts | DynDOLOD DLL NG and Scripts 3.00 97720 Alpha-43 2026-09-09T1 | 5.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/97720?tab=files&file_id=802882) |
 | 40 | DynDOLOD Resources SE 3 | DynDOLOD Resources SE 3.00 52897 Alpha-60 2026-11-18T07-31Z  | 68.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/52897?tab=files&file_id=840833) |
-| 41 | EDM Redux - Ordinator Patch (Stormhand) | Elemental Destruction Magic Redux - Ordinator Patch - by Sto | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/78026?tab=files&file_id=328348) |
-| 42 | Elemental Destruction Magic Redux | Elemental Destruction Magic Redux - 1.2.0-37211-1-2-0-166584 | 16.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/37211?tab=files&file_id=324214) |
-| 43 | Expressive Facegen Morphs SE | Expressive Facegen Morphs SE-35785-1-0-1595174141.7z | 2.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/35785?tab=files&file_id=151138) |
-| 44 | SSE Engine Fixes | Engine Fixes - Main File-17230-7-0-20-1772078239.7z | 8.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/17230?tab=files&file_id=725753) |
-| 45 | SSE Engine Fixes | Engine Fixes - SKSE64 Preloader-17230-7-1771936758.7z | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/17230?tab=files&file_id=725261) |
-| 46 | Elden Rim Moveset Collection (OAR) | ER moveset collection (OAR)-72220-1-1-1686482090.zip | 1.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/72220?tab=files&file_id=396900) |
-| 47 | The Eyes of Beauty SSE | The Eyes of Beauty SSE-16185-1-2-1-1598238698.7z | 5.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/16185?tab=files&file_id=157401) |
-| 48 | Face Discoloration Fix | Face Discoloration Fix SE 42441 1.0.4 2026-08-28T13-51Z 8gJH | 3.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/42441?tab=files&file_id=796432) |
-| 49 | Fair Skin Complexion for CBBE | Fair Skin Complexion for CBBE v13.0-798-13-0-1770011213.7z | 269.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/798?tab=files&file_id=716396) |
-| 50 | FormList Manipulator | FormList Manipulator - FLM-74037-1-8-1-1727507011.zip | 6.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/74037?tab=files&file_id=546948) |
-| 51 | FonixData Lip Sync Fix | FonixData File Mod Manager Install-40971-1-0-1601510699.7z | 3.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/40971?tab=files&file_id=163332) |
-| 52 | Fuz Ro D'oh | Fuz Ro D'oh-15109-2-5-1706039953.7z | 0.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/15109?tab=files&file_id=464222) |
-| 53 | Heavy Armory - New Weapons | Heavy Armory FOMOD Installer 6308 6.4.2 2026-11-16T11-17Z Xn | 149.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/6308?tab=files&file_id=839777) |
-| 54 | HIMBO - Nevernude | 01a) HIMBO V5 - Core (Nevernude Body)-46311-5-8-1772908656.7 | 43.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/46311?tab=files&file_id=728973) |
-| 55 | HIMBO - Nevernude | 02) HIMBO V5 - BG-DG-DB Refits-46311-5-8a-1773592661.7z | 842.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/46311?tab=files&file_id=731729) |
-| 56 | Immersive Armors | Immersive Armors 8.1 SSE Test-3479-8-1.7z | 1093.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/3479?tab=files&file_id=5924) |
-| 57 | Immersive Citizens - AI Overhaul | Immersive Citizens - AI Overhaul-173-0-4-0-2-1655813855.7z | 1.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/173?tab=files&file_id=292849) |
-| 58 | Inventory Lag Fix | Inventory Lag Fix 199697 1.2.0 2026-11-22T11-10Z GkqKVnKaC.z | 0.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/199697?tab=files&file_id=843283) |
-| 59 | JContainers SE | JContainers SE 16495 4.3.3 2026-10-01T17-03Z kATsMWGJR.7z | 0.8 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/16495?tab=files&file_id=813180) |
-| 60 | Keyword Item Distributor | Keyword Item Distributor (SE AE) 55728 4.1.0 2026-08-25T01-0 | 10.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/55728?tab=files&file_id=794743) |
-| 61 | Killmove Fixes | Killmove Fixes-140398-1-0-1738208773.rar | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/140398?tab=files&file_id=588979) |
-| 62 | KS Hairdos SSE | KS Hairdos SSE-6817-1-10-1747506054.7z | 1254.8 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/6817?tab=files&file_id=628148) |
-| 63 | LeveledList Crash Fix | Leveled List Crash Fix-129136-2-0-0-1780951476.7z | 4.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/129136?tab=files&file_id=761293) |
-| 64 | Light Placer | Light Placer 127557 5.1.0 2026-11-06T04-12Z hfH9sgjxn.7z | 11.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/127557?tab=files&file_id=833087) |
-| 65 | Luma Utility | Luma Utility 177961 2.1.0.0 2026-11-05T16-47Z izKcFkPTA.7z | 4.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/177961?tab=files&file_id=832718) |
-| 66 | Majestic Mountains | 1. Majestic Mountains Main File-11052-4-02-1665910537.7z | 236.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/11052?tab=files&file_id=324452) |
-| 67 | Majestic Mountains | DynDoLod V 3.0 Lod pack (all versions)-11052-4-01-1665301976 | 133.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/11052?tab=files&file_id=322680) |
-| 68 | Mantella | Mantella-98631-0-14-1777401380.zip | 4346.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/98631?tab=files&file_id=746801) |
-| 69 | MCM Helper | MCM Helper-53000-1-6-2-1777219181.7z | 8.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/53000?tab=files&file_id=746161) |
-| 70 | MorphSync Together | MorphSync Together 188240 0.4.2 2026-08-24T15-36Z tSBIcE09m. | 0.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/188240?tab=files&file_id=794453) |
-| 71 | Spells Shouts Perks No Time Slow - Ordinator | Spells Shouts Perks No Time Slow Ordinator-121611-1-1-176842 | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/121611?tab=files&file_id=709507) |
-| 72 | Open Animation Replacer | Open Animation Replacer 92109 3.2.0 2026-07-26T22-20Z Yj6wQR | 8.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/92109?tab=files&file_id=781784) |
-| 73 | Odin - Skyrim Magic Overhaul | Odin 3.2.0 46000 3.2.0 2026-08-23T13-29Z vlGiB9OB5.zip | 32.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=files&file_id=793864) |
-| 74 | Odin - Ordinator Compatibility Patch | Odin - Ordinator Compatibility Patch-46000-3-0-0-1756035478. | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=files&file_id=658698) |
-| 75 | Ordinator - Perks of Skyrim | Ordinator 9.35.0-1137-9-35-0-1760289511.zip | 11.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/1137?tab=files&file_id=675234) |
-| 76 | Open World Loot | Open World Loot-49681-2-8-1776686146.zip | 0.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/49681?tab=files&file_id=743907) |
-| 77 | Open World Loot 2.x Patches | Open World Loot 2.X Patches 157537 1.7.1 2026-06-15T09-42Z A | 0.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/157537?tab=files&file_id=763688) |
-| 78 | Open World Loot 2.x Patches | OWL - Pre-Bash Delevelers 157537 1.7 2026-06-14T17-09Z MWx0r | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/157537?tab=files&file_id=763900) |
-| 79 | Open World Loot - AVE Patch | Patch - Armor Variants Expansion-49681-1-3-1-1635563515.7z | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/49681?tab=files&file_id=237868) |
-| 80 | Paired Animation Improvements | Paired Animation Improvements-99621-1-0-2-1706671876.7z | 3.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/99621?tab=files&file_id=466426) |
-| 81 | Papyrus Tweaks NG | Papyrus Tweaks 4.1.1-77779-4-1-1-1761101872.rar | 4.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/77779?tab=files&file_id=678973) |
-| 82 | PapyrusUtil AE SE | PapyrusUtil AE SE - Scripting Utility Functions-13048-4-6-17 | 0.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/13048?tab=files&file_id=462773) |
-| 83 | Payload Interpreter | Payload Interpreter-65089-1-1-0-1685672813.zip | 0.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/65089?tab=files&file_id=394150) |
-| 84 | powerofthree's Papyrus Extender | Papyrus Extender 22854 6.5.2 2026-09-05T12-53Z Sx9oEwOl7.7z | 15.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/22854?tab=files&file_id=800720) |
-| 85 | powerofthree's Tweaks | powerofthree's Tweaks 51073 1.18.0 2026-11-15T21-52Z UK35XqK | 8.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/51073?tab=files&file_id=839485) |
-| 86 | Precision | Precision-72347-2-0-4-1674360214.7z | 0.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/72347?tab=files&file_id=351862) |
-| 87 | RaceMenu | RaceMenu Anniversary Edition v0-4-20-0-19080-0-4-20-0-177662 | 8.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/19080?tab=files&file_id=743640) |
-| 88 | Rare Curios and WACCF Patch | Rare Curios and WACCF Patch-162816-1-0-1761514626.7z | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/162816?tab=files&file_id=680763) |
-| 89 | Saving on Steed - Horse Save Load Fix | Saving on Steed - Horse Save Load Fix SKSE 173629 0.2.1 2026 | 6.8 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/173629?tab=files&file_id=794284) |
-| 90 | SCAR - Skyrim Combos AI Revolution | SCAR - Skyrim Combos AI Revolution-72014-v1-06b-1674447816.7 | 1.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/72014?tab=files&file_id=352198) |
-| 91 | SCAR AE Support | SCAR AE Support 77285 v1.06.2 2026-08-24T20-59Z kATsMWjJj.zi | 7.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/77285?tab=files&file_id=794621) |
-| 92 | Scrambled Bugs | Scrambled Bugs - Anniversary Edition (1.6.629.0 and later)-4 | 2.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/43532?tab=files&file_id=368378) |
-| 93 | Simple Timed Block | Simple Timed Block - STBL 130763 2.3.0 2026-09-05T17-08Z XnI | 11.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/130763?tab=files&file_id=800841) |
-| 94 | SKSE64 Scripts | Skyrim Script Extender (SKSE64) Steam 30379 2.2.8 2026-08-20 | 1.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/30379?tab=files&file_id=792256) |
-| 95 | Skyrim 202X Downscale (2K) | - Skyrim 202X - 2K-68307-10-5-2-1754266901.rar | 5507.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/68307?tab=files&file_id=652625) |
-| 96 | Skyrim Souls RE | Skyrim Souls RE - Unpaused Menus 27859 3.2.0 2026-09-25T11-1 | 6.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/27859?tab=files&file_id=810395) |
-| 97 | Skyrim Together Reborn | SkyrimTogether-1.8.4-windows-x64-sse1.6.1170.zip | 166.2 MB | [download](https://github.com/tiltedphoques/TiltedEvolution/releases/download/v1.8.4/SkyrimTogether-1.8.4-windows-x64-sse1.6.1170.zip) |
-| 98 | SkySight Skins | 03 - Skysight Skins PERFORMANCE - FOMOD Installer-6580-2-0-2 | 435.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/6580?tab=files&file_id=631261) |
-| 99 | SkyUI | SkyUI-12604-6-11-1778020881.zip | 2.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/12604?tab=files&file_id=749043) |
-| 100 | Static Mesh Improvement Mod - SMIM | SMIM SE 2-08-659-2-08.7z | 1057.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/659?tab=files&file_id=59069) |
-| 101 | Spell Perk Item Distributor | Spell Perk Item Distributor 36869 7.3.3 2026-08-26T21-53Z rv | 6.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/36869?tab=files&file_id=795621) |
-| 102 | STR Plugin Messaging API | STRPluginMessagingAPI 188907 0.10.1 2026-10-28T21-21Z 9LMpgb | 0.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/188907?tab=files&file_id=828024) |
-| 103 | True Directional Movement | True Directional Movement 51614 2.2.7 2026-06-27T22-20Z OyYr | 4.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/51614?tab=files&file_id=768996) |
-| 104 | TK Dodge RE | TK Dodge RE-v0.55-rc3-56956-v0-55-rc3-1688194322.zip | 2.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=files&file_id=402680) |
-| 105 | True Light | True Light 135488 3.6.5 2026-07-20T21-36Z s6Og0dw7N.zip | 14.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/135488?tab=files&file_id=779174) |
-| 106 | TrueHUD | TrueHUD-62775-1-1-9-1703382929.7z | 0.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/62775?tab=files&file_id=454617) |
-| 107 | UIExtensions | UIExtensions v1-2-0-17561-1-2-0.7z | 0.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/17561?tab=files&file_id=55628) |
-| 108 | Unofficial Skyrim Special Edition Patch | Unofficial Skyrim Special Edition Patch 266 4.3.9c 2026-09-0 | 182.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/266?tab=files&file_id=800977) |
-| 109 | Weapons Armor Clothing and Clutter Fixes | Weapons Armor Clothing and Clutter Fixes-18994-2-11-4-177992 | 116.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/18994?tab=files&file_id=756901) |
-| 110 | Water for ENB (Community Shaders) | Water for ENB 37061 2.21 2026-08-01T12-24Z N2AYL5rWs.zip | 695.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/37061?tab=files&file_id=784038) |
-| 111 | Window Shadows Ultimate | Window Shadows Ultimate 150494 1.4.6 2026-08-11T10-55Z eVtX7 | 183.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/150494?tab=files&file_id=788411) |
-| 112 | XEMI Utility | XEMI Util 159084 1.7.0.0 2026-09-25T01-44Z Ae46W7pz2.7z | 4.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/159084?tab=files&file_id=810289) |
-| 113 | XP32 Maximum Skeleton Special Extended | XP32 Maximum Skeleton Special Extended-1988-5-06-1707663131. | 2.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/1988?tab=files&file_id=469854) |
-| 114 | Zim's Immersive Artifacts | Zim's Immersive Artifacts V1.7.4-9138-V1-7-4-1660487328.rar | 41.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/9138?tab=files&file_id=307456) |
-| 115 | Andromeda - Unique Standing Stones (optional/off) | Andromeda 1.1.2-14910-1-1-2-1582458812.zip | 1.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/14910?tab=files&file_id=125471) |
-| 116 | AnimSync Together (optional/off) | AnimSyncTogether V0.12.1 189136 0.12.1 2026-08-21T15-30Z zYs | 0.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/189136?tab=files&file_id=792795) |
-| 117 | Alternate Perspective Reborn - Sovngarde Edition (optional/off) | Alternate Perspective Reborn - Sovngarde Edition-157405-1-4- | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/157405?tab=files&file_id=725144) |
-| 118 | CBBE 3BA (3BBB) (optional/off) | CBBE 3BA (3BBB)-30174-2-48-1740765899.zip | 346.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/30174?tab=files&file_id=600100) |
-| 119 | CBPC - Physics with Collisions (optional/off) | CBPC - Fomod installer - MAIN FILE 21224 1.7.3 2026-10-04T19 | 25.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/21224?tab=files&file_id=814665) |
-| 120 | Combat Pathing Revolution (optional/off) | Combat Pathing Revolution-86950-v0-30-1678975298.7z | 0.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/86950?tab=files&file_id=369090) |
-| 121 | Compass Navigation Overhaul (optional/off) | Compass Navigation Overhaul-74484-2-2-0-1710712304.rar | 0.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/74484?tab=files&file_id=481665) |
-| 122 | Screen Space GI - Community Shaders (optional/off) | Screen.Space.GI-2026-12-04T10-32Z.zip | 2.7 MB | [download](https://github.com/community-shaders/skyrim-community-shaders/releases/download/v2.0.3/Screen.Space.GI-2026-12-04T10-32Z.zip) |
-| 123 | dTry Plugin Updates - Elden Counter DLL (optional/off) | Elden Counter 85740 1.0.4 2026-08-24T20-58Z GkqKVMY7i.zip | 5.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/85740?tab=files&file_id=794613) |
-| 124 | Dynamic Animation Casting NG (optional/off) | Dynamic Animation Casting NG Plus-73293-3-2-4-1686888583.zip | 9.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/73293?tab=files&file_id=398206) |
+| 41 | Elemental Destruction Magic Redux | Elemental Destruction Magic Redux - 1.2.0-37211-1-2-0-166584 | 16.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/37211?tab=files&file_id=324214) |
+| 42 | Expressive Facegen Morphs SE | Expressive Facegen Morphs SE-35785-1-0-1595174141.7z | 2.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/35785?tab=files&file_id=151138) |
+| 43 | SSE Engine Fixes | Engine Fixes - Main File-17230-7-0-20-1772078239.7z | 8.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/17230?tab=files&file_id=725753) |
+| 44 | SSE Engine Fixes | Engine Fixes - SKSE64 Preloader-17230-7-1771936758.7z | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/17230?tab=files&file_id=725261) |
+| 45 | Elden Rim Moveset Collection (OAR) | ER moveset collection (OAR)-72220-1-1-1686482090.zip | 1.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/72220?tab=files&file_id=396900) |
+| 46 | The Eyes of Beauty SSE | The Eyes of Beauty SSE-16185-1-2-1-1598238698.7z | 5.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/16185?tab=files&file_id=157401) |
+| 47 | Face Discoloration Fix | Face Discoloration Fix SE 42441 1.0.4 2026-08-28T13-51Z 8gJH | 3.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/42441?tab=files&file_id=796432) |
+| 48 | Fair Skin Complexion for CBBE | Fair Skin Complexion for CBBE v13.0-798-13-0-1770011213.7z | 269.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/798?tab=files&file_id=716396) |
+| 49 | FormList Manipulator | FormList Manipulator - FLM-74037-1-8-1-1727507011.zip | 6.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/74037?tab=files&file_id=546948) |
+| 50 | FonixData Lip Sync Fix | FonixData File Mod Manager Install-40971-1-0-1601510699.7z | 3.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/40971?tab=files&file_id=163332) |
+| 51 | Fuz Ro D'oh | Fuz Ro D'oh-15109-2-5-1706039953.7z | 0.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/15109?tab=files&file_id=464222) |
+| 52 | Heavy Armory - New Weapons | Heavy Armory FOMOD Installer 6308 6.4.2 2026-11-16T11-17Z Xn | 149.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/6308?tab=files&file_id=839777) |
+| 53 | HIMBO - Nevernude | 01a) HIMBO V5 - Core (Nevernude Body)-46311-5-8-1772908656.7 | 43.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/46311?tab=files&file_id=728973) |
+| 54 | HIMBO - Nevernude | 02) HIMBO V5 - BG-DG-DB Refits-46311-5-8a-1773592661.7z | 842.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/46311?tab=files&file_id=731729) |
+| 55 | Immersive Armors | Immersive Armors 8.1 SSE Test-3479-8-1.7z | 1093.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/3479?tab=files&file_id=5924) |
+| 56 | Immersive Citizens - AI Overhaul | Immersive Citizens - AI Overhaul-173-0-4-0-2-1655813855.7z | 1.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/173?tab=files&file_id=292849) |
+| 57 | Inventory Lag Fix | Inventory Lag Fix 199697 1.2.0 2026-11-22T11-10Z GkqKVnKaC.z | 0.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/199697?tab=files&file_id=843283) |
+| 58 | JContainers SE | JContainers SE 16495 4.3.3 2026-10-01T17-03Z kATsMWGJR.7z | 0.8 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/16495?tab=files&file_id=813180) |
+| 59 | Keyword Item Distributor | Keyword Item Distributor (SE AE) 55728 4.1.0 2026-08-25T01-0 | 10.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/55728?tab=files&file_id=794743) |
+| 60 | Killmove Fixes | Killmove Fixes-140398-1-0-1738208773.rar | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/140398?tab=files&file_id=588979) |
+| 61 | KS Hairdos SSE | KS Hairdos SSE-6817-1-10-1747506054.7z | 1254.8 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/6817?tab=files&file_id=628148) |
+| 62 | LeveledList Crash Fix | Leveled List Crash Fix-129136-2-0-0-1780951476.7z | 4.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/129136?tab=files&file_id=761293) |
+| 63 | Light Placer | Light Placer 127557 5.1.0 2026-11-06T04-12Z hfH9sgjxn.7z | 11.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/127557?tab=files&file_id=833087) |
+| 64 | Luma Utility | Luma Utility 177961 2.1.0.0 2026-11-05T16-47Z izKcFkPTA.7z | 4.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/177961?tab=files&file_id=832718) |
+| 65 | Majestic Mountains | 1. Majestic Mountains Main File-11052-4-02-1665910537.7z | 236.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/11052?tab=files&file_id=324452) |
+| 66 | Majestic Mountains | DynDoLod V 3.0 Lod pack (all versions)-11052-4-01-1665301976 | 133.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/11052?tab=files&file_id=322680) |
+| 67 | Mantella | Mantella-98631-0-14-1777401380.zip | 4346.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/98631?tab=files&file_id=746801) |
+| 68 | MCM Helper | MCM Helper-53000-1-6-2-1777219181.7z | 8.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/53000?tab=files&file_id=746161) |
+| 69 | MorphSync Together | MorphSync Together 188240 0.4.2 2026-08-24T15-36Z tSBIcE09m. | 0.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/188240?tab=files&file_id=794453) |
+| 70 | Spells Shouts Perks No Time Slow - Ordinator | Spells Shouts Perks No Time Slow Ordinator-121611-1-1-176842 | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/121611?tab=files&file_id=709507) |
+| 71 | Open Animation Replacer | Open Animation Replacer 92109 3.2.0 2026-07-26T22-20Z Yj6wQR | 8.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/92109?tab=files&file_id=781784) |
+| 72 | Odin - Skyrim Magic Overhaul | Odin 3.2.0 46000 3.2.0 2026-08-23T13-29Z vlGiB9OB5.zip | 32.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=files&file_id=793864) |
+| 73 | Odin - Ordinator Compatibility Patch | Odin - Ordinator Compatibility Patch-46000-3-0-0-1756035478. | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/46000?tab=files&file_id=658698) |
+| 74 | Ordinator - Perks of Skyrim | Ordinator 9.35.0-1137-9-35-0-1760289511.zip | 11.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/1137?tab=files&file_id=675234) |
+| 75 | Open World Loot | Open World Loot-49681-2-8-1776686146.zip | 0.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/49681?tab=files&file_id=743907) |
+| 76 | Open World Loot 2.x Patches | Open World Loot 2.X Patches 157537 1.7.1 2026-06-15T09-42Z A | 0.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/157537?tab=files&file_id=763688) |
+| 77 | Open World Loot 2.x Patches | OWL - Pre-Bash Delevelers 157537 1.7 2026-06-14T17-09Z MWx0r | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/157537?tab=files&file_id=763900) |
+| 78 | Open World Loot - AVE Patch | Patch - Armor Variants Expansion-49681-1-3-1-1635563515.7z | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/49681?tab=files&file_id=237868) |
+| 79 | Paired Animation Improvements | Paired Animation Improvements-99621-1-0-2-1706671876.7z | 3.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/99621?tab=files&file_id=466426) |
+| 80 | Papyrus Tweaks NG | Papyrus Tweaks 4.1.1-77779-4-1-1-1761101872.rar | 4.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/77779?tab=files&file_id=678973) |
+| 81 | PapyrusUtil AE SE | PapyrusUtil AE SE - Scripting Utility Functions-13048-4-6-17 | 0.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/13048?tab=files&file_id=462773) |
+| 82 | Payload Interpreter | Payload Interpreter-65089-1-1-0-1685672813.zip | 0.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/65089?tab=files&file_id=394150) |
+| 83 | powerofthree's Papyrus Extender | Papyrus Extender 22854 6.5.2 2026-09-05T12-53Z Sx9oEwOl7.7z | 15.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/22854?tab=files&file_id=800720) |
+| 84 | powerofthree's Tweaks | powerofthree's Tweaks 51073 1.18.0 2026-11-15T21-52Z UK35XqK | 8.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/51073?tab=files&file_id=839485) |
+| 85 | Precision | Precision-72347-2-0-4-1674360214.7z | 0.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/72347?tab=files&file_id=351862) |
+| 86 | RaceMenu | RaceMenu Anniversary Edition v0-4-20-0-19080-0-4-20-0-177662 | 8.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/19080?tab=files&file_id=743640) |
+| 87 | Rare Curios and WACCF Patch | Rare Curios and WACCF Patch-162816-1-0-1761514626.7z | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/162816?tab=files&file_id=680763) |
+| 88 | Saving on Steed - Horse Save Load Fix | Saving on Steed - Horse Save Load Fix SKSE 173629 0.2.1 2026 | 6.8 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/173629?tab=files&file_id=794284) |
+| 89 | SCAR - Skyrim Combos AI Revolution | SCAR - Skyrim Combos AI Revolution-72014-v1-06b-1674447816.7 | 1.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/72014?tab=files&file_id=352198) |
+| 90 | SCAR AE Support | SCAR AE Support 77285 v1.06.2 2026-08-24T20-59Z kATsMWjJj.zi | 7.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/77285?tab=files&file_id=794621) |
+| 91 | Scrambled Bugs | Scrambled Bugs - Anniversary Edition (1.6.629.0 and later)-4 | 2.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/43532?tab=files&file_id=368378) |
+| 92 | Simple Timed Block | Simple Timed Block - STBL 130763 2.3.0 2026-09-05T17-08Z XnI | 11.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/130763?tab=files&file_id=800841) |
+| 93 | SKSE64 Scripts | Skyrim Script Extender (SKSE64) Steam 30379 2.2.8 2026-08-20 | 1.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/30379?tab=files&file_id=792256) |
+| 94 | Skyrim 202X Downscale (2K) | - Skyrim 202X - 2K-68307-10-5-2-1754266901.rar | 5507.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/68307?tab=files&file_id=652625) |
+| 95 | Skyrim Souls RE | Skyrim Souls RE - Unpaused Menus 27859 3.2.0 2026-09-25T11-1 | 6.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/27859?tab=files&file_id=810395) |
+| 96 | Skyrim Together Reborn | SkyrimTogether-1.8.4-windows-x64-sse1.6.1170.zip | 166.2 MB | [download](https://github.com/tiltedphoques/TiltedEvolution/releases/download/v1.8.4/SkyrimTogether-1.8.4-windows-x64-sse1.6.1170.zip) |
+| 97 | SkySight Skins | 03 - Skysight Skins PERFORMANCE - FOMOD Installer-6580-2-0-2 | 435.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/6580?tab=files&file_id=631261) |
+| 98 | SkyUI | SkyUI-12604-6-11-1778020881.zip | 2.7 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/12604?tab=files&file_id=749043) |
+| 99 | Static Mesh Improvement Mod - SMIM | SMIM SE 2-08-659-2-08.7z | 1057.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/659?tab=files&file_id=59069) |
+| 100 | Spell Perk Item Distributor | Spell Perk Item Distributor 36869 7.3.3 2026-08-26T21-53Z rv | 6.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/36869?tab=files&file_id=795621) |
+| 101 | STR Plugin Messaging API | STRPluginMessagingAPI 188907 0.10.1 2026-10-28T21-21Z 9LMpgb | 0.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/188907?tab=files&file_id=828024) |
+| 102 | True Directional Movement | True Directional Movement 51614 2.2.7 2026-06-27T22-20Z OyYr | 4.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/51614?tab=files&file_id=768996) |
+| 103 | TK Dodge RE | TK Dodge RE-v0.55-rc3-56956-v0-55-rc3-1688194322.zip | 2.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=files&file_id=402680) |
+| 104 | True Light | True Light 135488 3.6.5 2026-07-20T21-36Z s6Og0dw7N.zip | 14.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/135488?tab=files&file_id=779174) |
+| 105 | TrueHUD | TrueHUD-62775-1-1-9-1703382929.7z | 0.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/62775?tab=files&file_id=454617) |
+| 106 | UIExtensions | UIExtensions v1-2-0-17561-1-2-0.7z | 0.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/17561?tab=files&file_id=55628) |
+| 107 | Unofficial Skyrim Special Edition Patch | Unofficial Skyrim Special Edition Patch 266 4.3.9c 2026-09-0 | 182.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/266?tab=files&file_id=800977) |
+| 108 | Weapons Armor Clothing and Clutter Fixes | Weapons Armor Clothing and Clutter Fixes-18994-2-11-4-177992 | 116.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/18994?tab=files&file_id=756901) |
+| 109 | Water for ENB (Community Shaders) | Water for ENB 37061 2.21 2026-08-01T12-24Z N2AYL5rWs.zip | 695.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/37061?tab=files&file_id=784038) |
+| 110 | Window Shadows Ultimate | Window Shadows Ultimate 150494 1.4.6 2026-08-11T10-55Z eVtX7 | 183.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/150494?tab=files&file_id=788411) |
+| 111 | XEMI Utility | XEMI Util 159084 1.7.0.0 2026-09-25T01-44Z Ae46W7pz2.7z | 4.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/159084?tab=files&file_id=810289) |
+| 112 | XP32 Maximum Skeleton Special Extended | XP32 Maximum Skeleton Special Extended-1988-5-06-1707663131. | 2.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/1988?tab=files&file_id=469854) |
+| 113 | Zim's Immersive Artifacts | Zim's Immersive Artifacts V1.7.4-9138-V1-7-4-1660487328.rar | 41.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/9138?tab=files&file_id=307456) |
+| 114 | Andromeda - Unique Standing Stones (optional/off) | Andromeda 1.1.2-14910-1-1-2-1582458812.zip | 1.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/14910?tab=files&file_id=125471) |
+| 115 | AnimSync Together (optional/off) | AnimSyncTogether V0.12.1 189136 0.12.1 2026-08-21T15-30Z zYs | 0.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/189136?tab=files&file_id=792795) |
+| 116 | Alternate Perspective Reborn - Sovngarde Edition (optional/off) | Alternate Perspective Reborn - Sovngarde Edition-157405-1-4- | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/157405?tab=files&file_id=725144) |
+| 117 | CBBE 3BA (3BBB) (optional/off) | CBBE 3BA (3BBB)-30174-2-48-1740765899.zip | 346.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/30174?tab=files&file_id=600100) |
+| 118 | CBPC - Physics with Collisions (optional/off) | CBPC - Fomod installer - MAIN FILE 21224 1.7.3 2026-10-04T19 | 25.5 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/21224?tab=files&file_id=814665) |
+| 119 | Combat Pathing Revolution (optional/off) | Combat Pathing Revolution-86950-v0-30-1678975298.7z | 0.3 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/86950?tab=files&file_id=369090) |
+| 120 | Compass Navigation Overhaul (optional/off) | Compass Navigation Overhaul-74484-2-2-0-1710712304.rar | 0.6 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/74484?tab=files&file_id=481665) |
+| 121 | Screen Space GI - Community Shaders (optional/off) | Screen.Space.GI-2026-12-04T10-32Z.zip | 2.7 MB | [download](https://github.com/community-shaders/skyrim-community-shaders/releases/download/v2.0.3/Screen.Space.GI-2026-12-04T10-32Z.zip) |
+| 122 | dTry Plugin Updates - Elden Counter DLL (optional/off) | Elden Counter 85740 1.0.4 2026-08-24T20-58Z GkqKVMY7i.zip | 5.4 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/85740?tab=files&file_id=794613) |
+| 123 | Dynamic Animation Casting NG (optional/off) | Dynamic Animation Casting NG Plus-73293-3-2-4-1686888583.zip | 9.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/73293?tab=files&file_id=398206) |
+| 124 | EDM Redux - Ordinator Patch (Stormhand) (optional/off) | Elemental Destruction Magic Redux - Ordinator Patch - by Sto | 0.0 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/78026?tab=files&file_id=328348) |
 | 125 | Elden Counter (optional/off) | Elden Counter-65579-1-6-1650933767.7z | 0.9 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/65579?tab=files&file_id=279662) |
 | 126 | Elden Counter - BFCO MCO Fix (optional/off) | Elden Counter - BFCO-MCO fix-174642-1-1-1773479526.7z | 0.1 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/174642?tab=files&file_id=731195) |
 | 127 | Embers XD (optional/off) | Embers XD 37085 3.2.8 2026-09-05T16-12Z pQ0AZ3wRX.zip | 701.2 MB | [download](https://www.nexusmods.com/skyrimspecialedition/mods/37085?tab=files&file_id=800804) |
