@@ -1,8 +1,8 @@
 {
-  "kit_id": "20261204-0608-5df7d986acac",
+  "kit_id": "20261204-0612-5df7d986acac",
   "host_fingerprint": "5df7d986acac",
-  "built": "2026-12-04T06:08:44",
-  "notes": "First release: one-click setup, signed updates and the Skyrim Co-op launcher",
+  "built": "2026-12-04T06:12:01",
+  "notes": "Fix: an optional mod is never switched on by an update",
   "overrides": [
     "SSE Engine Fixes/SKSE/Plugins/EngineFixes_SNCT.ini",
     "Skyrim Souls RE/SKSE/Plugins/SkyrimSoulsRE.ini"

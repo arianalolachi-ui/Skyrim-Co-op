@@ -110,7 +110,7 @@ def cmd_build(a):
             skipped_optional += 1  # optional/off mod that was never downloaded: nothing to do
             continue
         if missing:
-            if mod_dir.exists():
+            if mod_dir.exists() and want_enabled:  # keep an installed mod on, but never turn on one the recipe has off
                 enabled.add(name)
             warnings.append(f"{e['id']}: missing download(s) {missing}")
             continue
