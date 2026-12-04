@@ -304,7 +304,8 @@ def check_instance(inst: mo2.Instance, manifest: dict, install_map: dict | None 
         r.errors += [f"manifest: {e}" for e in mr.errors]
         r.warnings += [f"manifest: {w}" for w in mr.warnings]
         want = {m["id"] for m in selected_mods(manifest, max_tier) if m.get("provided_by") != "game"}
-        for mid in sorted(want - enabled_ids):
+        per_player = {e["id"] for e in install_map.get("mods", []) if e.get("local") and e.get("id")}  # e.g. distant LOD: optional on each PC
+        for mid in sorted(want - enabled_ids - per_player):
             r.warn(f"manifest mod '{mid}' (tier <= {max_tier}) is not installed/enabled")
     return r
 

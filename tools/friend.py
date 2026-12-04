@@ -688,7 +688,8 @@ def cmd_prune(a) -> int:
     keep |= {f"{e['separator']}_separator" for e in imap["mods"] if "separator" in e}
     prev = Path(a.previous) if a.previous else None
     prev_inst = load_json(prev / "install.json", {"mods": []}) if prev else {"mods": []}
-    prev_gen = {e["mo2_name"] for e in prev_inst["mods"] if e.get("generated") and "mo2_name" in e}
+    # local generated mods (distant LOD) are built on this PC, not put there by the kit: never removed here
+    prev_gen = {e["mo2_name"] for e in prev_inst["mods"] if e.get("generated") and not e.get("local") and "mo2_name" in e}
     removed = []
     mods = MO2 / "mods"
     for d in sorted(mods.iterdir()) if mods.exists() else []:

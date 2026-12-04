@@ -367,7 +367,8 @@
           "file": "Native EditorID Fix 85260 1.2.3 2026-09-20T12-57Z uhRBKsDf9.7z"
         }
       ],
-      "post_install": "Never turn off the po3 Tweaks 'Load EditorIDs' tweak because this mod is installed."
+      "post_install": "Never turn off the po3 Tweaks 'Load EditorIDs' tweak because this mod is installed.",
+      "off_reason": "Nothing enabled needs it; it only helps console/editor-ID lookups."
     },
     {
       "id": "crash-logger",
@@ -544,7 +545,8 @@
         {
           "file": "InventoryRefreshFix 192814 0.7.1 2026-09-24T06-44Z PuQ2UKxMr.zip"
         }
-      ]
+      ],
+      "off_reason": "Inventory Lag Fix already covers the lag wish; the author still calls this a work in progress."
     },
     {
       "id": "leveledlist-crash-fix",
@@ -616,19 +618,19 @@
         {
           "file": "Inventory Interface Information Injector (SE) 85702 1.1.1 2026-08-28T16-24Z JrECN23ds.7z"
         }
-      ]
+      ],
+      "off_reason": "Small gain: no icon rules for the modded weapon/armor packs here, and it adds a plugin both PCs must carry."
     },
     {
       "id": "morehud",
       "mo2_name": "moreHUD SE",
-      "version": "5.2.2.0",
+      "version": "5.4.9.0",
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12688",
       "nexus": {
         "mod": 12688,
         "file": 845200
       },
-      "tier": "optional",
-      "enabled": false,
+      "tier": "recommended",
       "install_order": 320,
       "archives": [
         {
@@ -636,7 +638,7 @@
           "subdir": "Data"
         }
       ],
-      "post_install": "Solo-test on 1.6.1170 and confirm skse64.log shows AHZmoreHUDPlugin.dll loading before using it with STR. Do not switch between the ESL and ESP versions mid-save."
+      "post_install": "Do not switch between the ESL and ESP versions mid-save."
     },
     {
       "id": "skyrim-together-tweaks",
@@ -655,7 +657,8 @@
           "file": "Skyrim Together Tweaks 135782 1.0.3 2026-10-19T17-49Z 31i7Ioq7D.zip"
         }
       ],
-      "post_install": "Keep the interpolation settings at default; they are obsolete with STR 1.8.4."
+      "post_install": "Keep the interpolation settings at default; they are obsolete with STR 1.8.4.",
+      "off_reason": "Only needed if F2 (the STR menu) stops opening reliably; its interpolation settings are obsolete with STR 1.8.4. Enable if that happens."
     },
     {
       "id": "skypatcher",
@@ -674,7 +677,8 @@
           "file": "SkyPatcher - AE 106659 7.1.3 2026-10-06T15-11Z uhRBKsNBh.zip"
         }
       ],
-      "post_install": "In the SkyPatcher INI, leave 'add leveled lists to containers' OFF."
+      "post_install": "In the SkyPatcher INI, leave 'add leveled lists to containers' OFF.",
+      "off_reason": "No enabled mod ships SkyPatcher configs, so it would do nothing."
     },
     {
       "id": "skse-menu-framework",
@@ -693,7 +697,8 @@
           "file": "SKSE Menu Framework 120352 3.23 2026-11-04T22-46Z GkqKVnLro.7z"
         }
       ],
-      "post_install": "Ship the same SKSEMenuFramework.ini to both PCs."
+      "post_install": "Ship the same SKSEMenuFramework.ini to both PCs.",
+      "off_reason": "STR Mod-Compatibility #230 (open): launch error on 1.6.1170 for some; only experimental mods need it."
     },
     {
       "id": "imgui-icons",
@@ -711,7 +716,8 @@
         {
           "file": "imGui Icons-114790-1-2-0-1763843695.7z"
         }
-      ]
+      ],
+      "off_reason": "Only a dependency of SKSE Menu Framework, which stays off."
     },
     {
       "id": "fuz-ro-doh",
@@ -990,7 +996,8 @@
           "file": "HLT Patch-50961-2-05-1703364361.7z"
         }
       ],
-      "post_install": "Load Treescale.esm as high as possible, at least above USSEP (author). Check the LOOT result and add a userlist rule if needed. The 2.05 HLT Patch archive is installed second and overwrites two 2.03 meshes. Regenerate DynDOLOD with the HLT Add-On DynDOLOD 3 installed."
+      "post_install": "Load Treescale.esm as high as possible, at least above USSEP (author). Check the LOOT result and add a userlist rule if needed. The 2.05 HLT Patch archive is installed second and overwrites two 2.03 meshes. Regenerate DynDOLOD with the HLT Add-On DynDOLOD 3 installed.",
+      "off_reason": "Separate change: the plugin-free LOD tooling now exists (research/LOD_DECISION.md), but HLT adds Treescale.esm and HappyLittleTrees.esp to both PCs, needs the 'HLT Add-On DynDOLOD 3' download (not in this recipe) and a TexGen + DynDOLOD rerun on the host."
     },
     {
       "id": "community-shaders",
@@ -1064,7 +1071,8 @@
           "file": "Screen.Space.GI-2026-12-04T10-32Z.zip"
         }
       ],
-      "post_install": "Enable SSGI only on the RTX 4090 PC. Turn vanilla SSAO off in BethINI on that PC."
+      "post_install": "Enable SSGI only on the RTX 4090 PC. Turn vanilla SSAO off in BethINI on that PC.",
+      "off_reason": "4090-only effect, but the kit ships every enabled mod to the friend's laptop; needs a host-only mod mechanism first."
     },
     {
       "id": "light-placer",
@@ -1236,7 +1244,8 @@
           "file": "ISL Helper SKSE 179132 1.0.6 2026-09-13T14-38Z N2AYL5xjr.zip"
         }
       ],
-      "post_install": "Experimental: check skse64.log on 1.6.1170 and remove the mod if SKSE_ISL.dll fails to load. Requires SKSE Menu Framework."
+      "post_install": "Experimental: check skse64.log on 1.6.1170 and remove the mod if SKSE_ISL.dll fails to load. Requires SKSE Menu Framework.",
+      "off_reason": "Needs SKSE Menu Framework (#230) and 1.6.1170 support is unverified."
     },
     {
       "id": "shadow-scene-node-crash-fix",
@@ -1255,7 +1264,8 @@
           "file": "SCN Fix 193863 1.0.3 2026-11-21T03-52Z izKcFkcUx.zip"
         }
       ],
-      "post_install": "Experimental: enable only if crash logs name ShadowSceneNode."
+      "post_install": "Experimental: enable only if crash logs name ShadowSceneNode.",
+      "off_reason": "Reactive fix: no crash log on the host names ShadowSceneNode (none at all as of 2026-12-04)."
     },
     {
       "id": "embers-xd",
@@ -1288,7 +1298,8 @@
           }
         }
       ],
-      "post_install": "Plugins: Embers XD.esm, Embers XD.esp and Embers XD - Patch - Survival Mode.esp, sorted by LOOT. Base Object Swapper must stay installed for the Solitude Braziers _SWAP.ini. Do not install the separate Embers XD Light Placer add-on, because True Light handles that. The iMaxDesired particle-light INI advice does not apply, since particle lights are off. Use identical choices on both PCs."
+      "post_install": "Plugins: Embers XD.esm, Embers XD.esp and Embers XD - Patch - Survival Mode.esp, sorted by LOOT. Base Object Swapper must stay installed for the Solitude Braziers _SWAP.ini. Do not install the separate Embers XD Light Placer add-on, because True Light handles that. The iMaxDesired particle-light INI advice does not apply, since particle lights are off. Use identical choices on both PCs.",
+      "off_reason": "Visual only, 670 MB per PC, the recipe still holds 3.2.8 (3.3.0 is current) and its fire records would need checking against True Light."
     },
     {
       "id": "true-light",
@@ -1427,8 +1438,7 @@
         "mod": 74483,
         "file": 556134
       },
-      "tier": "optional",
-      "enabled": false,
+      "tier": "recommended",
       "install_order": 670,
       "archives": [
         {
@@ -1445,8 +1455,7 @@
         "mod": 74484,
         "file": 481665
       },
-      "tier": "optional",
-      "enabled": false,
+      "tier": "recommended",
       "install_order": 680,
       "archives": [
         {
@@ -1471,7 +1480,8 @@
           "file": "NGIO - NG 42161 2.2.0 2026-11-22T18-10Z cE8hksh08.7z"
         }
       ],
-      "post_install": "Set iMinGrassSize=60 under [Grass] in the profile Skyrim.ini on both PCs. Keep the NGIO config ini identical on both PCs. Precache grass on the host only and ship Data/Grass/*.cgid. Rebuild the cache whenever NGIO or any grass/landscape plugin changes."
+      "post_install": "Set iMinGrassSize=60 under [Grass] in the profile Skyrim.ini on both PCs. Keep the NGIO config ini identical on both PCs. Precache grass on the host only and ship Data/Grass/*.cgid. Rebuild the cache whenever NGIO or any grass/landscape plugin changes.",
+      "off_reason": "Separate change: the NGIO DLL must match on both PCs, and the grass cache (about 2 GB) needs a long unattended precache game run. The cache could be a host-only local mod like the LOD outputs."
     },
     {
       "id": "xpmsse",
@@ -1784,7 +1794,8 @@
           "file": "MfgFix-11669-1-6-1-1664520342.7z"
         }
       ],
-      "post_install": "Place Mfg Fix NG below this mod so its MfgFix.dll and scripts win."
+      "post_install": "Place Mfg Fix NG below this mod so its MfgFix.dll and scripts win.",
+      "off_reason": "No enabled mod calls MfgConsoleFunc, and STR does not sync facial expressions."
     },
     {
       "id": "mfg-fix-ng",
@@ -1803,7 +1814,8 @@
           "file": "MfgFix NG 133568 1.0.10 2026-09-16T14-32Z Dc5uGkvbx.zip"
         }
       ],
-      "post_install": "Must load after (overwrite) Mfg Fix in MO2."
+      "post_install": "Must load after (overwrite) Mfg Fix in MO2.",
+      "off_reason": "Same as Mfg Fix: no enabled mod needs it."
     },
     {
       "id": "obody-ng",
@@ -1825,7 +1837,8 @@
           "file": "OBody NG Configuration File 77016 5.2.0 2026-10-24T21-24Z xDLPwGmTd.zip"
         }
       ],
-      "post_install": "In skee64.ini set bEnableEarlyRegistration as the OBody guide says, identically on both PCs. Use the HIMBO '(for OBody)' refit/core variants. Turn off NPC distribution in the OBody config if per-client NPC body differences are a problem. Ship identical JSON configs to both PCs. Requires SKSE Menu Framework."
+      "post_install": "In skee64.ini set bEnableEarlyRegistration as the OBody guide says, identically on both PCs. Use the HIMBO '(for OBody)' refit/core variants. Turn off NPC distribution in the OBody config if per-client NPC body differences are a problem. Ship identical JSON configs to both PCs. Requires SKSE Menu Framework.",
+      "off_reason": "Needs SKSE Menu Framework (#230); NPC body presets would differ per client."
     },
     {
       "id": "cbpc",
@@ -1861,7 +1874,8 @@
           }
         }
       ],
-      "post_install": "If the game runs above 60 fps, set timeStep in Data\\SKSE\\Plugins\\CBPConfig*.txt to 48/FPS, or reinstall with '120 fps'. Use identical choices on both PCs."
+      "post_install": "If the game runs above 60 fps, set timeStep in Data\\SKSE\\Plugins\\CBPConfig*.txt to 48/FPS, or reinstall with '120 fps'. Use identical choices on both PCs.",
+      "off_reason": "Only needed for 3BA, which stays off; physics is simulated per client."
     },
     {
       "id": "cbbe-3ba",
@@ -1913,31 +1927,8 @@
           }
         }
       ],
-      "post_install": "Both PCs: enable CBPC (currently disabled in install.json) and keep 3BA below CBPC and CBBE, so 3BA's SKSE\\Plugins\\CBPConfig*.txt and RaceMenuMorphsCBBE.esp win. 3BBB.esp (ESL-flagged) must be active on both PCs and in the server load order. Host only, in BodySlide: build 'CBBE 3BBB NeverNude' with the Zeroed Sliders preset and 'Build Morphs' ticked, then batch-build the 3BA group and outfits into BodySlide Output. In the batch-build conflict dialog pick 'CBBE 3BBB NeverNude', not 'CBBE 3BBB Body Amazing' (nude). Ship the output to the friend. No pre-built mesh is installed, so female bodies are missing until BodySlide Output exists. Use identical FOMOD choices on both PCs."
-    },
-    {
-      "id": "pandorables-npcs",
-      "mo2_name": "Pandorable's NPCs",
-      "version": "1.4 (+ male/DG/DB pages)",
-      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19012",
-      "nexus": {
-        "mod": 19012,
-        "file": 229960
-      },
-      "tier": "experimental",
-      "enabled": false,
-      "install_order": 870,
-      "archives": [
-        {
-          "file": "PAN_NPCs-19012-1-4-1632324450.rar",
-          "fomod": {
-            "Select version": [
-              "USLEEP"
-            ]
-          }
-        }
-      ],
-      "post_install": "Host only: once all NPC appearance mods are installed, run EasyNPC Next once (through MO2) and choose Pandorable's faces for the covered NPCs. Output to a new MO2 mod at the bottom of the left pane, and follow EasyNPC's post-build instructions on which source plugins stay active. Ship the merged plugin and facegen to the friend; never regenerate on the friend's PC. The merged plugin must be in both PCs' load orders and the server load order. Keep Face Discoloration Fix enabled."
+      "post_install": "Both PCs: enable CBPC (currently disabled in install.json) and keep 3BA below CBPC and CBBE, so 3BA's SKSE\\Plugins\\CBPConfig*.txt and RaceMenuMorphsCBBE.esp win. 3BBB.esp (ESL-flagged) must be active on both PCs and in the server load order. Host only, in BodySlide: build 'CBBE 3BBB NeverNude' with the Zeroed Sliders preset and 'Build Morphs' ticked, then batch-build the 3BA group and outfits into BodySlide Output. In the batch-build conflict dialog pick 'CBBE 3BBB NeverNude', not 'CBBE 3BBB Body Amazing' (nude). Ship the output to the friend. No pre-built mesh is installed, so female bodies are missing until BodySlide Output exists. Use identical FOMOD choices on both PCs.",
+      "off_reason": "Needs CBPC and a BodySlide rebuild on both PCs; body physics does not sync."
     },
     {
       "id": "amr",
@@ -2284,7 +2275,8 @@
           }
         }
       ],
-      "post_install": "Run Pandora with Precision Creatures ticked."
+      "post_install": "Run Pandora with Precision Creatures ticked.",
+      "off_reason": "Changes creature behaviors (Pandora run). Wait until BFCO remote sync is confirmed in a two-player session, then add combat mods one at a time."
     },
     {
       "id": "simple-timed-block",
@@ -2364,7 +2356,8 @@
           "file": "Elden Counter 85740 1.0.4 2026-08-24T20-58Z GkqKVMY7i.zip"
         }
       ],
-      "post_install": "MO2 priority: Elden Counter < this DLL < Elden Counter - BFCO MCO Fix."
+      "post_install": "MO2 priority: Elden Counter < this DLL < Elden Counter - BFCO MCO Fix.",
+      "off_reason": "Goes with Elden Counter, which stays off."
     },
     {
       "id": "elden-counter",
@@ -2388,7 +2381,8 @@
           }
         }
       ],
-      "post_install": "Run Pandora (Core includes Nemesis_engine files)."
+      "post_install": "Run Pandora (Core includes Nemesis_engine files).",
+      "off_reason": "Behavior/animation framework addition; same rule as the other combat mods: only after a two-player session confirms BFCO sync."
     },
     {
       "id": "elden-counter-bfco-fix",
@@ -2407,7 +2401,8 @@
           "file": "Elden Counter - BFCO-MCO fix-174642-1-1-1773479526.7z"
         }
       ],
-      "post_install": "Put it below Elden Counter and the dTry DLL so it overwrites them."
+      "post_install": "Put it below Elden Counter and the dTry DLL so it overwrites them.",
+      "off_reason": "Goes with Elden Counter, which stays off."
     },
     {
       "id": "combat-pathing-revolution",
@@ -2429,7 +2424,8 @@
           ]
         }
       ],
-      "post_install": "Put CPR AE (1.6.1170) directly below this mod."
+      "post_install": "Put CPR AE (1.6.1170) directly below this mod.",
+      "off_reason": "Changes NPC combat AI on whichever client owns the NPC; wait for a two-player combat test of the current stack."
     },
     {
       "id": "project-gap-close",
@@ -2447,7 +2443,8 @@
         {
           "file": "Project Gap Close 130830 1.8.2 2026-09-25T01-29Z hfH9s6ctZ.7z"
         }
-      ]
+      ],
+      "off_reason": "STR ships configs for it, but it is another combat behavior change; add after the two-player BFCO test."
     },
     {
       "id": "ultimate-dragons",
@@ -2466,19 +2463,19 @@
           "file": "UltimateDragons AE 1.6.1170 26374 2.56 2026-11-23T08-32Z pQ0AZWAiU.7z"
         }
       ],
-      "post_install": "Install no NG DLL update (163377) and no Stomp Crash Fix optional. After running Pandora, check in-game that UD dragon attacks play."
+      "post_install": "Install no NG DLL update (163377) and no Stomp Crash Fix optional. After running Pandora, check in-game that UD dragon attacks play.",
+      "off_reason": "Plugin, scripts, DLLs and dragon behaviors; dragons are already the hardest thing for STR to sync. Two-player test first."
     },
     {
       "id": "oar-locomotion-packs",
       "mo2_name": "Leviathan Animations II - Sprint",
-      "version": "Leviathan II Sprint 2.4; HAO OAR 2.1",
+      "version": "Leviathan II Sprint 2.4",
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/82603",
       "nexus": {
         "mod": 82603,
         "file": 350466
       },
-      "tier": "optional",
-      "enabled": false,
+      "tier": "recommended",
       "install_order": 1130,
       "archives": [
         {
@@ -2512,7 +2509,8 @@
           }
         }
       ],
-      "post_install": "Use a test profile only, and drop it on the first save-load failure."
+      "post_install": "Use a test profile only, and drop it on the first save-load failure.",
+      "off_reason": "STR FAQ: 'may fail to load saves'; Mod-Compatibility #10 labels it Incompatible."
     },
     {
       "id": "animsync-together",
@@ -2531,7 +2529,8 @@
           "file": "AnimSyncTogether V0.12.1 189136 0.12.1 2026-08-21T15-30Z zYsEpQIDl.zip"
         }
       ],
-      "post_install": "Add rules in Data\\SKSE\\Plugins\\AnimSyncTogether\\Rules\\*.rules (in a separate MO2 mod) only for mods seen desyncing. Use identical rules on both PCs."
+      "post_install": "Add rules in Data\\SKSE\\Plugins\\AnimSyncTogether\\Rules\\*.rules (in a separate MO2 mod) only for mods seen desyncing. Use identical rules on both PCs.",
+      "off_reason": "Beta fallback, only if the partner sees wrong attack clips in a real session."
     },
     {
       "id": "dynamic-animation-casting",
@@ -2550,7 +2549,8 @@
           "file": "Dynamic Animation Casting NG Plus-73293-3-2-4-1686888583.zip"
         }
       ],
-      "post_install": "Test that a remote player's cast animation does not double-fire."
+      "post_install": "Test that a remote player's cast animation does not double-fire.",
+      "off_reason": "Spells fire from animation events on each client, so a remote player's cast can fire twice."
     },
     {
       "id": "idrc",
@@ -2569,7 +2569,8 @@
           "file": "IDRC 64679 8.2.1 2026-09-17T16-48Z OyYrPu0eH.7z"
         }
       ],
-      "post_install": "First test vanilla Bend Will with the party leader riding, then IDRC."
+      "post_install": "First test vanilla Bend Will with the party leader riding, then IDRC.",
+      "off_reason": "Needs the vanilla Bend Will dragon-riding test with both players first (open question 8)."
     },
     {
       "id": "ride-dragon-shouts",
@@ -2587,7 +2588,8 @@
         {
           "file": "RideDragonShouts_SE_ESPFO-65208-1-1-0-1647898042.7z"
         }
-      ]
+      ],
+      "off_reason": "Requires IDRC, which stays off."
     },
     {
       "id": "ordinator",
@@ -2711,7 +2713,7 @@
         "mod": 78026,
         "file": 328348
       },
-      "tier": "recommended",
+      "tier": "optional",
       "enabled": false,
       "install_order": 1250,
       "archives": [
@@ -2757,7 +2759,8 @@
           "file": "Triumvirate 1.8.0-39170-1-8-0-1635603585.zip"
         }
       ],
-      "post_install": "House rule: no Horned Lord or Deer transformations in co-op."
+      "post_install": "House rule: no Horned Lord or Deer transformations in co-op.",
+      "off_reason": "Gameplay choice (new archetypes and transformations) with no STR report; ask both players first."
     },
     {
       "id": "thunderchild",
@@ -2776,25 +2779,8 @@
           "file": "Thunderchild v411-1460-4-11SSE.zip"
         }
       ],
-      "post_install": "Must be installed on BOTH PCs (shout mods present on only one PC caused crashes before STR 1.8.4)."
-    },
-    {
-      "id": "summermyst",
-      "mo2_name": "Summermyst - Enchantments of Skyrim",
-      "version": "4.2.0",
-      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6285",
-      "nexus": {
-        "mod": 6285,
-        "file": 796022
-      },
-      "tier": "optional",
-      "enabled": false,
-      "install_order": 1290,
-      "archives": [
-        {
-          "file": "Summermyst 4.2.0 6285 4.2.0 2026-08-27T17-52Z bqv3tSsQQ.zip"
-        }
-      ]
+      "post_install": "Must be installed on BOTH PCs (shout mods present on only one PC caused crashes before STR 1.8.4).",
+      "off_reason": "Gameplay choice (35 shouts, scripted) with no STR report; ask both players first."
     },
     {
       "id": "wintersun",
@@ -2812,7 +2798,8 @@
         {
           "file": "Wintersun 3.3.0 22506 3.3.0 2026-09-22T18-56Z pQ0AZ397J.zip"
         }
-      ]
+      ],
+      "off_reason": "Gameplay choice; Mod-Compatibility #161: prayer effects apply to both players. Ask both players first."
     },
     {
       "id": "andromeda",
@@ -2831,7 +2818,8 @@
           "file": "Andromeda 1.1.2-14910-1-1-2-1582458812.zip"
         }
       ],
-      "post_install": "House rule: nobody takes the Lover stone."
+      "post_install": "House rule: nobody takes the Lover stone.",
+      "off_reason": "Gameplay choice; Mod-Compatibility #103 'Can cause issues' (Lover stone revive gives a black screen)."
     },
     {
       "id": "mickeys-healing",
@@ -2842,8 +2830,7 @@
         "mod": 164329,
         "file": 686863
       },
-      "tier": "optional",
-      "enabled": false,
+      "tier": "recommended",
       "install_order": 1320,
       "archives": [
         {
@@ -2868,7 +2855,8 @@
           "file": "Phenderix Magic Evolved - 4.2.1-172-4-2-1-1646786075.7z"
         }
       ],
-      "post_install": "Load ABOVE Ordinator."
+      "post_install": "Load ABOVE Ordinator.",
+      "off_reason": "Large spell pack overlapping Apocalypse/Odin, edits perks, no STR report."
     },
     {
       "id": "fabulous-familiars",
@@ -2887,7 +2875,8 @@
           "file": "Fabulous Familiars-52320-1-6-1-1674160705.7z"
         }
       ],
-      "post_install": "Load after Odin and forward Odin's familiar stats in the Co-op Conflict Resolution ESP. Test that both clients see the same familiar species."
+      "post_install": "Load after Odin and forward Odin's familiar stats in the Co-op Conflict Resolution ESP. Test that both clients see the same familiar species.",
+      "off_reason": "Pets wish: NPC familiars are random per client and it needs Odin forwarding; two-player pet test first."
     },
     {
       "id": "fury",
@@ -2906,7 +2895,8 @@
           "file": "Fury 1.0.6-108212-1-0-6-1705262994.zip"
         }
       ],
-      "post_install": "Party leader owns at most 1-2 pets; tell them to wait before connecting or reloading."
+      "post_install": "Party leader owns at most 1-2 pets; tell them to wait before connecting or reloading.",
+      "off_reason": "Pet AI runs on the owning client and STR follower bugs are open (#792, #214); two-player test first."
     },
     {
       "id": "fury-ordinator-patch",
@@ -2925,7 +2915,8 @@
           "file": "Fury - Ordinator Compatibility Patch-108212-1-0-3-1704448919.zip"
         }
       ],
-      "post_install": "Load after Fury and Ordinator."
+      "post_install": "Load after Fury and Ordinator.",
+      "off_reason": "Goes with Fury, which stays off."
     },
     {
       "id": "waccf",
@@ -3185,7 +3176,8 @@
           "file": "Immersive Weapons-16788-2.7z"
         }
       ],
-      "post_install": "Turn on the OWL 2.x Immersive Weapons patch. The 'Immersive Weapons' option is already ticked in the owl-2x-patches recipe, but 'open world loot - immersive weapons.esp' is excluded there. Remove that exclude from both owl-2x-patches archive entries, rebuild that mod, and load the patch after OWL and Immersive Weapons.esp. Then rebuild the Bashed Patch and rerun the OWL Synthesis patcher, and ship to the friend. Install identically on both PCs."
+      "post_install": "Turn on the OWL 2.x Immersive Weapons patch. The 'Immersive Weapons' option is already ticked in the owl-2x-patches recipe, but 'open world loot - immersive weapons.esp' is excluded there. Remove that exclude from both owl-2x-patches archive entries, rebuild that mod, and load the patch after OWL and Immersive Weapons.esp. Then rebuild the Bashed Patch and rerun the OWL Synthesis patcher, and ship to the friend. Install identically on both PCs.",
+      "off_reason": "Heavy Armory already covers new weapons; would need OWL patch and leveled-list changes plus 430 MB per PC."
     },
     {
       "id": "skyrim-weapons-expansion",
@@ -3204,25 +3196,8 @@
           "file": "SWE - Full Leveled List Intergation 1.4-32500-1-4-1605342636.7z"
         }
       ],
-      "post_install": "Keep this mod disabled until 'Skyrim Weapons Expansion - 2k BSA' (Nexus 32500, file 166392) is downloaded and added as the first archive. Then enable it on both PCs, place SWE - Full Leveled List Integration.esp after USSEP and Skyrim Weapons Expansion.esp, rebuild the Bashed Patch, rerun the OWL Synthesis patcher, and ship. Do not install 'SWE - Traditional Leveled Lists' or the Listmaker patch."
-    },
-    {
-      "id": "lock-related-loot",
-      "mo2_name": "Lock Related Loot",
-      "version": "1.2",
-      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11342",
-      "nexus": {
-        "mod": 11342,
-        "file": 32126
-      },
-      "tier": "optional",
-      "enabled": false,
-      "install_order": 1480,
-      "archives": [
-        {
-          "file": "Lock Related Loot-11342-1-2.rar"
-        }
-      ]
+      "post_install": "Keep this mod disabled until 'Skyrim Weapons Expansion - 2k BSA' (Nexus 32500, file 166392) is downloaded and added as the first archive. Then enable it on both PCs, place SWE - Full Leveled List Integration.esp after USSEP and Skyrim Weapons Expansion.esp, rebuild the Bashed Patch, rerun the OWL Synthesis patcher, and ship. Do not install 'SWE - Traditional Leveled Lists' or the Listmaker patch.",
+      "off_reason": "Recipe incomplete (the 2K BSA is not downloaded) and Heavy Armory already covers new weapons."
     },
     {
       "id": "rich-skyrim-merchants",
@@ -3233,8 +3208,7 @@
         "mod": 1772,
         "file": 29328
       },
-      "tier": "optional",
-      "enabled": false,
+      "tier": "recommended",
       "install_order": 1490,
       "archives": [
         {
@@ -3296,14 +3270,13 @@
     {
       "id": "world-encounter-hostility-fix",
       "mo2_name": "World Encounter Hostility Fix - Performance",
-      "version": "latest",
+      "version": "0.4",
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/91403",
       "nexus": {
         "mod": 91403,
         "file": 396164
       },
       "tier": "experimental",
-      "enabled": false,
       "install_order": 1520,
       "archives": [
         {
@@ -3442,7 +3415,8 @@
           "file": "Alternate Perspective Reborn - Sovngarde Edition-157405-1-4-1771908899.7z"
         }
       ],
-      "post_install": "Load after AlternatePerspective.esp."
+      "post_install": "Load after AlternatePerspective.esp.",
+      "off_reason": "Only changes the start hub; both characters are past the start already."
     },
     {
       "id": "bodyslide",
@@ -3506,6 +3480,30 @@
       "generated": true,
       "enabled": true,
       "tool": "python -I tools/str_behavior_configs.py (behavior variables STR syncs for BFCO and Directional Movement Keys, read from those mods' patches; deterministic). Rerun after updating either mod."
+    },
+    {
+      "id": "xlodgen-output",
+      "mo2_name": "xLODGen Output",
+      "generated": true,
+      "local": true,
+      "enabled": true,
+      "tool": "python -I tools/lodgen.py stage|run|install xlodgen (xLODGen 132 terrain LOD, all worldspaces). Per player: meshes and textures only (no plugin), outside the fingerprint and the mod check; never shipped in the friend kit, and enabled only on a PC where its folder has files. Regenerate whenever convenient after worldspace or landscape changes (CHANGE_PROCESS.md); stale LOD is cosmetic."
+    },
+    {
+      "id": "texgen-output",
+      "mo2_name": "TexGen Output",
+      "generated": true,
+      "local": true,
+      "enabled": true,
+      "tool": "python -I tools/lodgen.py stage|run|install texgen (TexGen: LOD textures and tree billboards; run before DynDOLOD). Per player: meshes and textures only (no plugin), outside the fingerprint and the mod check; never shipped in the friend kit, and enabled only on a PC where its folder has files. Regenerate whenever convenient after worldspace or landscape changes (CHANGE_PROCESS.md); stale LOD is cosmetic."
+    },
+    {
+      "id": "dyndolod-output",
+      "mo2_name": "DynDOLOD Output",
+      "generated": true,
+      "local": true,
+      "enabled": true,
+      "tool": "python -I tools/lodgen.py stage|run|install dyndolod (DynDOLOD static object and tree LOD; DynDOLOD.esp is left out). Per player: meshes and textures only (no plugin), outside the fingerprint and the mod check; never shipped in the friend kit, and enabled only on a PC where its folder has files. Regenerate whenever convenient after worldspace or landscape changes (CHANGE_PROCESS.md); stale LOD is cosmetic."
     },
     {
       "id": "local-settings",

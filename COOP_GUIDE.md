@@ -57,7 +57,7 @@ Skyrim Together has **no player markers on the world map or compass**. Use these
 - **F4**: your partner glows through walls.
 - **Custom map markers are shared with the party**: drop one where you are and your partner sees it (use the outdoor map).
 - **F2 > Player Manager > Teleport to player.**
-- Compass Navigation Overhaul (optional, off) can show the waypoint on the compass.
+- **Compass Navigation Overhaul** shows that shared waypoint on the compass, with its name and distance.
 
 ## What each wish became
 
@@ -65,18 +65,18 @@ Skyrim Together has **no player markers on the world map or compass**. Use these
 |---|---|
 | Co-op through the repo | Skyrim Together Reborn 1.8.4, own server, mod-check enforced |
 | LLM voice NPCs | Mantella with a local model (Ollama, qwen3.5 9B) on the host's 4090. The leader starts conversations. The friend hears the same voiced lines and sees the subtitles, through `tools\mantella_mirror.py` (one extra window per player each session). See [MANTELLA.md](MANTELLA.md). |
-| Lots of magic | Apocalypse, Odin, Elemental Destruction Redux (+ optional Triumvirate, Thunderchild, Summermyst, Wintersun, Andromeda) |
+| Lots of magic | Apocalypse, Odin, Elemental Destruction Redux, and Mickey's Healing Spells to heal each other (bought from Winterhold mages). Installed but **off**: Triumvirate, Thunderchild, Wintersun, Andromeda; ask if you want one. |
 | Inventory lag fix | Inventory Lag Fix + Engine Fixes, Display Tweaks, Papyrus Tweaks, Animation Queue Fix |
 | Trainable pets | Fury (installed **off**; leader-owned only, test first) |
 | Graphics / realistic lighting | Community Shaders 2.0.3, True Light, Light Placer, Azurite Weathers, Skyrim 202X, SMIM, Majestic Mountains, Cathedral Landscapes, Water for ENB |
 | Ordinator | Ordinator 9.35 + patches + the STR "No Time Slow" patch |
 | Immersive Citizens | Installed, stay near the leader (NPC AI runs on the leader's PC) |
-| Movement | True Directional Movement (has an official STR sync config), TK Dodge |
+| Movement | True Directional Movement (has an official STR sync config), TK Dodge, Leviathan sprint animation |
 | Pretty combat | BFCO + SCAR + Elden Rim movesets + Precision + Simple Timed Block |
 | See each other on map | Not possible in STR. Workarounds above. |
 | BethINI | Settings written for your 4K/4090; BethINI Pie can fine-tune per player |
 | Engine fixes | Bug Fixes SSE, Engine Fixes 7, Scrambled Bugs, po3 Tweaks, USSEP 4.3.9c |
-| More items / loot | WACCF, Heavy Armory, Immersive Armors, Armor Variants Expansion, Zim's Artifacts, Open World Loot. The **Loot Patches** mod merges every mod's leveled lists, so the new items actually drop, and routes them through OWL's loot tables (`tools\loot_patches.py`) |
+| More items / loot | WACCF, Heavy Armory, Immersive Armors, Armor Variants Expansion, Zim's Artifacts, Open World Loot, Rich Skyrim Merchants (2x merchant gold). The **Loot Patches** mod merges every mod's leveled lists, so the new items actually drop, and routes them through OWL's loot tables (`tools\loot_patches.py`) |
 | Tandem riding | Not possible in STR (breaks the second rider). Each rides their own horse. |
 | Dragon flying | Vanilla Bend Will dragon riding. Intuitive Dragon Ride Control is installed **off**: test with the leader riding first |
 | Forgotten City | Solo only (its time loop can't sync). Host: in Mod Organizer pick the **Solo** profile and run **SKSE (solo test)**, not Skyrim Together. Solo saves stay in that profile and can't go back into co-op. |

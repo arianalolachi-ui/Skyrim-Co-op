@@ -418,7 +418,7 @@
    "md5": "d7031e4b445ae71a445f03267bff3c37",
    "mod": "morehud",
    "mo2_name": "moreHUD SE",
-   "enabled": false,
+   "enabled": true,
    "nexus": {
     "mod": 12688,
     "file": 845200,
@@ -892,7 +892,7 @@
    "md5": "db24c1fbfb536e0a77f32b4966a7b2dc",
    "mod": "infinity-ui",
    "mo2_name": "Infinity UI",
-   "enabled": false,
+   "enabled": true,
    "nexus": {
     "mod": 74483,
     "file": 556134,
@@ -905,7 +905,7 @@
    "md5": "5af85686874d3283c34001a913d9d7ee",
    "mod": "compass-navigation-overhaul",
    "mo2_name": "Compass Navigation Overhaul",
-   "enabled": false,
+   "enabled": true,
    "nexus": {
     "mod": 74484,
     "file": 481665,
@@ -1183,19 +1183,6 @@
     "mod": 30174,
     "file": 600100,
     "url": "https://www.nexusmods.com/skyrimspecialedition/mods/30174?tab=files&file_id=600100"
-   }
-  },
-  {
-   "archive": "PAN_NPCs-19012-1-4-1632324450.rar",
-   "size": 189443994,
-   "md5": "b2d8b3002b65b8c8033617ede48b2143",
-   "mod": "pandorables-npcs",
-   "mo2_name": "Pandorable's NPCs",
-   "enabled": false,
-   "nexus": {
-    "mod": 19012,
-    "file": 229960,
-    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19012?tab=files&file_id=229960"
    }
   },
   {
@@ -1542,7 +1529,7 @@
    "md5": "f998a7653396fa8543cfcefff2273a73",
    "mod": "oar-locomotion-packs",
    "mo2_name": "Leviathan Animations II - Sprint",
-   "enabled": false,
+   "enabled": true,
    "nexus": {
     "mod": 82603,
     "file": 350466,
@@ -1745,19 +1732,6 @@
    }
   },
   {
-   "archive": "Summermyst 4.2.0 6285 4.2.0 2026-08-27T17-52Z bqv3tSsQQ.zip",
-   "size": 2455984,
-   "md5": "92ad925ab63f0cf12266aca95cfc1287",
-   "mod": "summermyst",
-   "mo2_name": "Summermyst - Enchantments of Skyrim",
-   "enabled": false,
-   "nexus": {
-    "mod": 6285,
-    "file": 796022,
-    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6285?tab=files&file_id=796022"
-   }
-  },
-  {
    "archive": "Wintersun 3.3.0 22506 3.3.0 2026-09-22T18-56Z pQ0AZ397J.zip",
    "size": 53816722,
    "md5": "fe36449e232e11477eb35eef301f5bed",
@@ -1789,7 +1763,7 @@
    "md5": "33074c693617d2b53ad54f8e949cddcc",
    "mod": "mickeys-healing",
    "mo2_name": "Mickeys Healing Spells for Skyrim Together",
-   "enabled": false,
+   "enabled": true,
    "nexus": {
     "mod": 164329,
     "file": 686863,
@@ -2031,25 +2005,12 @@
    }
   },
   {
-   "archive": "Lock Related Loot-11342-1-2.rar",
-   "size": 5979,
-   "md5": "920d2efb8f51a854427b8498dfebc94d",
-   "mod": "lock-related-loot",
-   "mo2_name": "Lock Related Loot",
-   "enabled": false,
-   "nexus": {
-    "mod": 11342,
-    "file": 32126,
-    "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11342?tab=files&file_id=32126"
-   }
-  },
-  {
    "archive": "Rich Skyrim Merchants-1772-2-0.rar",
    "size": 108940,
    "md5": "38c615c1a0a8ca2daef8475237083583",
    "mod": "rich-skyrim-merchants",
    "mo2_name": "Rich Skyrim Merchants",
-   "enabled": false,
+   "enabled": true,
    "nexus": {
     "mod": 1772,
     "file": 29328,
@@ -2088,7 +2049,7 @@
    "md5": "61e8d3b1317149127ecfc84688ab441f",
    "mod": "world-encounter-hostility-fix",
    "mo2_name": "World Encounter Hostility Fix - Performance",
-   "enabled": false,
+   "enabled": true,
    "nexus": {
     "mod": 91403,
     "file": 396164,

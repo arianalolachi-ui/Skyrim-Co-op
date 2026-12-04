@@ -109,17 +109,17 @@
       "id": "xlodgen",
       "name": "xLODGen (terrain LOD beta)",
       "url": "https://stepmodifications.org/forum/topic/13451-xlodgen-terrain-lod-beta-for-fnv-fo3-fo4-fo4vr-tes5-sse-tes5vr-enderal/",
-      "version": "latest beta",
-      "purpose": "Terrain LOD (host only).",
-      "where": "mo2_executable"
+      "version": "132 (beta)",
+      "purpose": "Terrain LOD (host only, run by tools/lodgen.py; extracted in tools/xLODGen, not tracked).",
+      "where": "tools/xLODGen"
     },
     {
       "id": "dyndolod",
       "name": "DynDOLOD 3 + TexGen",
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/68518",
       "version": "3.00 Alpha-222.x",
-      "purpose": "Object/tree LOD (host only).",
-      "where": "mo2_executable"
+      "purpose": "TexGen textures and DynDOLOD static object/tree LOD (host only, run by tools/lodgen.py; DynDOLOD.esp is never used).",
+      "where": "tools/DynDOLOD"
     },
     {
       "id": "pgpatcher",
@@ -1260,11 +1260,11 @@
       "name": "moreHUD SE",
       "nexus_mod_id": 12688,
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12688",
-      "file_hint": "Pin 5.2.2.0 (Lexy, 1.6.1170) 'moreHUD Light Master - SE and AE'. Do not take 5.4.x (uploaded today, re-targeted at 1.7.99) without a solo test.",
-      "version": "5.2.2.0",
+      "file_hint": "'moreHUD Light Master - SE and AE' 5.4.9.0 (fixes icons under Better Third Person Selection). Checked on 1.6.1170 on 2026-12-04.",
+      "version": "5.4.9.0",
       "category": "ui",
       "wish": "dependency",
-      "tier": "optional",
+      "tier": "recommended",
       "kind": "mixed",
       "plugins": [
         "AHZmoreHUD.esl"
@@ -1284,12 +1284,12 @@
       "load_after": [],
       "coop": {
         "verdict": "unknown",
-        "notes": "HUD only; no STR report.",
+        "notes": "HUD only; no STR report. Review 2026-12-04: enabled. HUD/crosshair info only, light plugin. 5.4.8-5.4.9 fix its icons under Better Third Person Selection (in this list). DLL passes the 1.6.1170 Address Library check; load confirmed in skse64.log during the host launch test.",
         "source": "none"
       },
       "must_match_between_players": true,
       "size_gb": 0.005,
-      "game_version_support": "5.2.2.0 is used on 1.6.1170 by Lexy.",
+      "game_version_support": "5.4.9.0: Address Library, no struct use; loads on 1.6.1170 (host test 2026-12-04).",
       "names_verified": true,
       "notes": ""
     },
@@ -2486,7 +2486,7 @@
       "version": "2.0.3",
       "category": "ui",
       "wish": "dependency",
-      "tier": "optional",
+      "tier": "recommended",
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
@@ -2503,7 +2503,7 @@
       "load_after": [],
       "coop": {
         "verdict": "unknown",
-        "notes": "UI framework; no STR report.",
+        "notes": "UI framework; no STR report. Review 2026-12-04: enabled as the framework Compass Navigation Overhaul needs. No plugin; HUD injection only.",
         "source": "none"
       },
       "must_match_between_players": true,
@@ -2521,7 +2521,7 @@
       "version": "2.2.0",
       "category": "map",
       "wish": "10. See each other on the map (waypoint on compass)",
-      "tier": "optional",
+      "tier": "recommended",
       "kind": "skse_plugin",
       "plugins": [],
       "skse_dlls": [
@@ -2539,7 +2539,7 @@
       "load_after": [],
       "coop": {
         "verdict": "works_with_caveats",
-        "notes": "Shows the party-synced custom waypoint with name and distance; no STR report.",
+        "notes": "Shows the party-synced custom waypoint with name and distance; no STR report. Review 2026-12-04: enabled. Shows the party-synced STR waypoint (and quest markers) with name and distance on the compass, the closest thing to wish 10. No plugin, so it can be dropped at any time without touching saves. Author lists SkyUI and TrueHUD as fully compatible.",
         "source": "https://www.nexusmods.com/skyrimspecialedition/mods/74484"
       },
       "must_match_between_players": true,
@@ -3162,41 +3162,6 @@
       "must_match_between_players": true,
       "size_gb": 0.4,
       "game_version_support": "Assets.",
-      "names_verified": true,
-      "notes": ""
-    },
-    {
-      "id": "pandorables-npcs",
-      "name": "Pandorable's NPCs (+ EasyNPC Next merge)",
-      "nexus_mod_id": 19012,
-      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19012",
-      "file_hint": "PAN_NPCs 1.4 + DLC/male pages; run EasyNPC Next ONCE on the host and ship its merged output.",
-      "version": "1.4 (+ male/DG/DB pages)",
-      "category": "character",
-      "wish": "20. Character creator mods in general (NPC faces)",
-      "tier": "experimental",
-      "kind": "mixed",
-      "plugins": [
-        "PAN_NPCs.esp"
-      ],
-      "skse_dlls": [],
-      "requires": [
-        "easynpc-next",
-        "face-discoloration-fix"
-      ],
-      "optional_requires": [],
-      "conflicts": [],
-      "patch_for": [],
-      "install_order": 870,
-      "load_after": [],
-      "coop": {
-        "verdict": "risky",
-        "notes": "#111 'Can cause issues': FaceGen loads inconsistently under STR (potato faces, purple hair).",
-        "source": "https://github.com/tiltedphoques/Mod-Compatibility/issues/111"
-      },
-      "must_match_between_players": true,
-      "size_gb": 2.5,
-      "game_version_support": "Plugins/FaceGen.",
       "names_verified": true,
       "notes": ""
     },
@@ -4108,20 +4073,18 @@
     },
     {
       "id": "oar-locomotion-packs",
-      "name": "OAR locomotion/horse clip packs (Leviathan Sprint, Horse Animation Overhaul OAR)",
+      "name": "Leviathan Animations II - Sprint",
       "nexus_mod_id": 82603,
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/82603",
-      "file_hint": "Plain replacer / OAR files only; no variants that need extra behavior frameworks.",
-      "version": "Leviathan II Sprint 2.4; HAO OAR 2.1",
+      "file_hint": "Main file 2.4. A plain clip replacer (mt_sprintforward.hkx); no OAR needed.",
+      "version": "Leviathan II Sprint 2.4",
       "category": "movement",
       "wish": "9. Better movement",
-      "tier": "optional",
+      "tier": "recommended",
       "kind": "assets",
       "plugins": [],
       "skse_dlls": [],
-      "requires": [
-        "oar"
-      ],
+      "requires": [],
       "optional_requires": [],
       "conflicts": [],
       "patch_for": [],
@@ -4129,11 +4092,11 @@
       "load_after": [],
       "coop": {
         "verdict": "works",
-        "notes": "Pure clip replacements on vanilla graphs; identical files on both PCs.",
+        "notes": "Pure clip replacements on vanilla graphs; identical files on both PCs. Review 2026-12-04: enabled. Only Leviathan Animations II - Sprint is in the recipe (HAO OAR was never added). It replaces the vanilla mt_sprintforward.hkx clip in place, so behavior graphs, Pandora output and STR sync variables are unchanged.",
         "source": "https://github.com/DJLegends1011/Elden-Rim-Together"
       },
       "must_match_between_players": true,
-      "size_gb": 0.05,
+      "size_gb": 0.001,
       "game_version_support": "Animations only.",
       "names_verified": true,
       "notes": ""
@@ -4657,38 +4620,6 @@
       "notes": ""
     },
     {
-      "id": "summermyst",
-      "name": "Summermyst - Enchantments of Skyrim",
-      "nexus_mod_id": 6285,
-      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6285",
-      "file_hint": "Main 4.2.0. Do NOT use the WACCF-Summermyst patches 34547/19500 (both predate 4.2.0); resolve in the conflict ESP.",
-      "version": "4.2.0",
-      "category": "magic",
-      "wish": "3. Magic / 14. More items",
-      "tier": "optional",
-      "kind": "plugin",
-      "plugins": [
-        "Summermyst - Enchantments of Skyrim.esp"
-      ],
-      "skse_dlls": [],
-      "requires": [],
-      "optional_requires": [],
-      "conflicts": [],
-      "patch_for": [],
-      "install_order": 1290,
-      "load_after": [],
-      "coop": {
-        "verdict": "unknown",
-        "notes": "Scripted on-hit/cloak enchantments sync only 'by accident'.",
-        "source": "https://www.nexusmods.com/skyrimspecialedition/mods/6285"
-      },
-      "must_match_between_players": true,
-      "size_gb": 0.003,
-      "game_version_support": "Plain ESP.",
-      "names_verified": true,
-      "notes": ""
-    },
-    {
       "id": "wintersun",
       "name": "Wintersun - Faiths of Skyrim",
       "nexus_mod_id": 22506,
@@ -4761,7 +4692,7 @@
       "version": "1.0",
       "category": "magic",
       "wish": "3. Magic that works together",
-      "tier": "optional",
+      "tier": "recommended",
       "kind": "plugin",
       "plugins": [
         "MickeysAllyHealingSpells.esp"
@@ -4775,7 +4706,7 @@
       "load_after": [],
       "coop": {
         "verdict": "works_with_caveats",
-        "notes": "Made for STR; author says vanilla healing does not work on other players except Grand Healing (unverified).",
+        "notes": "Made for STR; author says vanilla healing does not work on other players except Grand Healing (unverified). Review 2026-12-04: enabled. The uploader made it after reporting (Mod-Compatibility #129, Nov 2025) that area healing no longer heals allies under current STR. Adds 5 spells/tomes and only touches the 9 Restoration spell-tome leveled lists, which Leveled List Resolver merges.",
         "source": "https://www.nexusmods.com/skyrimspecialedition/mods/164329"
       },
       "must_match_between_players": true,
@@ -5306,38 +5237,6 @@
       "notes": ""
     },
     {
-      "id": "lock-related-loot",
-      "name": "Lock Related Loot",
-      "nexus_mod_id": 11342,
-      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11342",
-      "file_hint": "Main 1.2; tick its OWL 2.x patch.",
-      "version": "1.2",
-      "category": "loot",
-      "wish": "15. Modded loot tables",
-      "tier": "optional",
-      "kind": "plugin",
-      "plugins": [
-        "LockRelatedLoot.esp"
-      ],
-      "skse_dlls": [],
-      "requires": [],
-      "optional_requires": [],
-      "conflicts": [],
-      "patch_for": [],
-      "install_order": 1480,
-      "load_after": [],
-      "coop": {
-        "verdict": "works_with_caveats",
-        "notes": "Static container lists; chests sync.",
-        "source": "https://wiki.tiltedphoques.com/tilted-online/general-information/features.md"
-      },
-      "must_match_between_players": true,
-      "size_gb": 0.001,
-      "game_version_support": "Plugin.",
-      "names_verified": true,
-      "notes": ""
-    },
-    {
       "id": "rich-skyrim-merchants",
       "name": "Rich Skyrim Merchants",
       "nexus_mod_id": 1772,
@@ -5346,7 +5245,7 @@
       "version": "2.0",
       "category": "loot",
       "wish": "15. Loot economy",
-      "tier": "optional",
+      "tier": "recommended",
       "kind": "plugin",
       "plugins": [
         "RichMerchantsSkyrim_x2.esp"
@@ -5360,7 +5259,7 @@
       "load_after": [],
       "coop": {
         "verdict": "works_with_caveats",
-        "notes": "#224: fine with the same multiplier.",
+        "notes": "#224: fine with the same multiplier. Review 2026-12-04: enabled (2x variant, same on both PCs). Only edits the 13 VendorGold leveled lists; no overlap with Open World Loot. Two players selling to the same merchants is where it helps.",
         "source": "https://github.com/tiltedphoques/Mod-Compatibility/issues/224"
       },
       "must_match_between_players": true,
@@ -5441,7 +5340,7 @@
       "nexus_mod_id": 91403,
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/91403",
       "file_hint": "Performance version.",
-      "version": "latest",
+      "version": "0.4",
       "category": "fixes",
       "wish": "2. LLM NPCs (companion fix)",
       "tier": "experimental",
@@ -5458,7 +5357,7 @@
       "load_after": [],
       "coop": {
         "verdict": "unknown",
-        "notes": "Stops the Mantella spell turning NPCs hostile.",
+        "notes": "Stops the Mantella spell turning NPCs hostile. Review 2026-12-04: enabled with Mantella (same tier). Mantella's own install guide lists it as the fix for NPCs turning hostile when the Mantella spell is cast on them. Loose scripts only (5 vanilla world-encounter scripts, USSEP-based), identical on both PCs.",
         "source": "https://www.nexusmods.com/skyrimspecialedition/mods/98631"
       },
       "must_match_between_players": true,
@@ -5796,11 +5695,11 @@
       "name": "xLODGen terrain LOD output (generated)",
       "nexus_mod_id": null,
       "url": "https://stepmodifications.org/forum/topic/13451-xlodgen-terrain-lod-beta-for-fnv-fo3-fo4-fo4vr-tes5-sse-tes5vr-enderal/",
-      "file_hint": "Host runs xLODGen (terrain only, all worldspaces, Step 3.0 settings, CL LODGEN textures) into 'xLODGen Output'.",
+      "file_hint": "Host runs xLODGen 132 terrain only, all 13 worldspaces, with Cathedral Landscapes' LODGEN textures and SSE Terrain Tamriel active for the run only: python -I tools/lodgen.py stage|run|install xlodgen.",
       "version": "generated",
       "category": "graphics",
       "wish": "6. Graphics improvements",
-      "tier": "optional",
+      "tier": "recommended",
       "kind": "assets",
       "plugins": [],
       "skse_dlls": [],
@@ -5815,25 +5714,25 @@
       "load_after": [],
       "coop": {
         "verdict": "works",
-        "notes": "No plugin; shared for simplicity.",
-        "source": "foundation.json compatibility_rules"
+        "notes": "Meshes and textures only, no plugin: outside the STR mod check and the co-op fingerprint, so each PC may have its own, the host's or none.",
+        "source": "research/LOD_DECISION.md"
       },
       "must_match_between_players": false,
       "size_gb": 2.5,
       "game_version_support": "Generated.",
       "names_verified": true,
-      "notes": "Deferred 2026-12-04, tier recommended -> optional: DynDOLOD.esm/.esp must be identical on both PCs (load order + fingerprint), so its 1-3 GB of meshes/textures would have to reach the friend with every plugin change, and the GitHub kit (one zip of the release branch, fetched on every update check) cannot carry that. Doing it needs signed GitHub release assets in publish-update.ps1/update.ps1 plus a GUI run of xLODGen, TexGen and DynDOLOD (no unattended mode). DynDOLOD 3 Alpha-222.1 is extracted in tools/DynDOLOD."
+      "notes": "Plugin-free LOD since 2026-12-04 (research/LOD_DECISION.md): built per PC with tools/lodgen.py, kept as a local mod (never shipped in the friend kit, enabled only where its folder has files). Regenerate whenever convenient after worldspace or landscape changes; stale LOD is cosmetic."
     },
     {
       "id": "texgen-output",
       "name": "TexGen output (generated)",
       "nexus_mod_id": null,
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/68518",
-      "file_hint": "Host runs TexGen (DynDOLOD 3 package) at the shared texture tier into 'TexGen Output'.",
+      "file_hint": "Host runs TexGen (DynDOLOD 3 package) into 'TexGen Output': python -I tools/lodgen.py stage|run|install texgen.",
       "version": "generated",
       "category": "graphics",
       "wish": "6. Graphics improvements",
-      "tier": "optional",
+      "tier": "recommended",
       "kind": "assets",
       "plugins": [],
       "skse_dlls": [],
@@ -5848,36 +5747,31 @@
       "load_after": [],
       "coop": {
         "verdict": "works",
-        "notes": "Generated textures.",
-        "source": "https://www.nexusmods.com/skyrimspecialedition/mods/68518"
+        "notes": "Meshes and textures only, no plugin: outside the STR mod check and the co-op fingerprint, so each PC may have its own, the host's or none.",
+        "source": "research/LOD_DECISION.md"
       },
       "must_match_between_players": false,
       "size_gb": 0.5,
       "game_version_support": "Generated.",
       "names_verified": true,
-      "notes": "Deferred 2026-12-04, tier recommended -> optional: DynDOLOD.esm/.esp must be identical on both PCs (load order + fingerprint), so its 1-3 GB of meshes/textures would have to reach the friend with every plugin change, and the GitHub kit (one zip of the release branch, fetched on every update check) cannot carry that. Doing it needs signed GitHub release assets in publish-update.ps1/update.ps1 plus a GUI run of xLODGen, TexGen and DynDOLOD (no unattended mode). DynDOLOD 3 Alpha-222.1 is extracted in tools/DynDOLOD."
+      "notes": "Plugin-free LOD since 2026-12-04 (research/LOD_DECISION.md): built per PC with tools/lodgen.py, kept as a local mod (never shipped in the friend kit, enabled only where its folder has files). Regenerate whenever convenient after worldspace or landscape changes; stale LOD is cosmetic."
     },
     {
       "id": "dyndolod-output",
-      "name": "DynDOLOD 3 output (generated: DynDOLOD.esm/.esp, Occlusion.esp)",
+      "name": "DynDOLOD 3 static object and tree LOD (generated, no plugins)",
       "nexus_mod_id": null,
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/68518",
-      "file_hint": "Host only, Medium/'Optimal' tree preset, candles + FXGlow, occlusion on first run. Output to 'DynDOLOD Output', last in the left pane; DynDOLOD.esp/Occlusion.esp at the very end of the load order. Regenerate after any worldspace-touching plugin change.",
-      "version": "generated with DynDOLOD 3.00 Alpha-222.x",
+      "file_hint": "Host runs DynDOLOD in Expert mode, Medium preset, object and tree LOD only (Dynamic LOD, Occlusion, Glow windows off), with DynDOLOD DLL NG hidden and IgnoreLargeReferences=1; only meshes\\ and textures\\ are kept (DynDOLOD.esp is left out): python -I tools/lodgen.py stage|run|install dyndolod.",
+      "version": "generated with DynDOLOD 3.00 Alpha-222.1",
       "category": "graphics",
       "wish": "6. Graphics improvements",
-      "tier": "optional",
-      "kind": "mixed",
-      "plugins": [
-        "DynDOLOD.esm",
-        "DynDOLOD.esp",
-        "Occlusion.esp"
-      ],
+      "tier": "recommended",
+      "kind": "assets",
+      "plugins": [],
       "skse_dlls": [],
       "requires": [
         "dyndolod",
         "dyndolod-resources",
-        "dyndolod-dll-ng",
         "texgen-output"
       ],
       "optional_requires": [
@@ -5888,15 +5782,15 @@
       "install_order": 1640,
       "load_after": [],
       "coop": {
-        "verdict": "works_with_caveats",
-        "notes": "ERT ships DynDOLOD output with STR; plugins must be identical (bEnableModCheck).",
-        "source": "https://github.com/DJLegends1011/Elden-Rim-Together"
+        "verdict": "works",
+        "notes": "Meshes and textures only, no plugin: outside the STR mod check and the co-op fingerprint, so each PC may have its own, the host's or none.",
+        "source": "research/LOD_DECISION.md"
       },
-      "must_match_between_players": true,
+      "must_match_between_players": false,
       "size_gb": 4.0,
-      "game_version_support": "Generated; DLL NG covers 1.6.x.",
+      "game_version_support": "Generated.",
       "names_verified": true,
-      "notes": "Deferred 2026-12-04, tier recommended -> optional: DynDOLOD.esm/.esp must be identical on both PCs (load order + fingerprint), so its 1-3 GB of meshes/textures would have to reach the friend with every plugin change, and the GitHub kit (one zip of the release branch, fetched on every update check) cannot carry that. Doing it needs signed GitHub release assets in publish-update.ps1/update.ps1 plus a GUI run of xLODGen, TexGen and DynDOLOD (no unattended mode). DynDOLOD 3 Alpha-222.1 is extracted in tools/DynDOLOD."
+      "notes": "Plugin-free LOD since 2026-12-04 (research/LOD_DECISION.md): built per PC with tools/lodgen.py, kept as a local mod (never shipped in the friend kit, enabled only where its folder has files). Regenerate whenever convenient after worldspace or landscape changes; stale LOD is cosmetic."
     },
     {
       "id": "loot-patches",
@@ -6314,6 +6208,21 @@
       "name": "Synthesis GUI run of the OWL patcher",
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/188723",
       "reason": "GUI-only. The same patcher source is built and run headlessly by tools/loot_patches.py (part of loot-patches)."
+    },
+    {
+      "name": "Pandorable's NPCs (+ EasyNPC Next merge)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19012",
+      "reason": "Removed 2026-12-04: STR Mod-Compatibility #111 ('Can cause issues', FaceGen loads inconsistently: potato faces, purple hair), and it needs a whole EasyNPC merge pipeline plus 2.5 GB per PC."
+    },
+    {
+      "name": "Summermyst - Enchantments of Skyrim",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/6285",
+      "reason": "Removed 2026-12-04: no current WACCF patch (the old ones are excluded as stale), and its scripted on-hit/cloak enchantments only sync 'by accident' under STR."
+    },
+    {
+      "name": "Lock Related Loot",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11342",
+      "reason": "Removed 2026-12-04: its 65 container overrides overlap 30 containers Open World Loot (the one loot overhaul) already edits, and it adds a script for extra loot on each client."
     }
   ],
   "rules": [
@@ -6343,7 +6252,7 @@
     },
     {
       "id": "R7",
-      "text": "Generated outputs (Pandora Output, BodySlide Output, Loot Patches, xLODGen/TexGen/DynDOLOD Output, grass cache, conflict ESP, STR behavior configs) are built ONCE on the host and shipped. After any plugin change regenerate in this order: Loot Patches (tools/loot_patches.py) -> (PGPatcher) -> xLODGen -> TexGen -> DynDOLOD -> Pandora/BodySlide if their inputs changed; recompile Wabbajack; copy the new loadorder.txt to the server."
+      "text": "Generated outputs (Pandora Output, BodySlide Output, Loot Patches, grass cache, conflict ESP, STR behavior configs) are built ONCE on the host and shipped. After any plugin change regenerate in this order: Loot Patches (tools/loot_patches.py) -> (PGPatcher) -> Pandora/BodySlide if their inputs changed; recompile Wabbajack; copy the new loadorder.txt to the server. Distant LOD (xLODGen/TexGen/DynDOLOD Output) is plugin-free and per player: never shipped, regenerated with tools/lodgen.py whenever convenient (CHANGE_PROCESS.md)."
     },
     {
       "id": "R8",
@@ -6355,7 +6264,7 @@
     },
     {
       "id": "R10",
-      "text": "Version pins on 1.6.1170 (the newest file is the wrong one): SKSE 2.2.8, PapyrusUtil 4.6, JContainers 4.3.3, MCM Helper 1.6.2, Papyrus Tweaks 4.1.1, BTPS 0.8.9, Fuz Ro D'oh 2.5, LeveledList Crash Fix 2.0.0, Bug Fixes SSE/Scrambled Bugs/Actor Limit Fix '1.6.629+' files, Engine Fixes 7.0.20, Skyrim Souls RE 3.2.0 1.6.1170 file, OAR 3.2.0, TDM 2.2.7, TrueHUD 1.1.9, Precision 2.0.4, PAI 1.0.2, AQF 1.0.1, moreHUD 5.2.2.0, SkyPatcher 7.1.3 AE, Ultimate Dragons 1.6.1170 file, CPR AE 1.6.1170 file."
+      "text": "Version pins on 1.6.1170 (the newest file is the wrong one): SKSE 2.2.8, PapyrusUtil 4.6, JContainers 4.3.3, MCM Helper 1.6.2, Papyrus Tweaks 4.1.1, BTPS 0.8.9, Fuz Ro D'oh 2.5, LeveledList Crash Fix 2.0.0, Bug Fixes SSE/Scrambled Bugs/Actor Limit Fix '1.6.629+' files, Engine Fixes 7.0.20, Skyrim Souls RE 3.2.0 1.6.1170 file, OAR 3.2.0, TDM 2.2.7, TrueHUD 1.1.9, Precision 2.0.4, PAI 1.0.2, AQF 1.0.1, moreHUD 5.4.9.0 (not older: BTPS icon fixes), SkyPatcher 7.1.3 AE, Ultimate Dragons 1.6.1170 file, CPR AE 1.6.1170 file."
     },
     {
       "id": "R11",
@@ -6375,7 +6284,7 @@
     },
     {
       "id": "R15",
-      "text": "Load-order tail: ...content and patches -> Immersive Citizens -> Alternate Perspective -> STR plugins (SkyrimTogether.esp, SkyrimTogetherQuestPatches.esp, after No Time Slow Ordinator) -> Co-op Conflict Resolution.esp -> Bashed Patch, 0.esp -> Synthesis outputs -> DynDOLOD.esp, Occlusion.esp."
+      "text": "Load-order tail: ...content and patches -> Immersive Citizens -> Alternate Perspective -> STR plugins (SkyrimTogether.esp, SkyrimTogetherQuestPatches.esp, after No Time Slow Ordinator) -> Co-op Conflict Resolution.esp -> Bashed Patch, 0.esp -> Synthesis outputs (no DynDOLOD.esp/Occlusion.esp: LOD is plugin-free, research/LOD_DECISION.md)."
     },
     {
       "id": "R16",
@@ -6447,6 +6356,6 @@
     "18. Co-op Conflict Resolution.esp",
     "19. LeveledListResolver.esp (Loot Patches)",
     "20. OpenWorldLootPatch.esp (Loot Patches): both after everything LOOT sorts",
-    "21. DynDOLOD.esm (placed by LOOT earlier), DynDOLOD.esp and Occlusion.esp at the very end"
+    "21. (no DynDOLOD plugins: distant LOD is plugin-free, see research/LOD_DECISION.md)"
   ]
 }

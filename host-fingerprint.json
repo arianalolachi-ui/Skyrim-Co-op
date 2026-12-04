@@ -1,5 +1,5 @@
 {
-  "coop_fingerprint": "856474446e11",
+  "coop_fingerprint": "aae471bc6f38",
   "target": "1.6.1170.0",
   "parts": {
     "game_exe": "1c9636207b4613254b03d76c410540e10b539dc9",
@@ -73,6 +73,10 @@
         "57c8fb8e246893ac163882e4777a2d578929ad1b"
       ],
       [
+        "AHZmoreHUD.esl",
+        "6e8bad2a6f51bdb9381dbf0fb3b382761d3349c6"
+      ],
+      [
         "SCSI-ACTbfco-Main.esp",
         "7897a01224b485375c4f9a27b1ebea90f25e773b"
       ],
@@ -107,6 +111,10 @@
       [
         "weapons armor clothing & clutter fixes.esp",
         "0ffa45a9b02a3c038d423b7c113cbc423a380162"
+      ],
+      [
+        "RichMerchantsSkyrim_x2.esp",
+        "2be9daabc3ce1823fe3550d993db422571fa59fa"
       ],
       [
         "Open World Loot.esp",
@@ -249,6 +257,10 @@
         "59e7faddf9c37a9d1778cc119dee2a43a408696e"
       ],
       [
+        "MickeysAllyHealingSpells.esp",
+        "88fdf32d79c4f6affa6a7db71330880a794e973b"
+      ],
+      [
         "Rare Curios + WACCF Patch.esp",
         "2a85117a0aaf9cf3d80b46d1a23a83b9eeecb9cc"
       ],
@@ -326,20 +338,20 @@
       ]
     ],
     "skse_dlls": {
-      "count": 169,
-      "sha1": "88527fc1d1126534223ca3cfdb6366596e8d305c"
+      "count": 172,
+      "sha1": "1431438338f6da9cd2f6c7c3d67c16f4b9c05983"
     },
     "scripts": {
-      "count": 321,
-      "sha1": "c45488aa6a6b9f2a7e5bacf2b8e7264dcc625e5e"
+      "count": 326,
+      "sha1": "8eac62eaf3682319172d8e5f6e85bbc2923ed4fd"
     },
     "behaviors": {
       "count": 21,
       "sha1": "813aa048a0507bb1f1e6c34c459477bbebae1cda"
     },
     "skse_configs": {
-      "count": 218,
-      "sha1": "aa2ed8dff7472728b13ff9b3bdc14e311fc30a6e"
+      "count": 220,
+      "sha1": "e01d8905ed84819ae0552e52f9ee7489e0af654a"
     },
     "spid_kid_bos": {
       "count": 5,

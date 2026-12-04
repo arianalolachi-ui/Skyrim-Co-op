@@ -76,7 +76,7 @@ The research and the two audits disagreed on one point. The current Unofficial P
 
 ### Keeping the two PCs identical
 - Player 1 builds and tests everything, then compiles a **private Wabbajack list**. The friend installs it with "Install from disk", and Wabbajack downloads each mod from Nexus with the friend's own account.
-- **Generated outputs are built once on player 1's PC and shipped**, never rebuilt by the friend: Pandora Output, BodySlide Output, the Bashed Patch, Synthesis Output, xLODGen/TexGen/DynDOLOD Output, the conflict-resolution ESP and the STR behavior configs. After any plugin change, rebuild in this order: Bashed Patch → Synthesis → xLODGen → TexGen → DynDOLOD → Pandora and BodySlide (if their inputs changed) → recompile Wabbajack → copy the new `loadorder.txt` to the server.
+- **Generated outputs are built once on player 1's PC and shipped**, never rebuilt by the friend: Pandora Output, BodySlide Output, the Bashed Patch, Synthesis Output, the conflict-resolution ESP and the STR behavior configs. After any plugin change, rebuild in this order: Bashed Patch → Synthesis → Pandora and BodySlide (if their inputs changed) → recompile Wabbajack → copy the new `loadorder.txt` to the server. Distant LOD is the exception: xLODGen/TexGen/DynDOLOD Output are plugin-free and per player, never shipped, and regenerated on the host whenever convenient (`tools/lodgen.py`, [LOD_DECISION.md](LOD_DECISION.md)).
 - *Update 2026-11-26:* the Bashed Patch and the Synthesis run were replaced by the generated **Loot Patches** mod (`tools/loot_patches.py`: Leveled List Resolver, then the OWL patcher, both headless and byte-reproducible). The friend kit replaced Wabbajack. See CHANGE_PROCESS.md.
 - Before each session, both run `python -I tools/skymod.py fingerprint`. The 12-character codes must match. `bEnableModCheck` only compares plugin names and order, not file contents, so the fingerprint is the real check.
 - Per-player differences (texture resolution, Community Shaders settings, BethINI preset, framerate cap) go in per-player MO2 mods or profile INIs, outside the shared files.
@@ -99,7 +99,7 @@ The research and the two audits disagreed on one point. The current Unofficial P
 | Engine Fixes | 7.0.20 + Preloader v7 | 7.0.21 beta |
 | Skyrim Souls RE / Ultimate Dragons / CPR AE | the dedicated 1.6.1170 file | the 1.7.104 file |
 | OAR / TDM / TrueHUD / Precision / Paired Anim. Impr. / Anim. Queue Fix | 3.2.0 / 2.2.7 / 1.1.9 / 2.0.4 / 1.0.2 / 1.0.1 | the Aug–Sep 2026 "1.7.99+" rebuilds, until `skse64.log` shows they load on 1.6.1170 |
-| moreHUD | 5.2.2.0 | 5.4.x (uploaded today) |
+| moreHUD | 5.4.9.0 (checked on 1.6.1170 on 2026-12-04; fixes BTPS icons) | 5.2.2.0 and older |
 | SkyPatcher | 7.1.3 AE | 8.x until checked |
 
 ---
@@ -114,7 +114,7 @@ STR 1.8.4 official, sse1.6.1170 build, with STRPM 0.10.1 (the messaging layer fo
 **Limitation:** STR only sends a sound *filename* and subtitle text, so the friend never hears the generated voice. They hear it over Discord, or a Discord stream of the game audio. Mantella's page also reports crashes with Fuz Ro D'oh, which Alternate Perspective requires, so test Mantella in the Solo profile first. *Alternatives:* SkyrimNet 1.3.1 and CHIM 3.5.1 are richer, but they drive nearby NPCs on each client independently, so they are **Solo profile only**. Never install two LLM frameworks in one profile. Cost: Mantella's default model is free but rate-limited; paid models cost roughly cents per hour.
 
 ### 3. Magic packs, lots of options ✅ delivered with caveats
-**Apocalypse 10.3.0** (175 spells, core), **Odin 3.2.0** (125 spells plus vanilla-spell fixes) and **Elemental Destruction Magic Redux 1.2.0** (earth, water and wind schools), each with its Ordinator patch. Optional: Triumvirate, Thunderchild, Summermyst, Wintersun, Andromeda, and **Mickeys Healling Spells** for healing each other. Experimental: Phenderix Magic Evolved. These packs mostly use vanilla spell types (projectiles, runes, cloaks, summons), which STR syncs.
+**Apocalypse 10.3.0** (175 spells, core), **Odin 3.2.0** (125 spells plus vanilla-spell fixes) and **Elemental Destruction Magic Redux 1.2.0** (earth, water and wind schools), each with its Ordinator patch. **Mickeys Healling Spells** (enabled on 2026-12-04) lets you heal each other. Optional and still off: Triumvirate, Thunderchild, Wintersun, Andromeda. Experimental: Phenderix Magic Evolved. Summermyst was removed (section 9). These packs mostly use vanilla spell types (projectiles, runes, cloaks, summons), which STR syncs.
 **House rules:** never cast Apocalypse's *Prepare for Adventure* (its items leak into the partner's inventory) or *Ocato's Recital* (its buffs are shared with the whole cell). Treat Rift Bolt, Entomb and Grace of Water as untested. No Triumvirate shapeshifts. Both PCs must have every magic and shout mod, because STR 1.8.4 fixed a crash caused by shout mods only one player had.
 *Rejected:* Mysticism (excludes Odin), Magic Together – Revisited (overwrites Odin's healing edits), Natura (duplicates EDM), and Arcanum, Forgotten Magic Redone and Sacrosanct (heavy per-client scripts; Solo only).
 
@@ -137,17 +137,17 @@ STR 1.8.4 official, sse1.6.1170 build, with STRPM 0.10.1 (the messaging layer fo
 **Immersive Citizens 0.4.0.2** (the "AE" file, which needs the Fishing CC item). There is no STR report either way. It is plugin data (AI packages), so it works if both PCs match. Its AI runs on the client that owns the NPC, which is the leader as long as you stay together. Test a cell hand-off in Whiterun before committing. Don't add town overhauls without an Immersive Citizens patch (Open Cities is flagged by STR).
 
 ### 9. Better movement overhauls ✅ delivered with caveats
-**True Directional Movement 2.2.7** (360° movement, target lock, headtracking; STR ships official sync configs for it) + TrueHUD + **TK Dodge RE/NG** (STR has a config for it) + OAR locomotion and horse clip packs. All behaviors come from **Pandora** (the one engine), generated once and shared. SmoothCam is experimental, because STR's FAQ says it "may fail to load saves", although Elden Rim Together ships it.
+**True Directional Movement 2.2.7** (360° movement, target lock, headtracking; STR ships official sync configs for it) + TrueHUD + **TK Dodge RE/NG** (STR has a config for it) + the Leviathan Animations II sprint clip (enabled on 2026-12-04). All behaviors come from **Pandora** (the one engine), generated once and shared. SmoothCam is experimental, because STR's FAQ says it "may fail to load saves", although Elden Rim Together ships it.
 
 ### 10. See each other on the map ❌ not possible as player markers
-Official STR 1.8.4 has no player markers on the map or compass, and no third-party mod adds them for the official build. **What works:** STR's party-synced blue custom waypoints (drop one on yourself; use the exterior world map until STR's waypoint crash fix ships), **F4** (a green glow on players visible through walls), Player Manager "teleport to player", and the party tab showing where members are. Add-ons: **A Quality World Map** (clearer map; resave its plugin to form 44 once) and optionally **Compass Navigation Overhaul** (shows the waypoint's name and distance on the compass). *Rejected:* Custom Markers Mini Map (it disables the vanilla waypoint STR syncs) and GPS Tracker (marked incompatible by STR).
+Official STR 1.8.4 has no player markers on the map or compass, and no third-party mod adds them for the official build. **What works:** STR's party-synced blue custom waypoints (drop one on yourself; use the exterior world map until STR's waypoint crash fix ships), **F4** (a green glow on players visible through walls), Player Manager "teleport to player", and the party tab showing where members are. Add-ons: **A Quality World Map** (clearer map; resave its plugin to form 44 once) and **Compass Navigation Overhaul** with Infinity UI (shows the waypoint's name and distance on the compass; enabled on 2026-12-04). *Rejected:* Custom Markers Mini Map (it disables the vanilla waypoint STR syncs) and GPS Tracker (marked incompatible by STR).
 
 ### 11. Realistic lighting ✅ delivered with caveats
 **True Light 3.6.5** (real lights on every candle and brazier, inverse-square falloff) + Light Placer 5.1.0 + **Luma Utility** + **ATLM** (neutral interior ambience, HDR) + CS Light + **Window Shadows Ultimate** (with XEMI Utility and BOS) + Azurite weathers. Optional: Embers XD, ISL Helper, Shadow Scene Node Crash Fix. Light levels affect NPC stealth detection, so keep lighting identical on both PCs.
 *Caveat:* Luma Utility and XEMI Utility do not state 1.6.1170 support. **Load-test them first.** If Luma fails, fall back to CS Light + Light Placer alone. *Rejected:* Lux (incompatible with this stack), Effects 11.
 
 ### 12. BethINI ✅ delivered
-**BethINI Pie 4.17** as an MO2 executable on each PC: Reset → preset (4090: High or Ultra; friend: Medium or High) → Recommended Tweaks → Borderless Windowed → Tree LOD Distance 0 (DynDOLOD). **These must match:** `uGridsToLoad=5` and `iMinGrassSize=60`. Display Tweaks owns the framerate cap and Havok; don't set Havok FPS in BethINI.
+**BethINI Pie 4.17** as an MO2 executable on each PC: Reset → preset (4090: High or Ultra; friend: Medium or High) → Recommended Tweaks → Borderless Windowed. Keep Tree LOD Distance above 0: our DynDOLOD tree LOD is the billboard kind the game draws within that distance (0 is only for DynDOLOD's Ultra trees). **These must match:** `uGridsToLoad=5` and `iMinGrassSize=60`. Display Tweaks owns the framerate cap and Havok; don't set Havok FPS in BethINI.
 
 ### 13. Engine bug fixes (Bug Fixes SSE) ✅ delivered
 **Bug Fixes SSE v10** (1.6.629+ file), **SSE Engine Fixes 7.0.20** (endorsed by the STR FAQ), **powerofthree's Tweaks**, Scrambled Bugs, USSEP 4.3.9c, Crash Logger SSE (the only crash logger). Only the two free-camera fixes overlap between Display Tweaks and Engine Fixes; turn them off in Display Tweaks. Engine Fixes TOML settings, with EF7 key names: `RegularQuicksaves = true`, `SaveGameMaxSize = true`.
@@ -156,7 +156,7 @@ Official STR 1.8.4 has no player markers on the map or compass, and no third-par
 **WACCF 2.11.4** (with the Rare Curios patch), **Heavy Armory 6.4.2** (about 150 weapons; choose Lite or Full mode identically at character creation), **Immersive Armors through IARR** (the version without the MCM and scripted distribution, which makes it co-op safe), **Armor Variants Expansion** (STR-tested), **Zim's Immersive Artifacts**. Optional: Immersive Weapons, Skyrim Weapons Expansion (both STR-tested).
 
 ### 15. Modded loot tables ✅ delivered
-**Open World Loot 2.8** (ships in Elden Rim Together) + OWL 2.x Patches + the OWL AVE patch + a **Wrye Bash Bashed Patch** (leveled lists only; never import True Light's light or cell records; no Timescale tweak) + the **OWL Synthesis Patcher** output. All generated once on the host. Optional: Lock Related Loot, Rich Skyrim Merchants. *Rejected:* Morrowloot Ultimate, RoleRim (random breakage rolls differently on each client), Synthesis RPG Loot. Avoid loot added at runtime or at random (SPID chance rules): STR #195 shows it desyncs.
+**Open World Loot 2.8** (ships in Elden Rim Together) + OWL 2.x Patches + the OWL AVE patch + a **Wrye Bash Bashed Patch** (leveled lists only; never import True Light's light or cell records; no Timescale tweak) + the **OWL Synthesis Patcher** output. All generated once on the host. **Rich Skyrim Merchants** (2x) was enabled on 2026-12-04. Lock Related Loot was removed because it overlaps Open World Loot (section 9). *Rejected:* Morrowloot Ultimate, RoleRim (random breakage rolls differently on each client), Synthesis RPG Loot. Avoid loot added at runtime or at random (SPID chance rules): STR #195 shows it desyncs.
 
 ### 16. Tandem riding ❌ not possible
 STR breaks the second rider's camera and animation. Issue #545 was closed "not planned", and a pull request to block double mounting was closed unmerged. Ride Sharing / RSE only seat NPCs. *Closest:* each of you rides your own horse, with TDM's 360° mounted movement (synced by STR) and the Saving on Steed load fix.
@@ -173,7 +173,7 @@ The author designed it for solo play. Its time-loop reset rolls NPCs and quests 
 
 ### 20. RaceMenu and character creation ✅ delivered with caveats
 **RaceMenu 0.4.20.0** (built for 1.6.1170), **XPMSSE** (Character Creation = None, so no ESP), **CBBE** and **HIMBO** (no nudity by default), BodySlide output built once with zeroed sliders and morphs on, **MorphSync Together 0.4.2** via STRPM (your partner sees your RaceMenu *body* sliders), Expressive Facegen Morphs, KS Hairdos (non-physics), Eyes of Beauty, Hvergelmir's Brows, Fair Skin / SkySight skins (resolution per player), Face Discoloration Fix, and **Alternate Perspective** as the start, with Fuz Ro D'oh 2.5 and JContainers.
-*Caveats:* face sculpt, overlays and tattoos, custom RGB hair colour and height do **not** reach the partner. Use vanilla face sliders and preset hair colours, and edit appearance while disconnected. Experimental: OBody NG, 3BA + CBPC, Pandorable's NPCs + EasyNPC (STR has FaceGen issues). *Rejected:* RaceMenu Together (claims full sculpt sync but is 9 days old; it may replace MorphSync later, never alongside it), High Poly Head (hosted off Nexus), physics hair (crashes with several players nearby).
+*Caveats:* face sculpt, overlays and tattoos, custom RGB hair colour and height do **not** reach the partner. Use vanilla face sliders and preset hair colours, and edit appearance while disconnected. Experimental: OBody NG, 3BA + CBPC. Pandorable's NPCs was removed on 2026-12-04 (STR has FaceGen issues). *Rejected:* RaceMenu Together (claims full sculpt sync but is 9 days old; it may replace MorphSync later, never alongside it), High Poly Head (hosted off Nexus), physics hair (crashes with several players nearby).
 
 ---
 
@@ -187,7 +187,7 @@ The author designed it for solo play. Its time-loop reset rolls NPCs and quests 
 7. Follow the version pins in section 3. New or unverified DLLs are load-tested in the Solo profile and checked in `skse64.log` first.
 8. Exactly one of each: crash logger, ConsoleUtil, weather mod, lighting stack, loot overhaul, perk overhaul, vanilla-spell overhaul, attack framework, dodge system, alternate start, appearance-sync add-on, LLM framework per profile, pet mod.
 9. The Bashed Patch must never import True Light/ATLM/WSU light or cell records, and gets no Timescale tweak.
-10. Load-order tail: … → Immersive Citizens → Alternate Perspective → STR plugins → Co-op Conflict Resolution → Bashed Patch → Synthesis → DynDOLOD.esp/Occlusion.esp. Perk mods load above Ordinator.
+10. Load-order tail: … → Immersive Citizens → Alternate Perspective → STR plugins → Co-op Conflict Resolution → Bashed Patch → Synthesis. No DynDOLOD.esp/Occlusion.esp: distant LOD is plugin-free. Perk mods load above Ordinator.
 11. Magic house rules (section 4, wishes 3 and 7). SPID, KID and BOS get no chance-based configs.
 12. INIs may differ, except `uGridsToLoad=5`, `iMinGrassSize=60` and the Display Tweaks borderless and Havok settings.
 13. Create and edit characters offline. Finish the start before connecting. Wait about 2 minutes on a new game for the spell-tome scripts. Disconnect before loading a save.
@@ -220,7 +220,54 @@ The main groups:
 11. **Plugin file names** marked `names_verified: false` in the manifest (shown as `<confirm: …>`) need replacing with the real names after the first install. Nexus IDs are all confirmed by the researchers or audits. Entries for generated or local outputs have `null` IDs.
 12. Whether Wabbajack can rebuild the hybrid Stock Game on the friend's PC. The safe assumption is that the friend runs `setup-stock-game.ps1` manually first.
 
-## 9. Sources (main)
+## 9. Review of the switched-off mods (2026-12-04)
+
+Every `enabled: false` entry in `modlist/install.json` was reviewed, except the retired EDM Ordinator patch and the Solo-only Forgotten City entries. Each one was checked against its manifest verdict, the STR Mod-Compatibility tracker, Nexus, and the records it would override in the enabled plugins.
+
+The bar for turning a mod on: low risk for co-op and real value. Anything that changes behaviors, NPC combat AI, pets or dragon riding waits for a two-player session, because BFCO remote sync (open question 6) is still unconfirmed. Gameplay-design mods (new perks, stones, faiths, shouts) are the players' choice, so they stay off until both players ask for them. Each kept-off entry now carries its reason in an `off_reason` field in `install.json`. Removed entries moved to `manifest.excluded`.
+
+| Mod | Decision | Why |
+|---|---|---|
+| moreHUD SE (5.4.9.0) | **Enabled** | HUD info only, light plugin. 5.4.8 and 5.4.9 fix its icons under Better Third Person Selection, which this list uses. Replaces the old 5.2.2.0 pin. |
+| Infinity UI | **Enabled** | The framework Compass Navigation Overhaul needs. No plugin. |
+| Compass Navigation Overhaul | **Enabled** | Puts the party-synced STR waypoint on the compass with name and distance, the closest thing to wish 10. No plugin, so it can be dropped at any time. |
+| Mickeys Healing Spells for Skyrim Together | **Enabled** | Made for STR to heal each other. Tracker #129 confirms area healing no longer reaches allies under current STR. Only touches 9 Restoration tome lists, which the resolver merges. |
+| Rich Skyrim Merchants (2x) | **Enabled** | Two players selling to the same merchants. Only the 13 VendorGold lists change, with no Open World Loot overlap. Tracker #224: fine with the same multiplier. |
+| World Encounter Hostility Fix (Performance) | **Enabled** | Mantella's install guide lists it as the fix for NPCs turning hostile at the Mantella spell. Five USSEP-based scripts, no plugin. |
+| Leviathan Animations II - Sprint | **Enabled** | Replaces the vanilla sprint clip in place. Behavior graphs, Pandora output and STR sync variables are unchanged. |
+| Lock Related Loot | **Removed** | 30 of its 65 container edits overlap Open World Loot, the one loot overhaul. It also adds a per-client loot script. |
+| Summermyst | **Removed** | Has no current WACCF patch (the old ones are excluded as stale). Its scripted enchantments only sync "by accident". |
+| Pandorable's NPCs | **Removed** | Tracker #111 reports FaceGen loading inconsistently under STR. It would also need an EasyNPC merge pipeline and 2.5 GB per PC. |
+| Native EditorID Fix | Kept off | Nothing enabled needs it. |
+| Inventory Refresh Fix | Kept off | Inventory Lag Fix already covers the wish; the author calls this a work in progress. |
+| Inventory Interface Information Injector | Kept off | Has no icon rules for the modded packs here, and it adds a plugin. |
+| Skyrim Together Tweaks | Kept off | Only needed if F2 stops opening the STR menu reliably. |
+| SkyPatcher | Kept off | No enabled mod ships SkyPatcher configs. |
+| SKSE Menu Framework / ImGui Icons | Kept off | Tracker #230 (open) reports a launch error on 1.6.1170. Only experimental mods need it. |
+| Happy Little Trees | Kept off | Separate change: the plugin-free LOD tooling now exists, but HLT adds two plugins both PCs need, plus the HLT DynDOLOD add-on and a LOD rerun. |
+| NGIO grass cache | Kept off | Separate change: its DLL must match on both PCs, and the 2 GB cache needs a long unattended precache run (it could stay host-only, like the LOD outputs). |
+| Screen Space GI | Kept off | 4090-only, but the kit ships every enabled mod to the friend's laptop. |
+| ISL Helper | Kept off | Needs SKSE Menu Framework, and 1.6.1170 support is unverified. |
+| Shadow Scene Node Crash Fix | Kept off | Reactive fix, and the host has no crash logs. |
+| Embers XD | Kept off | Visual only and 670 MB. The recipe holds the outdated 3.2.8, and its fire records would need checking against True Light. |
+| Mfg Fix / Mfg Fix NG | Kept off | No enabled mod calls MfgConsoleFunc, and STR does not sync facial expressions. |
+| OBody NG | Kept off | Needs SKSE Menu Framework. NPC presets would differ per client. |
+| CBPC / CBBE 3BA | Kept off | Body physics is per client. Needs a BodySlide rebuild on both PCs. |
+| Precision Creatures | Kept off | Creature behavior change. Waits for the two-player BFCO test. |
+| Elden Counter (+ dTry DLL, BFCO fix) | Kept off | Combat behavior framework. Waits for the two-player BFCO test. |
+| Combat Pathing Revolution / Project Gap Close | Kept off | NPC combat AI changes. Waits for the two-player combat test. |
+| Ultimate Dragons | Kept off | Plugin, scripts, DLLs and dragon behaviors, on top of dragons being the hardest thing for STR to sync. |
+| SmoothCam | Kept off | The STR FAQ says it "may fail to load saves"; tracker #10 labels it Incompatible. |
+| AnimSync Together | Kept off | Beta fallback, only if the partner sees wrong attack clips. |
+| Dynamic Animation Casting | Kept off | Spells fire from animation events on each client, so a remote cast can fire twice. |
+| Intuitive Dragon Ride Control / Ride Dragon Shouts | Kept off | Needs the vanilla Bend Will test with both players first (open question 8). |
+| Triumvirate / Thunderchild / Phenderix Magic Evolved | Kept off | Gameplay choices with no STR report. PME overlaps Apocalypse and Odin. |
+| Wintersun / Andromeda | Kept off | Gameplay choices. Tracker #161: prayer effects reach both players. Tracker #103: the Lover stone gives a black screen. |
+| Fury (+ Ordinator patch) / Fabulous Familiars | Kept off | STR follower bugs are open. Needs a two-player pet test. |
+| Immersive Weapons / Skyrim Weapons Expansion | Kept off | Heavy Armory already covers new weapons. SWE's 2K BSA was never downloaded. |
+| Alternate Perspective Reborn | Kept off | Only changes the start hub, and both characters are past it. |
+
+## 10. Sources (main)
 - STR: [GitHub releases](https://github.com/tiltedphoques/TiltedEvolution/releases), [README-ANIMATION-MODS](https://github.com/tiltedphoques/TiltedEvolution/blob/dev/README-ANIMATION-MODS.md), [wiki FAQ](https://wiki.tiltedphoques.com/tilted-online/general-information/faq), [features](https://wiki.tiltedphoques.com/tilted-online/general-information/features.md), [server configuration](https://wiki.tiltedphoques.com/tilted-online/guides/server-guide/server-configuration.md), [Mod-Compatibility tracker](https://github.com/tiltedphoques/Mod-Compatibility) (issues 1, 3, 7, 10, 12, 15, 16, 29, 30, 34, 35, 37, 55, 57, 71, 93, 103, 111, 131, 146, 161, 184, 192, 195, 196, 197, 203, 224, 230, 232), PRs #613, #854, #868, #931, #934, #944, issues #545 and #810.
 - Reference lists: [Elden Rim Together](https://github.com/DJLegends1011/Elden-Rim-Together) (STR co-op, 1.6.1170), [Lexy's LOTD guide](https://lexyslotd.com/guide/preinstallation-instructions/) (1.6.1170 with the BoBW layout), the [STEP SkyrimSE guide](https://stepmodifications.org/wiki/SkyrimSE:2.4).
 - Graphics: [Community Shaders FAQ](https://modding.wiki/en/skyrim/developers/community-shaders/faq), Nexus pages for every mod listed (URLs in `manifest.json`).

@@ -7,6 +7,7 @@
 *ATLM.esp
 *Expressive Facegen Morphs.esl
 *TrueHUD.esl
+*AHZmoreHUD.esl
 *SCSI-ACTbfco-Main.esp
 *SkyUI_SE.esp
 *SMIM-SE-Merged-All.esp
@@ -16,6 +17,7 @@
 *UIExtensions.esp
 *BetterThirdPersonSelection.esp
 *weapons armor clothing & clutter fixes.esp
+*RichMerchantsSkyrim_x2.esp
 *Open World Loot.esp
 *AVExpansion.esp
 *Open World Loot - AVExpansion Patch.esp
@@ -51,6 +53,7 @@
 *ZIA_Complete Pack.esp
 *Apocalypse - Magic of Skyrim.esp
 *Elemental Destruction Magic Redux.esp
+*MickeysAllyHealingSpells.esp
 *Rare Curios + WACCF Patch.esp
 *Armor Variants Expansion - Atronach Forge Addon.esp
 *PrvtI_HeavyArmory_WACCF_Patch.esp
