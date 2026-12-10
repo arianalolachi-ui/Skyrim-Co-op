@@ -1,13 +1,13 @@
 {
   "format": 1,
-  "release": "20261204-1519-aae471bc6f38",
-  "built": "2026-12-04T15:19:42",
+  "release": "20261210-1402-aae471bc6f38",
+  "built": "2026-12-10T14:02:38",
   "host_fingerprint": "aae471bc6f38",
-  "notes": "Enabled moreHUD 5.4.9, Compass Navigation Overhaul (with Infinity UI), Mickey's Healing Spells, Rich Skyrim Merchants (2x), World Encounter Hostility Fix and the Leviathan sprint animation. Removed Lock Related Loot, Summermyst and Pandorable's NPCs from the list (they were already off). Both players must update before joining: 83 plugins.",
+  "notes": "New look: the launcher and its desktop shortcut now use the Skyrim Together dragon icon. The co-op guide's host steps were updated too. No mod changes: Update only takes a moment.",
   "files": {
     ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
     "CLAUDE.md": "3d1cf40e115545fe9cc8ffec5e9499fe5f78d73345cde72d8e6eeffe12b6c106",
-    "COOP_GUIDE.md": "4f23bea9e1056a560644482fcc6a654b8a4296d80b51b8f551dba98feb01e802",
+    "COOP_GUIDE.md": "c60bed057a9c6777f91852627060160089cf3319431725d1d413d6dc9ae5fa27",
     "DOWNLOADS.md": "f324893b39034aa82ca2c531d77e7874d1eb1bbc4ed3113479a2b06e0434d0ed",
     "host-fingerprint.json": "d3f1f827a9695a5a6a842383b10db0991af4843b6e948d43c9f6a5180729de9b",
     "kit/generated/Co-op Conflict Resolution/Co-op Conflict Resolution.esp": "116d7137081293499231b86f2e53754e254c48f001bf2e92cdc8f319a0dd3a41",
@@ -48,7 +48,8 @@
     "kit/generated/STR Behavior Configs/SkyrimTogetherRebornBehaviors/humanoid_Master/BFCO__int.txt": "0422471706fc0d8b220f4e1a424cd80f65aec759d7ec0927adfc81b65ff3697d",
     "kit/generated/STR Behavior Configs/SkyrimTogetherRebornBehaviors/humanoid_Master/DirectionalMovementKeys__bool.txt": "2dc89d5696d39d68628bd1919089d7fe52fa75b98ee7c54f9bc358144749f020",
     "kit/generated/STR Behavior Configs/SkyrimTogetherRebornBehaviors/humanoid_Master/DirectionalMovementKeys__int.txt": "0c93f7fdfb13539e97e89bca38400e5f02c1776b2b91349f1afbfb22cbf1378f",
-    "kit/kit-info.json": "91802f1de1bf08306b5d94c7b8b273691826b86e26a2ca3e4612916852e67b75",
+    "kit/kit-info.json": "9ab1dc63fa3e6392a477045ee700e321d3341b2330518ba7fd65adc9f08ced1a",
+    "kit/migrations/0001-launcher-icon.after.ps1": "765f5a0cf50b3f3e1749353d30ac2621155679553cb4494cc2be31a77670216f",
     "kit/ModOrganizer.template.ini": "b5204f5c48dde3d4422724098319b3eb36d7a47e76651b8ec488ac676bac5c1d",
     "kit/overrides/Skyrim Souls RE/SKSE/Plugins/SkyrimSoulsRE.ini": "657f764d7851cabc73a1c2d49a8b62ce08e57640666c7594e718ba6e60e65f9e",
     "kit/overrides/SSE Engine Fixes/SKSE/Plugins/EngineFixes_SNCT.ini": "cf46b2b3e652f68f967fd7f7a2af5c9b3a8adc188199c9f5d36af31a5ba0e97e",
@@ -74,7 +75,7 @@
     "SkyrimCoop-Setup.cmd": "38ccb9331a9b7009a712e53ee200a6d667e89a82a6f99ef1fcce85251a0463f4",
     "tools/downloads_lock.py": "3ef0e09ea1e6de13a4b4407c2eb874b4a44c239c975cc92460eace803bebc10a",
     "tools/friend.py": "1d7ced68eac1f39c1301a8afa33e18df04bd8f22e80174313923124e99c5aca2",
-    "tools/launcher.ps1": "79d21e860b8db1c8b3f60917069470352a92afe8dcd0cb42386ef0ed59b8f534",
+    "tools/launcher.ps1": "4edde86661cde0b36eefebf6a75289acddaa2802374b4911d1d44384d2f22c93",
     "tools/mantella_mirror.py": "12b0035d5c247a5012df653453b6d1f934628d812f82a4d9c976f09575cdf8b0",
     "tools/skylib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tools/skylib/bodyslide.py": "e3d7414f22cd5e428acf73a4671a719baa31582e746e0a51af05402e20c51d20",
@@ -85,7 +86,7 @@
     "tools/skylib/plugins.py": "7272a1dcea865b0352a2a543081f31e35675be877991eee6a3a7175aef111e3e",
     "tools/skylib/skse.py": "8a7cca773cde4ca5225ffce7325722d2b7b56de81f91d7c7496a7dc24c2d4e9b",
     "tools/skymod.py": "a4f9d5dcdc80560c4bdc827cbe55e9b2589b1d611ca9ee027eafd10dde3128e9",
-    "tools/update.ps1": "ff63511b95e4db6193c8f6ce5b1239748a272d52bc575bf6a9d9e3916ea29645",
+    "tools/update.ps1": "8e3b0466aee4b57db40d5b7ed1b06f15a33f32e95ca84e92e0c01cf144d786bd",
     "Update.cmd": "fc8bf7cadd8e90fc6099a6da07cbdc293cd0c34614015c54588dc597b64fe84f"
   }
 }

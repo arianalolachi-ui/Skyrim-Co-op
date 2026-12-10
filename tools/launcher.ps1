@@ -55,8 +55,10 @@ $form.MaximizeBox = $false
 $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
 $form.Font = $font
 $form.BackColor = [System.Drawing.Color]::FromArgb(250, 250, 248)
-$exe = Join-Path $Root 'MO2\Stock Game\SkyrimSE.exe'
-try { if (Test-Path -LiteralPath $exe) { $form.Icon = [System.Drawing.Icon]::ExtractAssociatedIcon($exe) } } catch {}
+# The Skyrim Together dragon (the shortcut uses it too); the Skyrim icon until that mod is installed
+foreach ($exe in (Join-Path $Root 'MO2\mods\Skyrim Together Reborn\SkyrimTogetherReborn\SkyrimTogether.exe'), (Join-Path $Root 'MO2\Stock Game\SkyrimSE.exe')) {
+    try { if (Test-Path -LiteralPath $exe) { $form.Icon = [System.Drawing.Icon]::ExtractAssociatedIcon($exe); break } } catch {}
+}
 
 function New-Label([int]$X, [int]$Y, [int]$W, [int]$H, [string]$Text, [System.Drawing.Font]$Font = $font) {
     $l = New-Object System.Windows.Forms.Label

@@ -409,7 +409,7 @@ function Invoke-Migrations([string]$Phase) {
     $kit = @{
         Root = $Root; MO2 = (Join-Path $Root 'MO2'); Profile = $Profile_; Mods = (Join-Path $Root 'MO2\mods')
         StockGame = (Join-Path $Root 'MO2\Stock Game'); Downloads = (Join-Path $Root 'MO2\downloads')
-        Python = $script:Python; Interactive = $Interactive
+        Python = $script:Python; Interactive = $Interactive; Desktop = [Environment]::GetFolderPath('Desktop')
     }
     foreach ($m in Get-ChildItem -LiteralPath $dir -Filter '*.ps1' -File | Sort-Object Name) {
         $after = $m.Name -like '*.after.ps1'
@@ -534,6 +534,15 @@ function Ensure-Downloads {
 }
 
 # ------------------------------------------------------------------ desktop shortcut
+function Get-LauncherIcon {
+    # The Skyrim Together dragon, as on the host's launcher; the Skyrim icon until that mod is installed
+    foreach ($f in 'MO2\mods\Skyrim Together Reborn\SkyrimTogetherReborn\SkyrimTogether.exe', 'MO2\Stock Game\SkyrimSE.exe', 'MO2\ModOrganizer.exe') {
+        $p = Join-Path $Root $f
+        if (Test-Path -LiteralPath $p) { return $p }
+    }
+    return $null
+}
+
 function Ensure-Shortcut {
     try {
         New-Item -Path 'HKCU:\Software\SkyrimCoop' -Force | Out-Null
@@ -547,9 +556,8 @@ function Ensure-Shortcut {
         $lnk.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
         $lnk.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $Root 'tools\launcher.ps1')`""
         $lnk.WorkingDirectory = $Root
-        $icon = Join-Path $Root 'MO2\Stock Game\SkyrimSE.exe'
-        if (-not (Test-Path -LiteralPath $icon)) { $icon = Join-Path $Root 'MO2\ModOrganizer.exe' }
-        if (Test-Path -LiteralPath $icon) { $lnk.IconLocation = "$icon,0" }
+        $icon = Get-LauncherIcon
+        if ($icon) { $lnk.IconLocation = "$icon,0" }
         $lnk.Description = 'Play, update and check the Skyrim co-op setup'
         $lnk.Save()
         $script:State.shortcut = $true

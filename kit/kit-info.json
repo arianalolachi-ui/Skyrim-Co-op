@@ -1,8 +1,8 @@
 {
-  "kit_id": "20261204-1519-aae471bc6f38",
+  "kit_id": "20261210-1402-aae471bc6f38",
   "host_fingerprint": "aae471bc6f38",
-  "built": "2026-12-04T15:19:42",
-  "notes": "Enabled moreHUD 5.4.9, Compass Navigation Overhaul (with Infinity UI), Mickey's Healing Spells, Rich Skyrim Merchants (2x), World Encounter Hostility Fix and the Leviathan sprint animation. Removed Lock Related Loot, Summermyst and Pandorable's NPCs from the list (they were already off). Both players must update before joining: 83 plugins.",
+  "built": "2026-12-10T14:02:38",
+  "notes": "New look: the launcher and its desktop shortcut now use the Skyrim Together dragon icon. The co-op guide's host steps were updated too. No mod changes: Update only takes a moment.",
   "overrides": [
     "SSE Engine Fixes/SKSE/Plugins/EngineFixes_SNCT.ini",
     "Skyrim Souls RE/SKSE/Plugins/SkyrimSoulsRE.ini"

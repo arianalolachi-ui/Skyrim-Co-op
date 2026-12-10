@@ -21,8 +21,8 @@ effect. [CHANGE_PROCESS.md](CHANGE_PROCESS.md) explains how that is enforced.
 ## Every session (host = you)
 
 1. **Start Steam** and leave it running. Do **not** press Play in Steam, and never use *Verify integrity of game files*.
-2. **Start the server.** In this folder run `pwsh -File tools\start-server.ps1`. It opens two console windows: the server, and the Mantella voice relay that sends AI NPC voice lines to your friend. A server left running from an earlier session is restarted, so its mod check always uses the current load order. The first time, Windows Firewall asks about each one: allow it on **Private networks**. Leave both open.
-3. **Open Mod Organizer**: `MO2\ModOrganizer.exe`. Profile **Coop**. In the executable dropdown at the top right choose **Skyrim Together Reborn** and press **Run**.
+2. **Start the server.** Easiest: the **Skyrim Co-op Host** shortcut on your desktop (pin it to the taskbar; `pwsh -File tools\make-host-shortcut.ps1` remakes it). Its **Play** button starts whatever isn't running yet (the server, the Mantella voice relay that sends AI NPC voice lines to your friend, the router port forwards, Ollama), then does step 3 for you. A server that is already running is left alone; if your mods changed since it started, Play asks before restarting it. **Start server** does the same without the game. By hand instead: `pwsh -File tools\start-server.ps1` restarts a running server so its mod check uses the current load order (`-IfNotRunning` keeps it). Either way the server and the relay open in their own console windows: leave both open. The first time, Windows Firewall asks about each one: allow it on **Private networks**.
+3. **Open Mod Organizer**: `MO2\ModOrganizer.exe`. Profile **Coop**. In the executable dropdown at the top right choose **Skyrim Together Reborn** and press **Run**. (The host shortcut's Play does this.)
 4. In game, press **F2** (or Right Ctrl), choose **Connect**, enter `127.0.0.1:10578` and the password.
 5. **Party**: F2 > Player Manager > Launch Party (your friend joins automatically).
 
