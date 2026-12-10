@@ -76,8 +76,10 @@ WINGET = {
 
 def stock_noise(rel: str) -> bool:
     """Files the game, MO2 or tools write at runtime: allowed to differ between PCs."""
-    name = rel.rsplit("/", 1)[-1].lower()
-    return name.endswith(".log") or name in ("imgui.ini", "steam_appid.txt", "stock-game-hashes.txt")
+    low = rel.lower()
+    name = low.rsplit("/", 1)[-1]
+    return name.endswith(".log") or name in ("imgui.ini", "steam_appid.txt", "stock-game-hashes.txt") or \
+        low.startswith(tuple("data/" + d for d in core.STR_RUNTIME_DIRS))  # Skyrim Together's browser cache
 
 
 # --------------------------------------------------------------------------- helpers

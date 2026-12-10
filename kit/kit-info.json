@@ -1,8 +1,8 @@
 {
-  "kit_id": "20261210-1402-aae471bc6f38",
+  "kit_id": "20261210-1414-aae471bc6f38",
   "host_fingerprint": "aae471bc6f38",
-  "built": "2026-12-10T14:02:38",
-  "notes": "New look: the launcher and its desktop shortcut now use the Skyrim Together dragon icon. The co-op guide's host steps were updated too. No mod changes: Update only takes a moment.",
+  "built": "2026-12-10T14:14:29",
+  "notes": "Fix: the co-op check no longer says DIFFERENT after you play. Skyrim Together's in-game browser leaves cache files in the game folder, and the check used to count them. No mod changes: Update only takes a moment.",
   "overrides": [
     "SSE Engine Fixes/SKSE/Plugins/EngineFixes_SNCT.ini",
     "Skyrim Souls RE/SKSE/Plugins/SkyrimSoulsRE.ini"

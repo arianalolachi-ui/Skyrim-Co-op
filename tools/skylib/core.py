@@ -319,6 +319,11 @@ def _sha1(path: Path) -> str:
     return h.hexdigest()
 
 
+# Folders (Data-relative, lowercase) that Skyrim Together writes at runtime: its in-game browser's cache
+# and its logs. They differ on every PC and every launch, wherever they land.
+STR_RUNTIME_DIRS = ("skyrimtogetherreborn/cache/", "skyrimtogetherreborn/logs/")
+
+
 def fingerprint(inst: mo2.Instance, manifest: dict) -> dict:
     """Everything that must be identical between co-op players, hashed.
 
@@ -347,8 +352,10 @@ def fingerprint(inst: mo2.Instance, manifest: dict) -> dict:
         parts[name] = {"count": len(keys), "sha1": h.hexdigest()}
     for client_dir in ("skyrimtogetherreborn",):
         h = hashlib.sha1()
-        # skip runtime cache/logs the client writes to overwrite: they change every launch
-        keys = sorted(k for k in view if k.startswith(client_dir + "/") and not per_player(k))
+        # skip the cache/logs the client writes while it runs: they change every launch, and some of the
+        # in-game browser's cache escapes overwrite into the Stock Game's real Data folder
+        keys = sorted(k for k in view if k.startswith(client_dir + "/") and not per_player(k)
+                      and not k.startswith(STR_RUNTIME_DIRS))
         for k in keys:
             h.update(k.encode())
             h.update(_sha1(view[k][1]).encode())
