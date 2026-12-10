@@ -5309,14 +5309,19 @@
       "name": "Lost Races of Nirn - Ayleid - Dwemer - Maormer - Snow Elf - Tsaesci",
       "nexus_mod_id": 69467,
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/69467",
-      "file_hint": "Main file 'Lost Races of Nirn' 3.2.1 (file 586687, 89 MB FOMOD). FOMOD: pick which of the 5 races to install and the 'Vanilla' ability variant (no Aetherius / Scion / Racial Abilities - Greater Power Replacement: none are in this list). Choices not yet seen: confirm on first install. The author recommends Race Compatibility (Nexus 122592, not in this list) for vanilla proxy-race dialogue and vampire/werewolf scripts.",
+      "file_hint": "Main file 'Lost Races of Nirn' 3.2.1 (file 586687, 89 MB FOMOD). FOMOD (dry-run with tools/skylib/fomod.py: all options matched): all 5 races; no Sea Elf NPC Addon (it replaces Sea Elf NPC FaceGen); no Aetherius / Greater Power Replacement / Scion / Immersive Gender Reassignment patches (none of those mods are in this list). Always installed: Lost Races of Nirn.esp + 2 BSAs, Source\\Scripts (.psc), and SKSE\\Plugins configs for NPCs Names Distributor, Player Name Randomizer and RCS (Race Compatibility SKSE), all inert here because none of those DLLs are installed. The author recommends Race Compatibility (Nexus 122592, not in this list).",
       "version": "3.2.1",
       "category": "character",
       "wish": "New playable races (friend's suggestion)",
       "tier": "experimental",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Lost Races of Nirn plugin(s) for the chosen races>"
+        "Lost Races of Nirn.esp",
+        "AyleidRace.esp",
+        "DwarfRace.esp",
+        "SeaElfRace.esp",
+        "SnowElfRace.esp",
+        "TsaesciRace.esp"
       ],
       "skse_dlls": [],
       "requires": [],
@@ -5334,9 +5339,9 @@
       },
       "must_match_between_players": true,
       "size_gb": 0.1,
-      "game_version_support": "Assets + plugin(s) + Papyrus, no SKSE DLL.",
-      "names_verified": false,
-      "notes": "Proposed by the friend via PR. Not downloaded or tested yet: the host fills in plugin names, install.json recipe and downloads.lock entry after the first install."
+      "game_version_support": "2 BSAs + 6 ESL-flagged plugins (form 44; Lost Races of Nirn.esp is ESM-flagged with no records), Papyrus in the BSA, no SKSE DLL. Masters: Skyrim, Update, Dawnguard.",
+      "names_verified": true,
+      "notes": "Proposed by the friend via PR. Archive checked on the friend's PC (hash, plugin headers, FOMOD dry-run); not installed or tested in game."
     },
     {
       "id": "fonixdata",
