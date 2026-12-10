@@ -5309,27 +5309,26 @@
       "name": "Project ja-Kha'jay - Khajiit NPC Diversity Overhaul",
       "nexus_mod_id": 57610,
       "url": "https://www.nexusmods.com/skyrimspecialedition/mods/57610",
-      "file_hint": "Main file 'Project ja-Kha'jay' 4.08.1 (file 520523, 1.1 GB FOMOD) + update 'HOTFIX - Optimized Skeletons' 4.09 (file 663829, loose files, let overwrite). FOMOD: 2k textures; USSEP and Immersive Citizens ('AI Overhaul') patches if offered (the description lists both); vanilla or CBBE/HIMBO-compatible body options only. Choices not yet seen: confirm on first install. Skip the optional Ohmes-Raht retextures and the FK's Diverse Racial Skeletons option.",
+      "file_hint": "Main file 'Project ja-Kha'jay' 4.08.1 (file 520523, 1.1 GB FOMOD) + update 'HOTFIX - Optimized Skeletons' 4.09 (file 663829, loose skeleton .nif files inside a top folder, installed after the main file so it overwrites). FOMOD (dry-run with tools/skylib/fomod.py: all options matched): glowing eyes (default), Cathay Ri'saad and Morrowind M'aiq (defaults, no replacer plugins), patches: USSEP only (its 'AI Overhaul' patch is for AI Overhaul SSE, not Immersive Citizens), 2K textures, body options CBBE + SoS (SoS textures fit HIMBO's SOS UV), no Ohmes-Raht retextures, no FK's Diverse Racial Skeletons.",
       "version": "4.08.1 + 4.09 skeleton hotfix",
       "category": "npc-appearance",
       "wish": "Khajiit NPC appearance overhaul (friend's suggestion)",
       "tier": "experimental",
       "kind": "mixed",
       "plugins": [
-        "<confirm: Project ja-Kha'jay plugin (ESPFE) + any FOMOD patch plugins>"
+        "Project ja-Kha'jay- Khajiit Diversity.esp",
+        "JKJ - USSEP Patch.esp"
       ],
       "skse_dlls": [],
       "requires": [],
       "optional_requires": [
-        "ussep",
-        "immersive-citizens"
+        "ussep"
       ],
       "conflicts": [],
       "patch_for": [],
       "install_order": 1505,
       "load_after": [
-        "ussep",
-        "immersive-citizens"
+        "ussep"
       ],
       "coop": {
         "verdict": "risky",
@@ -5337,10 +5336,10 @@
         "source": "https://github.com/tiltedphoques/Mod-Compatibility/issues/111"
       },
       "must_match_between_players": true,
-      "size_gb": 1.2,
-      "game_version_support": "Assets + ESPFE plugin, no SKSE DLL.",
-      "names_verified": false,
-      "notes": "Proposed by the friend via PR. Not downloaded or tested yet: the host fills in plugin names, install.json recipe and downloads.lock entry after the first install."
+      "size_gb": 1.23,
+      "game_version_support": "Assets + 2 ESL-flagged .esp plugins (form 44, HEDR 1.70), no SKSE DLL. Masters: base game + Dawnguard/Dragonborn; the patch adds USSEP.",
+      "names_verified": true,
+      "notes": "Proposed by the friend via PR. Archive checked on the friend's PC (hashes, plugin headers, FOMOD dry-run); not installed or tested in game. The CBBE body option adds CalienteTools (BodySlide project files): check whether the host's BodySlide batch build picks them up before shipping BodySlide Output."
     },
     {
       "id": "fonixdata",
