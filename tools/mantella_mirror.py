@@ -13,6 +13,7 @@ audio (and lip sync) the host hears, and STR syncs the subtitle text itself.
   python -I tools/mantella_mirror.py check             # host: is everything ready?
   python -I tools/mantella_mirror.py host              # host, every session: serve voice lines (TCP 10579)
   python -I tools/mantella_mirror.py join HOST [--save]  # friend, every session: receive them
+  python -I tools/mantella_mirror.py hide-backend      # friend: keep this PC's own Mantella.exe from starting (Play runs it)
   python -I tools/mantella_mirror.py boost IN.wav [OUT.wav]  # measure (and raise) one line's loudness
 
 The shared secret is the Skyrim Together server password (sPassword in
@@ -719,6 +720,21 @@ def hide_backend() -> None:
         log("hid Mantella.exe on this PC (only the host runs the backend; outside the co-op fingerprint)")
 
 
+def cmd_hide_backend(a) -> int:
+    """Friend, before every game start: an update that reinstalls Mantella brings Mantella.exe back."""
+    if STR_INI.exists():
+        print("This PC runs the Skyrim Together server, so it is the host and needs Mantella.exe: left alone.")
+        return 2
+    try:
+        hide_backend()
+    except OSError as e:
+        print(f"Could not hide Mantella.exe: {e}")
+        return 1
+    print("Mantella.exe is hidden on this PC" if MANTELLA_EXE.with_name(MANTELLA_EXE.name + HIDDEN_SUFFIX).exists()
+          else "Mantella is not installed on this PC: nothing to hide")
+    return 0
+
+
 def receive(sock: socket.socket, dests: list[Path], stats: dict) -> None:
     while True:
         head = json.loads(read_line(sock, 65536))
@@ -1013,6 +1029,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--keep-backend", action="store_true", help="don't hide this PC's Mantella.exe")
     s.add_argument("--dest", help="folder to write into instead of the MO2 voice folders (testing)")
     s.set_defaults(fn=cmd_join)
+    s = sub.add_parser("hide-backend", help="friend: hide this PC's Mantella.exe, so only the host runs it")
+    s.set_defaults(fn=cmd_hide_backend)
     a = ap.parse_args(argv)
     return a.fn(a)
 

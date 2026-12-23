@@ -51,9 +51,11 @@ python -I tools\mantella_mirror.py join 10.147.x.x --save
 Use the host's address (the one you connect to in Skyrim Together) and type
 the Skyrim Together server password when asked. `--save` remembers both, so
 later sessions are just `python -I tools\mantella_mirror.py join`. Leave the
-window open. It shows `got ...` for every line. The first run renames the
+window open. It shows `got ...` for every line. Once it is set up, **Play** in the
+launcher starts it for you. The first run renames the
 friend's own `Mantella.exe` to `Mantella.exe.mohidden` on purpose: only the
-host runs the backend. That file is outside the co-op fingerprint.
+host runs the backend. That file is outside the co-op fingerprint. **Play** checks
+this every time, because an update that reinstalls Mantella brings the file back.
 
 ## Talking to NPCs
 

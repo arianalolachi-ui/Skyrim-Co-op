@@ -3,7 +3,8 @@ Skyrim Co-op launcher: a small window to play, update and check the co-op setup.
 Opened by the "Skyrim Co-op" desktop shortcut or Launcher.cmd. There is one launcher at a time: opening it again
 brings back the one that is running (also when it sits by the clock as an icon).
 
-  Play            starts Mod Organizer's "Skyrim Together Reborn" (asks first if an update is waiting)
+  Play            starts Mod Organizer's "Skyrim Together Reborn" (asks first if an update is waiting). First it hides
+                  this PC's Mantella.exe (only the host runs it) and starts the AI voice relay if it is set up
   Update          opens the update window (tools\friend-setup-window.ps1 -Mode Update): installs anything new from
                   the host, then verifies; the launcher shows the result when that window closes. A kit without the
                   update window runs tools\update.ps1 in a console window instead.
@@ -429,15 +430,47 @@ function Restart-Launcher {
 
 $btnUpdate.Add_Click({ Start-Update })
 
+# Before Play: only the host may run Mantella.exe, and an update that reinstalls Mantella brings this PC's copy back.
+# Then start the voice relay, if it was set up here, so the host's AI NPC voices reach this PC. Neither may stop Play.
+# Returns what the person should know, or nothing.
+function Initialize-Voice {
+    if ($TestGameExe) { Write-AfterLog 'test: Mantella.exe and the voice relay left alone (-TestGameExe)'; return }
+    $mirror = Join-Path $Root 'tools\mantella_mirror.py'
+    $warn = $null
+    try {
+        $si = New-NoConsole (Get-Python) ('-I -X utf8 "{0}" hide-backend' -f $mirror)
+        $si.RedirectStandardOutput = $true
+        $si.RedirectStandardError = $true
+        $p = [System.Diagnostics.Process]::Start($si)
+        $err = $p.StandardError.ReadToEndAsync()
+        $out = $p.StandardOutput.ReadToEnd()
+        [void]$p.WaitForExit(30000)
+        Write-AfterLog ('before Play: ' + ($out + $err.Result).Trim())
+        if ($p.ExitCode -ne 0) { $warn = 'Could not hide this PC''s Mantella.exe (see .work\after-game.log).' }
+    } catch {
+        Write-AfterLog "before Play: hide-backend failed: $($_.Exception.Message)"
+        $warn = 'Could not hide this PC''s Mantella.exe (see .work\after-game.log).'
+    }
+    if (-not (Test-Path -LiteralPath $MirrorState)) { return $warn }
+    try { if ((Get-Relay).Count -eq 0) { Start-Voice } }
+    catch {
+        Write-AfterLog "before Play: the voice relay did not start: $($_.Exception.Message)"
+        $warn = 'The AI voice relay did not start: click AI voice relay.'
+    }
+    return $warn
+}
+
 function Start-Game {
     if ((Get-Game).Count -gt 0) { return }
     Close-Helpers
+    $voiceWarn = Initialize-Voice
     if ($TestGameExe) {
         Write-AfterLog 'test: Mod Organizer not started (-TestGameExe)'
         $lblNote.Text = 'Test: Mod Organizer is not started; start the stand-in game.'
     } else {
         Start-Process -FilePath $Mo2 -WorkingDirectory (Split-Path -Parent $Mo2) -ArgumentList @('-p', 'Coop', '"moshortcut://:Skyrim Together Reborn"')
         $lblNote.Text = 'Starting Skyrim Together through Mod Organizer ...'
+        if ($voiceWarn) { $lblNote.Text = $voiceWarn }
     }
     $ui.launchedAt = Get-Date
     $ui.gameSeen = $false
