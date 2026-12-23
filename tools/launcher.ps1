@@ -3,17 +3,21 @@ Skyrim Co-op launcher: a small window to play, update and check the co-op setup.
 Opened by the "Skyrim Co-op" desktop shortcut or Launcher.cmd. There is one launcher at a time: opening it again
 brings back the one that is running (also when it sits by the clock as an icon).
 
-  Play            starts Mod Organizer's "Skyrim Together Reborn" (asks first if an update is waiting)
+  Play            starts Mod Organizer's "Skyrim Together Reborn" (asks first if an update is waiting). First it hides
+                  this PC's Mantella.exe (only the other player's PC runs it) and starts the AI voice relay if it is set up
   Update          opens the update window (tools\friend-setup-window.ps1 -Mode Update): installs anything new from
                   the host, then verifies; the launcher shows the result when that window closes. A kit without the
                   update window runs tools\update.ps1 in a console window instead.
-  AI voice relay  tools\mantella_mirror.py join: hear the host's AI NPC voices (keep it open while playing)
+  Host this session  tools\friend-host.ps1: runs the server on this PC when the usual host can't, and makes the invite
+  AI voice relay  tools\mantella_mirror.py join: hear the host's AI NPC voices (keep it open while playing). While this
+                  PC runs the server it waits for the other PC instead (join --listen)
   Open folder     the kit folder
   Send logs to host  tools\friend-send-logs.ps1: a zip of the logs on the Desktop, passwords taken out, copied for Discord
 
 While Skyrim runs, the window turns into an icon by the clock: the Skyrim Together dragon with a dot that is
   green   playing, and the AI voice relay is connected to the host (or was never set up on this PC)
-  orange  the AI voice relay is off or not connected to the host, or the host published an update while you play
+  orange  the AI voice relay is off or not connected to the host, or the host published an update while you play, or
+          the server you were hosting on this PC stopped
   gray    Skyrim is starting
 Hover for details, click to open the window, right-click for a menu. A notification says when the voice relay
 connects or drops, when the host publishes an update (checked every 15 minutes while you play) and when Send logs to
@@ -43,6 +47,8 @@ $LauncherPath = $PSCommandPath
 $UpdatePs1 = Join-Path $Root 'tools\update.ps1'
 $SetupWindowPs1 = Join-Path $Root 'tools\friend-setup-window.ps1'
 $SendLogsPs1 = Join-Path $Root 'tools\friend-send-logs.ps1'
+$HostPs1 = Join-Path $Root 'tools\friend-host.ps1'
+$ServerExe = Join-Path $Root 'Server\SkyrimTogetherServer.exe'
 $Skymod = Join-Path $Root 'tools\skymod.py'
 $LogsResult = Join-Path $Work 'send-logs-result.json'
 $AfterLog = Join-Path $Work 'after-game.log'
@@ -147,7 +153,7 @@ function Get-Python {
 $ui = @{ proc = $null; procKind = $null; procStart = $null; check = $null; checkAt = [datetime]::MinValue; checkData = $null; logs = $null
     available = $false; matches = $false; installed = $false; keepNote = $false; inTick = $false; tick = 0
     tray = $false; gameSeen = $false; gameStart = $null; launchedAt = $null; gameGone = 0; exiting = $false
-    trayText = $null; trayLevel = $null; seen = $null; relayRun = 0; availSeen = $null; balloon = $null; balloonZip = $null; promoteTries = 0 }
+    hosting = $false; trayText = $null; trayLevel = $null; seen = $null; relayRun = 0; availSeen = $null; balloon = $null; balloonZip = $null; promoteTries = 0 }
 
 # ------------------------------------------------------------------ quick checks
 # Each returns an array (the leading comma stops PowerShell unrolling it: a lone object has no .Count in 5.1).
@@ -156,16 +162,20 @@ function Get-Relay {
     return , @(Get-CimInstance Win32_Process -Filter "Name LIKE 'python%'" -ErrorAction SilentlyContinue |
         Where-Object { $_.CommandLine -match 'mantella_mirror\.py"?\s+join' })
 }
+# The server, when this PC hosts the session (Host this session)
+function Get-Server { return , @(Get-Process -Name SkyrimTogetherServer -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $ServerExe }) }
+function Test-Listening($Relay) { return $Relay.CommandLine -match '\s--listen(\s|$)' }
 function Get-RelayPort {
     $m = Read-Json $MirrorState
     try { if ($m -and $m.port) { return [int]$m.port } } catch {}
     return $RelayPort
 }
-# Is the AI voice relay connected to the host's? (an open TCP connection to the relay port)
-function Test-RelayConnected([int]$Port) {
+# Is the AI voice relay connected to the host's? (an open TCP connection to the relay port; to ours when we wait for them)
+function Test-RelayConnected([int]$Port, [bool]$Waiting) {
     try {
-        return @([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpConnections() |
-            Where-Object { $_.RemoteEndPoint.Port -eq $Port -and "$($_.State)" -eq 'Established' }).Count -gt 0
+        return @([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpConnections() | Where-Object {
+            $end = $_.RemoteEndPoint; if ($Waiting) { $end = $_.LocalEndPoint }
+            $end.Port -eq $Port -and "$($_.State)" -eq 'Established' }).Count -gt 0
     } catch { return $false }
 }
 # Waiting for Skyrim to appear after Play?
@@ -184,7 +194,7 @@ $font = New-Object System.Drawing.Font('Segoe UI', 10)
 $form = New-Object System.Windows.Forms.Form
 $form.Text = $Title
 $form.AutoScaleMode = [System.Windows.Forms.AutoScaleMode]::None
-$form.ClientSize = Sz 600 350
+$form.ClientSize = Sz 600 392
 $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedSingle
 $form.MaximizeBox = $false
 $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
@@ -244,11 +254,12 @@ $btnPlay = New-Button 20 210 270 56 'Play'
 $btnPlay.Font = New-Object System.Drawing.Font('Segoe UI Semibold', 13)
 $btnUpdate = New-Button 310 210 270 56 'Update'
 $btnUpdate.Font = New-Object System.Drawing.Font('Segoe UI Semibold', 13)
-$btnVoice = New-Button 20 278 131 34 'AI voice relay'
-$btnFolder = New-Button 163 278 131 34 'Open folder'
-$btnGuide = New-Button 306 278 131 34 'Co-op guide'
-$btnLogs = New-Button 449 278 131 34 'Send logs to host'
-$foot = New-Label 20 322 560 20 'Ask the host for the server address and password. Something wrong? Click Send logs to host.' (New-Object System.Drawing.Font('Segoe UI', 8.5))
+$btnHost = New-Button 20 278 270 34 'Host this session'
+$btnVoice = New-Button 310 278 270 34 'AI voice relay'
+$btnFolder = New-Button 20 320 176 34 'Open folder'
+$btnGuide = New-Button 212 320 176 34 'Co-op guide'
+$btnLogs = New-Button 404 320 176 34 'Send logs to host'
+$foot = New-Label 20 364 560 20 'Ask the host for the server address and password. Something wrong? Click Send logs to host.' (New-Object System.Drawing.Font('Segoe UI', 8.5))
 $foot.ForeColor = [System.Drawing.Color]::Gray
 
 $green = [System.Drawing.Color]::FromArgb(24, 128, 56)
@@ -429,15 +440,54 @@ function Restart-Launcher {
 
 $btnUpdate.Add_Click({ Start-Update })
 
+# Before Play: only the other player's PC runs Mantella.exe, and an update that reinstalls Mantella brings this PC's copy
+# back. Then start the voice relay, if it was set up here (or this PC hosts), so the AI NPC voices reach this PC. A relay
+# facing the wrong way for this session (waiting for a PC that now hosts, or the reverse) is swapped. None of this may
+# stop Play. Returns what the person should know, or nothing.
+function Initialize-Voice {
+    if ($TestGameExe) { Write-AfterLog 'test: Mantella.exe and the voice relay left alone (-TestGameExe)'; return }
+    $mirror = Join-Path $Root 'tools\mantella_mirror.py'
+    $warn = $null
+    try {
+        $si = New-NoConsole (Get-Python) ('-I -X utf8 "{0}" hide-backend' -f $mirror)
+        $si.RedirectStandardOutput = $true
+        $si.RedirectStandardError = $true
+        $p = [System.Diagnostics.Process]::Start($si)
+        $err = $p.StandardError.ReadToEndAsync()
+        $out = $p.StandardOutput.ReadToEnd()
+        [void]$p.WaitForExit(30000)
+        Write-AfterLog ('before Play: ' + ($out + $err.Result).Trim())
+        if ($p.ExitCode -ne 0) { $warn = 'Could not hide this PC''s Mantella.exe (see .work\after-game.log).' }
+    } catch {
+        Write-AfterLog "before Play: hide-backend failed: $($_.Exception.Message)"
+        $warn = 'Could not hide this PC''s Mantella.exe (see .work\after-game.log).'
+    }
+    try {
+        $hosting = (Get-Server).Count -gt 0
+        $right = 0
+        foreach ($r in (Get-Relay)) {
+            if ([bool](Test-Listening $r) -eq $hosting) { $right++ }
+            else { Stop-Process -Id $r.ProcessId -Force; Write-AfterLog "before Play: stopped the voice relay (pid $($r.ProcessId)): it faced the other way" }
+        }
+        if ($right -eq 0 -and ($hosting -or (Test-Path -LiteralPath $MirrorState))) { Start-Voice }
+    } catch {
+        Write-AfterLog "before Play: the voice relay did not start: $($_.Exception.Message)"
+        $warn = 'The AI voice relay did not start: click AI voice relay.'
+    }
+    return $warn
+}
+
 function Start-Game {
     if ((Get-Game).Count -gt 0) { return }
     Close-Helpers
+    $voiceWarn = Initialize-Voice
     if ($TestGameExe) {
         Write-AfterLog 'test: Mod Organizer not started (-TestGameExe)'
         $lblNote.Text = 'Test: Mod Organizer is not started; start the stand-in game.'
     } else {
         Start-Process -FilePath $Mo2 -WorkingDirectory (Split-Path -Parent $Mo2) -ArgumentList @('-p', 'Coop', '"moshortcut://:Skyrim Together Reborn"')
         $lblNote.Text = 'Starting Skyrim Together through Mod Organizer ...'
+        if ($voiceWarn) { $lblNote.Text = $voiceWarn }
     }
     $ui.launchedAt = Get-Date
     $ui.gameSeen = $false
@@ -468,7 +518,8 @@ function Start-Voice {
     if ((Get-Relay).Count -gt 0) { $lblNote.Text = 'The AI voice relay is already running in its own window.'; return }
     $mirror = Join-Path $Root 'tools\mantella_mirror.py'
     $args2 = @('-I', "`"$mirror`"", 'join')
-    if (-not (Test-Path -LiteralPath $MirrorState)) {
+    if ((Get-Server).Count -gt 0) { $args2 += '--listen' }   # this PC hosts: wait for the other player's Mantella
+    elseif (-not (Test-Path -LiteralPath $MirrorState)) {
         Add-Type -AssemblyName Microsoft.VisualBasic
         $hostAddr = [Microsoft.VisualBasic.Interaction]::InputBox(
             "The host's address (the same one you connect Skyrim Together to). The relay window then asks for the server password once; it is remembered after that.",
@@ -480,6 +531,21 @@ function Start-Voice {
     $lblNote.Text = 'Voice relay started in its own window: leave it open while you play.'
 }
 $btnVoice.Add_Click({ Start-Voice })
+
+# Host this session: its own window, with the steps, the server and the invite
+function Open-Hosting {
+    if (-not (Test-Path -LiteralPath $HostPs1)) {
+        [void][System.Windows.Forms.MessageBox]::Show($form, 'tools\friend-host.ps1 is missing. Click Update first.', $Title)
+        return
+    }
+    if (-not $ui.installed) {
+        [void][System.Windows.Forms.MessageBox]::Show($form, 'Skyrim Co-op is not installed yet. Click Update first.', $Title)
+        return
+    }
+    try { [void][SkyCoopFriend.Win]::AllowSetForegroundWindow(-1) } catch {}
+    [void][System.Diagnostics.Process]::Start((New-NoConsole $PsExe "-NoLogo -NoProfile -ExecutionPolicy Bypass -File `"$HostPs1`""))
+}
+$btnHost.Add_Click({ Open-Hosting })
 
 function Open-Folder { Start-Process -FilePath 'explorer.exe' -ArgumentList "`"$Root`"" }
 $btnFolder.Add_Click({ Open-Folder })
@@ -610,6 +676,7 @@ function Add-MenuItem([string]$Text, [scriptblock]$OnClick) {
 }
 # the status rows open the window too
 $miTitle = Add-MenuItem 'Skyrim Co-op' { Show-Launcher }
+$miServer = Add-MenuItem 'Server' { Open-Hosting }
 $miRelay = Add-MenuItem 'AI voice relay' { Show-Launcher }
 $miHost = Add-MenuItem 'Host' { Show-Launcher }
 [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
@@ -658,9 +725,17 @@ function Set-TrayText([string]$Text) {
 function New-Line([string]$Text, [string]$Level) { return @{ text = $Text; level = $Level } }
 function Get-TrayLines {
     $l = @{}
-    $l.relayRunning = (Get-Relay).Count -gt 0
-    $l.connected = $l.relayRunning -and (Test-RelayConnected (Get-RelayPort))
+    $l.serverOn = (Get-Server).Count -gt 0
+    if ($l.serverOn) { $ui.hosting = $true }
+    if ($l.serverOn) { $l.server = New-Line 'Server: running on this PC' 'ok' }
+    else { $l.server = New-Line 'Server: stopped. Host this session starts it' 'warn' }   # shown only when this PC was hosting
+    $relays = Get-Relay
+    $waiting = @($relays | Where-Object { Test-Listening $_ }).Count -gt 0
+    $l.relayRunning = $relays.Count -gt 0
+    $port = $RelayPort; if (-not $waiting) { $port = Get-RelayPort }
+    $l.connected = $l.relayRunning -and (Test-RelayConnected $port $waiting)
     if ($l.connected) { $l.relay = New-Line 'AI voice relay: connected to the host' 'ok' }
+    elseif ($waiting) { $l.relay = New-Line 'AI voice relay: waiting for the other player' 'info' }
     elseif ($l.relayRunning) { $l.relay = New-Line 'AI voice relay: not connected to the host' 'warn' }
     elseif (Test-Path -LiteralPath $MirrorState) { $l.relay = New-Line 'AI voice relay: off (no AI NPC voices)' 'warn' }
     else { $l.relay = New-Line 'AI voice relay: not set up' 'info' }
@@ -678,19 +753,27 @@ function Update-Tray {
     # the dot: gray while Skyrim starts, otherwise orange if the relay or an update needs a look
     $level = 'ok'
     if (-not $ui.gameSeen) { $level = 'info' }
-    elseif ($l.relay.level -eq 'warn' -or $l.host.level -eq 'warn') { $level = 'warn' }
+    elseif ($l.relay.level -eq 'warn' -or $l.host.level -eq 'warn' -or ($ui.hosting -and -not $l.serverOn)) { $level = 'warn' }
     if ($level -ne $ui.trayLevel) { $tray.Icon = Get-TrayIcon $level; $ui.trayLevel = $level; Write-Trace "tray dot: $level" }
 
     $head = 'Skyrim Co-op: playing'
     if (-not $ui.gameSeen) { $head = 'Skyrim Co-op: starting Skyrim ...' }
     $miTitle.Text = $head
+    $miServer.Visible = $ui.hosting
+    $miServer.Text = $l.server.text; $miServer.Image = Get-DotImage $l.server.level
     $miRelay.Text = $l.relay.text; $miRelay.Image = Get-DotImage $l.relay.level
     $miHost.Text = $l.host.text; $miHost.Image = Get-DotImage $l.host.level
     $miVoice.Visible = -not $l.relayRunning
-    Set-TrayText ((@($head, $l.relay.text, $l.host.text)) -join "`n")
+    $tip = @($head, $l.relay.text, $l.host.text)
+    if ($ui.hosting) { $tip = @($head, $l.server.text, $l.relay.text) }
+    Set-TrayText ($tip -join "`n")
 
     # Say so when the voice relay connects or drops (not for what it was when the icon appeared)
-    if ($null -eq $ui.seen) { $ui.seen = @{ connected = $l.connected }; $ui.relayRun = 0; return }
+    if ($null -eq $ui.seen) { $ui.seen = @{ connected = $l.connected; server = $l.serverOn }; $ui.relayRun = 0; return }
+    if ($ui.seen.server -and -not $l.serverOn) {
+        Show-Balloon 'show' 'Skyrim Co-op: the server stopped' 'The other player has been disconnected. Click here, then Host this session > Start hosting.' 'Warning' 15000
+    }
+    $ui.seen.server = $l.serverOn
     if ($l.connected -ne $ui.seen.connected) {
         $ui.relayRun++
         if ($ui.relayRun -ge 2) {   # the same twice in a row, so a blip says nothing
@@ -733,6 +816,7 @@ function Show-Launcher {
 function Enter-Tray([bool]$Hide) {
     if (-not $ui.tray) {
         $ui.tray = $true
+        $ui.hosting = $false
         $ui.seen = $null; $ui.relayRun = 0; $ui.trayLevel = $null; $ui.gameGone = 0
         $ui.availSeen = $null
         if ($ui.checkData -and $ui.checkData.available) { $ui.availSeen = [string]$ui.checkData.latest }   # known before Skyrim started
@@ -762,6 +846,7 @@ function Exit-Tray {
             }
         } catch {}
         if ($crash) { $lblNote.Text = "Skyrim crashed at $when. Click Send logs to host so the host can see why." }
+        elseif ((Get-Server).Count -gt 0) { $lblNote.Text = "Skyrim closed at $when. Your server is still running: Host this session > Stop hosting when you are both done." }
         else { $lblNote.Text = "Skyrim closed at $when." }
     }
     $ui.keepNote = $true

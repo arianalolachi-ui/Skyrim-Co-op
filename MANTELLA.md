@@ -51,9 +51,21 @@ python -I tools\mantella_mirror.py join 10.147.x.x --save
 Use the host's address (the one you connect to in Skyrim Together) and type
 the Skyrim Together server password when asked. `--save` remembers both, so
 later sessions are just `python -I tools\mantella_mirror.py join`. Leave the
-window open. It shows `got ...` for every line. The first run renames the
+window open. It shows `got ...` for every line. Once it is set up, **Play** in the
+launcher starts it for you. The first run renames the
 friend's own `Mantella.exe` to `Mantella.exe.mohidden` on purpose: only the
-host runs the backend. That file is outside the co-op fingerprint.
+host runs the backend. That file is outside the co-op fingerprint. **Play** checks
+this every time, because an update that reinstalls Mantella brings the file back.
+
+**When the friend hosts the session** (COOP_GUIDE.md, "When player 2 hosts"),
+Mantella still runs on the 4090 PC, and only the relay's direction turns around: the
+friend's PC waits on TCP 10579 and the 4090 PC connects out to it. **Host this
+session** and **Join friend** start the right one on each side. By hand:
+```powershell
+python -I tools\mantella_mirror.py join --listen                   # friend, on the PC running the server
+python -I tools\mantella_mirror.py host --to 203.0.113.7 --save    # 4090 PC: the friend's address; asks for their server password
+```
+Either relay can start first; it keeps trying.
 
 ## Talking to NPCs
 

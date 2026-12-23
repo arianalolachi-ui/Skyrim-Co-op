@@ -176,14 +176,43 @@ Tell the person:
   after each save load and after a dropped connection, and the host's game
   puts them in the party ("Auto-join and auto-party" in `COOP_GUIDE.md`).
   Clicking Disconnect pauses it until they connect by hand again.
-- AI NPC voices (Mantella, see `MANTELLA.md`): before connecting, they click
-  **AI voice relay** in the launcher. The first time, it asks for the host's
-  address, and the relay window asks for the server password. They type it
-  themselves; you don't handle it. They leave that window open while playing.
-  Its first run renames this PC's `Mantella.exe` to `Mantella.exe.mohidden` on
-  purpose: only the host runs Mantella. That rename and the voice files it
+- When the host can't host, this PC can: **Host this session** in the
+  launcher ("Hosting from this PC" below).
+- AI NPC voices (Mantella, see `MANTELLA.md`): the first time, before
+  connecting, they click **AI voice relay** in the launcher. It asks for the
+  host's address, and the relay window asks for the server password. They type
+  it themselves; you don't handle it. After that **Play** starts it. They leave
+  that window open while playing. It (and Play, every time, because an update
+  can bring the file back) renames this PC's `Mantella.exe` to
+  `Mantella.exe.mohidden` on purpose: only the host's PC runs Mantella. That rename and the voice files it
   writes are the only expected changes under `MO2\mods`, and both are outside
   the fingerprint.
+
+## Hosting from this PC
+For a session the usual host can't host (a phone hotspot blocks incoming
+connections). The person clicks **Host this session** in the launcher and
+follows its four steps; `COOP_GUIDE.md`, "When player 2 hosts", has both
+players' side. To help or check, without a window:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\friend-host.ps1 -Start    # exit 0: hosting, and the address works from outside
+powershell -ExecutionPolicy Bypass -File tools\friend-host.ps1 -Status
+powershell -ExecutionPolicy Bypass -File tools\friend-host.ps1 -Stop
+```
+
+- `-Start` builds `Server\` from this PC's mods (`tools\server_sync.py`; the
+  first time it makes a server password), starts the server, opens UDP+TCP 10578
+  and TCP 10579 in the router through UPnP (`tools\upnp.ps1`), and starts the
+  voice relay waiting for the host's PC (`mantella_mirror.py join --listen`).
+  Tell the person before you run it: it opens ports to their PC.
+- The person answers the Windows Firewall prompts and sends the invite
+  themselves. The password is in it and in `Server\config\STServer.ini`:
+  don't print or post it.
+- `Server\` is outside the fingerprint and updates leave it alone. After an
+  update that changed mods, **Start hosting** rebuilds it.
+- "Your router has no public address of its own": port forwarding can't work on
+  that connection. The fallback is ZeroTier (`COOP_GUIDE.md`, Networking).
+- Mantella still runs only on the host's PC. Never un-hide `Mantella.exe` here.
 
 ## Never do these
 These would make this PC differ from the host, and co-op would refuse or
@@ -242,7 +271,8 @@ co-op risk and source; the host downloads, installs and tests it.
 | Path | What |
 |---|---|
 | `Update.cmd`, `tools/update.ps1` | The installer and updater (above). |
-| `Launcher.cmd`, `tools/launcher.ps1` | The Skyrim Co-op window: Play, Update (opens the setup window), AI voice relay. While Skyrim runs it is a tray icon (dot: green fine, orange relay not connected or host update waiting) and it comes back when the game closes. Before Play and after the game it runs `skymod.py close-helpers` / `tidy-overwrite --close-helpers` (output in `.work\after-game.log`). One launcher at a time; after an update that changed it, it reopens itself. |
+| `Launcher.cmd`, `tools/launcher.ps1` | The Skyrim Co-op window: Play, Update (opens the setup window), Host this session, AI voice relay. While Skyrim runs it is a tray icon (dot: green fine, orange relay not connected, host update waiting, or the server hosted here stopped) and it comes back when the game closes. Before Play it hides `Mantella.exe` (`mantella_mirror.py hide-backend`) and starts the voice relay if it is set up. Before Play and after the game it runs `skymod.py close-helpers` / `tidy-overwrite --close-helpers` (output in `.work\after-game.log`). One launcher at a time; after an update that changed it, it reopens itself. |
+| `tools/friend-host.ps1`, `tools/server_sync.py`, `tools/upnp.ps1` | **Host this session**: runs the server on this PC ("Hosting from this PC"). |
 | `tools/friend.py` | The stages the updater runs. `status` shows them. |
 | `tools/skymod.py`, `tools/skylib/` | The host's installer and checker (`friend.py` calls it). |
 | `modlist/install.json` | Install recipes: archives, FOMOD choices, order. |

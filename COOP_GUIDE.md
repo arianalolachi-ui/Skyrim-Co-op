@@ -35,7 +35,7 @@ Your friend does steps 1, 3 and 4, but connects to **your** address (see Network
 A small script in the Skyrim Together menu (both PCs) does the connecting and the party for you:
 - **After a save loads**, it joins the last server you joined by hand on that PC, with the same password.
 - **When the connection drops** (the server restarts, a network blip), it reconnects by itself: after 3 seconds, then every 30 seconds until it works. The chat says so once; failed tries stay quiet.
-- **Party**: the host's game, the one connected to `127.0.0.1`, starts the party as soon as someone else is online. The server's auto-party setting (`bAutoPartyJoin`) then pulls everyone in, including anyone who reconnects later. Only the host starts parties, because quests sync from the **party leader** and the leader should stay the same. If the leader drops out, the server makes the other player leader for the moment. When the leader comes back, the other player's game hands leadership back. Party invites are accepted by themselves.
+- **Party**: the usual host's game starts the party as soon as someone else is online, also when the other player runs the server for a session. The server's auto-party setting (`bAutoPartyJoin`) then pulls everyone in, including anyone who reconnects later. Only the usual host starts parties, because quests sync from the **party leader** and the leader should stay the same. (Each PC notes once whether the first server it remembered was its own; if the usual host's game hasn't started a party after 45 seconds, the PC running the server does.) If the leader drops out, the server makes the other player leader for the moment. When the leader comes back, the other player's game hands leadership back. Party invites are accepted by themselves.
 
 What pauses it:
 - **Disconnect** (F2): auto-join stays off, even after you restart the game, until you next **Connect** by hand. The house rules below already say to disconnect before loading a save, changing your appearance or starting a new game, and this keeps auto-join out of the way for those.
@@ -49,6 +49,28 @@ Quitting with **Esc > Quit** while connected, or a crash, leaves auto-join on, s
 We use **port forwarding through UPnP**: your router forwards **UDP and TCP 10578** (the server) and **TCP 10579** (the Mantella voice relay) to this PC, and your friend connects to your public IP, `<your public IP>:10578`. `start-server.ps1` checks those three forwards every session and re-adds any that a router reboot or a new LAN address for this PC dropped (`tools\upnp.ps1`; `-Check` only reports). If it warns that the router did not answer UPnP, turn UPnP back on in the router, or add the three forwards by hand. A DHCP reservation for this PC in the router stops the address from changing at all.
 
 Fallback if the router can't forward (for example a carrier-grade NAT): **ZeroTier**. Both install ZeroTier One, the host creates a network at my.zerotier.com, both join it, and the host ticks "Auth" for the friend. The friend then connects to the host's ZeroTier IP, for example `10.147.x.x:10578`.
+
+## When player 2 hosts
+
+Use this when the usual host's connection can't take visitors, for example a phone hotspot: mobile carriers block incoming connections, so nobody can join a server behind one, while joining someone else's works fine. Player 2's PC runs the server for the session and the usual host joins it. Both need the same release installed, and nothing else changes: the usual host still leads the party, and Mantella still runs on the usual host's PC.
+
+**Player 2** (hosts):
+1. Open **Skyrim Co-op** and click **Host this session**.
+2. Click **Start hosting**. If the Windows firewall asks (up to twice: the server and Python), click **Allow**.
+3. Click **Copy invite** and paste it to the other player in Discord. It holds your address and the server password, so send it to nobody else.
+4. Click **Play** in the Skyrim Co-op window and load your save. The first time, join your own server by hand: **F2 > Connect**, address `127.0.0.1:10578`, and the password from the invite. After that the game joins it by itself.
+5. When you are both done: **Host this session > Stop hosting**. Closing the window alone leaves the server running.
+
+**The usual host** (joins):
+1. Copy the invite, open **Skyrim Co-op Host** and click **Join friend**. The invite is filled in for you; click **OK**. It starts Ollama, the voice relay and the game, and no server.
+2. Load your save. The first time, join by hand: **F2 > Connect** with the address and password it shows. After that the game joins it by itself.
+
+**If it doesn't work:**
+- *The router did not open the ports by itself*: turn on UPnP in player 2's router, or forward **UDP 10578** and **TCP 10579** to player 2's PC, then click **Start hosting** again.
+- *Your router has no public address of its own*: their internet provider shares one address between customers, so nobody can connect in there either. Use ZeroTier (above); the invite then uses the ZeroTier address by itself.
+- The invite is made but joining times out: the firewall was not allowed. On player 2's PC open **Allow an app through Windows Firewall** and tick the server ("Multiplayer Server for Bethesda games") for the network type in use.
+
+**Going back to the usual host:** the usual host clicks **Play** as always. Each game still remembers the last server it joined, so both connect by hand once: the usual host to `127.0.0.1:10578`, player 2 to the usual host's address.
 
 ## Starting a new game
 
@@ -112,7 +134,7 @@ may also differ. Everything else must match.
 - **Loading an older save asks to activate "prvti ha waccf - delev.esp":** answer **No**. That plugin is only an input to the Loot Patches; ticking it would make the server refuse you. "No" cancels the load, so load the save from the console instead: press `~`, type `load` and the save's file name without `.ess`, press Enter. Save once; newer saves don't ask.
 - **Your character stops responding to keyboard and mouse (the game keeps running, the camera may start circling you):** the Skyrim Together overlay is holding your input while it's hidden. Press **F2** twice (open and close the Skyrim Together menu), and control comes back. If it doesn't: **Esc**, click inside the game window, then the console command `EnablePlayerControls`. What sets it off isn't logged; Alt-Tab, or clicking another window while the menu or chat is open, is the likely cause. Seen on 2026-12-10, a few minutes after connecting, during a fight.
 - **"Failed to load Skyrim Address Library" from Skyrim Together:** `SkyrimTogether.exe` was started outside Mod Organizer, so it can't see the Address Library mod. Close it and start the game with **Play** in the Skyrim Co-op launcher.
-- **The server says it started but your friend can't connect:** run `pwsh -File tools\upnp.ps1 -Check` (see Networking).
+- **The server says it started but your friend can't connect:** run `pwsh -File tools\upnp.ps1 -Check` (see Networking). On a phone hotspot nobody can connect to you at all: see [When player 2 hosts](#when-player-2-hosts).
 - **The chat keeps saying `[Auto-join] Can't reach ...`:** either the server isn't running, or it's trying an old address (it uses the last server you joined by hand on that PC). Press F2: **Disconnect** stops the tries, and **Connect** to the right address makes that the one it remembers.
 - **The party leader changed:** the leader dropped out for a moment. Their game rejoins on its own, and leadership goes back to them when it does. If the host shows as a plain member anyway: F2 > Player Manager, and the current leader picks **Make leader** on the host.
 - **Before adding or removing any mod:** follow [CHANGE_PROCESS.md](CHANGE_PROCESS.md).

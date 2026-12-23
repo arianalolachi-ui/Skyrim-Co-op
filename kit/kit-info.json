@@ -1,8 +1,8 @@
 {
-  "kit_id": "20261210-2032-81ded0e298a8",
-  "host_fingerprint": "81ded0e298a8",
-  "built": "2026-12-10T20:32:54",
-  "notes": "Launcher: while you play it sits by the clock as an icon (green = fine, orange = AI voice relay not connected or a new update), and comes back when Skyrim closes. Update now opens the update window. Tidies Skyrim Together leftovers before and after playing.",
+  "kit_id": "20261222-1911-bf306bdd198a",
+  "host_fingerprint": "bf306bdd198a",
+  "built": "2026-12-22T19:11:23",
+  "notes": "You can host now: click Host this session, then Start hosting, and send the invite with Copy invite. Play now hides this PC's copy of Mantella and starts the AI voice relay by itself (your pull request #5). The co-op guide has the steps under When player 2 hosts.",
   "overrides": [
     "SSE Engine Fixes/SKSE/Plugins/EngineFixes_SNCT.ini",
     "Skyrim Souls RE/SKSE/Plugins/SkyrimSoulsRE.ini"

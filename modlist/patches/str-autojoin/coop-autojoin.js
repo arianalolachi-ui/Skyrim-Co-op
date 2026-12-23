@@ -9,9 +9,11 @@
  *  - Reconnects by itself whenever the connection drops (server restart, network blip), trying again
  *    every 30 s until it works. STR's own "reconnect 5 times" never runs in 1.8.4: the game sends the
  *    disconnect event without the flag the menu checks.
- *  - Party: the host's game (the one connected to this PC's own address, 127.x/localhost) starts the party
- *    when someone else is online and it has none, so the host leads, and the server (bAutoPartyJoin)
- *    pulls everyone else in, now and later. Quests sync from the leader, so if the leader drops out and
+ *  - Party: the usual leader's game starts the party when someone else is online and it has none, so the
+ *    same player leads every session, whoever runs the server, and the server (bAutoPartyJoin) pulls
+ *    everyone else in, now and later. The usual leader is the PC whose first remembered server was its own
+ *    (127.x/localhost); that is noted once and kept. If the leader's game hasn't started a party after
+ *    45 s, the PC that runs the server does. Quests sync from the leader, so if the leader drops out and
  *    the server hands leadership to someone else, that player's game gives it back when the leader
  *    returns. Party invites are accepted.
  * What pauses it:
@@ -39,9 +41,11 @@
   var TEST = window.COOP_AUTOJOIN_TEST || null;
   var TARGET_KEY = TEST ? "coop-autojoin.test-target" : "coop-autojoin.target";
   var PAUSED_KEY = TEST ? "coop-autojoin.test-paused" : "coop-autojoin.paused";
+  var LEADS_KEY = TEST ? "coop-autojoin.test-leads" : "coop-autojoin.leads";   // "1": this PC's player leads the party
   var FIRST_JOIN_DELAY = 15000;                   // after a save loads: let the world settle first
   var RETRY_DELAYS = [3000, 10000, 20000, 30000]; // then every 30 s
   var PARTY_DELAY = 6000;                         // lets the server's own auto-join arrive first
+  var PARTY_FALLBACK_DELAY = 45000;               // the server's PC, when the usual leader hasn't started one
   var ATTEMPT_TIMEOUT = 60000;                    // an attempt that never reports back (normally ~10 s)
   var FATAL = {
     wrong_password: "the server refused the password",
@@ -195,9 +199,25 @@
     return t.host + ":" + t.port;
   }
 
-  function isHost() {   // connected to a server on this same PC
-    var h = s.current ? String(s.current.host).toLowerCase() : "";
+  function isOwnPc(host) {
+    var h = String(host).toLowerCase();
     return /^127\./.test(h) || h === "localhost" || h === "::1" || h === "[::1]";
+  }
+
+  function isHost() {   // connected to a server on this same PC
+    return !!s.current && isOwnPc(s.current.host);
+  }
+
+  // Who leads is settled by the first server this PC remembers, and stays: the player who hosted from the start keeps
+  // leading when the other one runs the server for a session (one leader for the whole playthrough).
+  function settleLeader(target) {
+    if (target && stored(LEADS_KEY) === null) {
+      store(LEADS_KEY, isOwnPc(target.host) ? "1" : "0");
+    }
+  }
+
+  function leads() {
+    return stored(LEADS_KEY) === "1";
   }
 
   // ---------------------------------------------------------------- connecting
@@ -284,13 +304,13 @@
 
   function scheduleParty(delay) {
     clearParty();
-    s.partyTimer = setTimeout(partyCheck, delay);
+    s.partyTimer = setTimeout(partyCheck, delay || (leads() ? PARTY_DELAY : PARTY_FALLBACK_DELAY));
   }
 
   function partyCheck() {
     s.partyTimer = null;
-    if (!s.connected || s.party || s.partyOff || s.partyTries >= 3 || !isHost()) {
-      return;   // only the host starts parties, so the host leads
+    if (!s.connected || s.party || s.partyOff || s.partyTries >= 3 || !(leads() || isHost())) {
+      return;   // only the usual leader starts parties, or else the server's PC after a wait
     }
     if (Object.keys(s.players).length === 0) {
       return;   // alone: the next player to arrive triggers it
@@ -393,9 +413,10 @@
     s.partyTries = 0;
     leftParty();
     if (a && a.target) {
+      settleLeader(a.target);
       saveTarget(a.target);
     }
-    scheduleParty(PARTY_DELAY);
+    scheduleParty();
   }, true);
 
   register("disconnect", function () {
@@ -450,7 +471,7 @@
     tryHandback();
     if (s.connected && !s.party) {
       s.partyTries = 0;
-      scheduleParty(PARTY_DELAY);
+      scheduleParty();
     }
   }, true);
 
@@ -492,5 +513,6 @@
     }, 1500);
   }, true);
 
+  settleLeader(readTarget());   // before this session joins anywhere else
   log("loaded");
 })();

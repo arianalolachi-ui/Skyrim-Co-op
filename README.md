@@ -56,7 +56,8 @@ Open **Skyrim Co-op** on your desktop:
 |---|---|
 | **Play** | Starts Skyrim Together through Mod Organizer. Never start Skyrim from Steam. |
 | **Update** | Gets the host's latest changes, installs them and checks your PC again. |
-| **AI voice relay** | Lets you hear the host's AI-voiced NPCs (Mantella). Start it before you connect and leave its window open. The first time, it asks for the host's address and the server password. |
+| **Host this session** | Runs the server on your PC, for when the host can't (see below). |
+| **AI voice relay** | Lets you hear the host's AI-voiced NPCs (Mantella). The first time, start it before you connect: it asks for the host's address and the server password. After that **Play** starts it for you. Leave its window open. |
 | **Open folder** / **Co-op guide** | The install folder, and how to play together (connecting, house rules). |
 
 The window shows whether your PC matches the host and whether the host has
@@ -68,6 +69,21 @@ or the host published an update while you play (update after the session).
 Hover over it for details, click it to open the window, right-click it for a
 menu (**Exit launcher** quits). When Skyrim closes, the window comes back. If
 the icon hides behind the **^** arrow, drag it onto the taskbar once.
+
+### Hosting from your PC
+When the host can't host (they are on a phone hotspot, for example), you can:
+1. Click **Host this session**, then **Start hosting**. If the Windows firewall
+   asks (up to twice), click **Allow**.
+2. Click **Copy invite** and paste it to the host in Discord. Send it to nobody
+   else: it holds your address and the server password.
+3. Click **Play** and load your save. The first time, join your own server by
+   hand: **F2 > Connect**, address `127.0.0.1:10578`, and the password from the
+   invite. After that the game joins it by itself.
+4. When you are both done, click **Stop hosting**.
+
+The window says what to do if your router doesn't let players in. The co-op
+guide has the rest, under **When player 2 hosts**. To play on the host's server
+again, join it by hand once with their address.
 
 You may lower graphics: the screen resolution, the quality settings, and the
 Community Shaders menu in game (End key). Updates keep your graphics settings.
