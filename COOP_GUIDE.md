@@ -52,7 +52,9 @@ Fallback if the router can't forward (for example a carrier-grade NAT): **ZeroTi
 
 ## When player 2 hosts
 
-Use this when the usual host's connection can't take visitors, for example a phone hotspot: mobile carriers block incoming connections, so nobody can join a server behind one, while joining someone else's works fine. Player 2's PC runs the server for the session and the usual host joins it. Both need the same release installed, and nothing else changes: the usual host still leads the party, and Mantella still runs on the usual host's PC.
+Use this when the usual host's connection can't take visitors, for example a phone hotspot: mobile carriers block incoming connections, so nobody can join a server behind one, while joining someone else's works fine. Player 2's PC runs the server for the session and the usual host joins it. Both need the same release installed, and the usual host still leads the party.
+
+**The AI voices (Mantella)** can run on player 2's PC too, so that it hosts everything. It needs a graphics card with 16 GB and a setup player 2's Claude does once: `CLAUDE.md` in player 2's folder, "Hosting from this PC". Then **player 2 is the one who talks to the NPCs**, with their microphone, and enters an area first when they want to talk to someone there. Both players hear the answers. Without that setup, Mantella keeps running on the usual host's PC, and the usual host does the talking. The invite tells the other launcher which of the two it is.
 
 **Player 2** (hosts):
 1. Open **Skyrim Co-op** and click **Host this session**.
@@ -62,7 +64,7 @@ Use this when the usual host's connection can't take visitors, for example a pho
 5. When you are both done: **Host this session > Stop hosting**. Closing the window alone leaves the server running.
 
 **The usual host** (joins):
-1. Copy the invite, open **Skyrim Co-op Host** and click **Join friend**. The invite is filled in for you; click **OK**. It starts Ollama, the voice relay and the game, and no server.
+1. Copy the invite, open **Skyrim Co-op Host** and click **Join friend**. The invite is filled in for you; click **OK**. It starts the voice relay and the game, and no server (and Ollama, if the voices run on this PC).
 2. Load your save. The first time, join by hand: **F2 > Connect** with the address and password it shows. After that the game joins it by itself.
 
 **If it doesn't work:**

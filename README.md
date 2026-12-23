@@ -71,7 +71,16 @@ menu (**Exit launcher** quits). When Skyrim closes, the window comes back. If
 the icon hides behind the **^** arrow, drag it onto the taskbar once.
 
 ### Hosting from your PC
-When the host can't host (they are on a phone hotspot, for example), you can:
+When the host can't host (they are on a phone hotspot, for example), you can,
+and your PC can run everything, the AI-voiced NPCs included. That needs a
+graphics card with 16 GB of memory and a one-time setup. Click **Update** first,
+then open Claude Code in this folder and paste:
+
+> Set up this PC to host our Skyrim co-op, including the AI voices. Follow
+> "Hosting from this PC" in CLAUDE.md, and tell me when I need to do something.
+
+Without that setup you can still host; the voices then keep coming from the
+host's PC. To play:
 1. Click **Host this session**, then **Start hosting**. If the Windows firewall
    asks (up to twice), click **Allow**.
 2. Click **Copy invite** and paste it to the host in Discord. Send it to nobody
@@ -79,7 +88,10 @@ When the host can't host (they are on a phone hotspot, for example), you can:
 3. Click **Play** and load your save. The first time, join your own server by
    hand: **F2 > Connect**, address `127.0.0.1:10578`, and the password from the
    invite. After that the game joins it by itself.
-4. When you are both done, click **Stop hosting**.
+4. When your PC runs the voices, you are the one who talks to the NPCs, with
+   your microphone. Go into an area first when you want to talk to someone
+   there, or the other player won't hear them.
+5. When you are both done, click **Stop hosting**.
 
 The window says what to do if your router doesn't let players in. The co-op
 guide has the rest, under **When player 2 hosts**. To play on the host's server

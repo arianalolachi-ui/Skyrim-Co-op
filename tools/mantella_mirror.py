@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
 """Shared Mantella dialogue for Skyrim Together co-op.
 
-Mantella (AI NPC conversations) runs only on the host PC: Mantella.exe plus a
-local Ollama model on the host's GPU. When an NPC speaks, Skyrim Together sends
+Mantella (AI NPC conversations) runs on one PC only, the "voices PC": Mantella.exe plus a
+local Ollama model on its GPU. That is the usual host's PC, or the friend's while the friend
+hosts and has set it up (setup-host). "host" makes this PC the voices PC, "join" the other one. When an NPC speaks, Skyrim Together sends
 the partner only the *path* of the voice file (DialogueRequest), and the
 partner's game plays that path from its own disk. Mantella reuses two voice-file
 slots for every line, so this tool copies each new line from the host to the
 friend the moment Mantella writes it. The friend's game then plays the same
 audio (and lip sync) the host hears, and STR syncs the subtitle text itself.
 
-  python -I tools/mantella_mirror.py setup-host        # host, once: Mantella config.ini + Ollama model
-  python -I tools/mantella_mirror.py check             # host: is everything ready?
+  python -I tools/mantella_mirror.py setup-host [--pull]  # voices PC, once: Mantella config.ini + Ollama model
+  python -I tools/mantella_mirror.py check [--reply]   # voices PC: is everything ready? (--reply: also time an answer)
   python -I tools/mantella_mirror.py host              # host, every session: serve voice lines (TCP 10579)
   python -I tools/mantella_mirror.py join HOST [--save]  # friend, every session: receive them
   python -I tools/mantella_mirror.py hide-backend      # friend: keep this PC's own Mantella.exe from starting (Play runs it)
+  python -I tools/mantella_mirror.py show-backend      # bring this PC's Mantella.exe back (host does it by itself)
   python -I tools/mantella_mirror.py boost IN.wav [OUT.wav]  # measure (and raise) one line's loudness
 
-When the friend runs the Skyrim Together server instead, Mantella still runs on the 4090 PC, and only the direction
-the relay connects in turns around, because then the friend's PC is the one that can be reached from outside:
+When the friend runs the Skyrim Together server and the voices, the roles swap: "host" there, "join" on the usual host's
+PC. When the friend runs only the server, Mantella stays on the usual host's PC, and the direction the relay connects in
+turns around, because then the friend's PC is the one that can be reached from outside:
   python -I tools/mantella_mirror.py host --to FRIEND [--save]  # Mantella PC: connect out and send voice lines
   python -I tools/mantella_mirror.py join --listen     # friend, on the PC running the server: wait for them
 
@@ -70,6 +73,7 @@ FILES = tuple(slot + ext for slot in SLOTS for ext in (".wav", ".lip"))
 PORT = 10579  # next to Skyrim Together's 10578
 MAGIC = b"MMIR1"
 MAGIC_PUSH = b"MMIR1P"  # the friend listens and the Mantella PC connects (the friend runs the game server)
+VOICES_STATE = PROJECT / ".work" / "mantella_voices.json"  # setup-host worked here: this PC can be the voices PC
 MAX_FILE = 32 * 1024 * 1024
 POLL = 0.01
 SETTLE = 0.015
@@ -593,12 +597,13 @@ def cmd_host(a) -> int:
     if secret is None:
         print(f"No Skyrim Together password found in {STR_INI}; pass --password.")
         return 2
+    try:
+        show_backend()   # hidden while this PC only received the voices
+    except OSError as e:
+        print(f"Could not bring Mantella.exe back: {e}")
+        return 2
     if not MANTELLA_EXE.exists():
-        hidden = MANTELLA_EXE.with_name(MANTELLA_EXE.name + HIDDEN_SUFFIX)
-        if hidden.exists():
-            print(f"Mantella.exe is hidden on this PC ({hidden.name}). The host needs it: un-hide it in MO2 or rename it back.")
-        else:
-            print(f"Mantella is not installed at {MOD_DIR}.")
+        print(f"Mantella is not installed at {MOD_DIR}.")
         return 2
     dirs = [Path(d) for d in a.watch] if a.watch else voice_dirs()
     extra = [str(d.relative_to(MO2)) for d in dirs[2:]] if not a.watch else []
@@ -805,23 +810,43 @@ def write_atomic(target: Path, data: bytes) -> None:
             time.sleep(0.02)
 
 
+def show_backend() -> bool:
+    """Bring Mantella.exe back on the PC that runs the voices. True when it was hidden."""
+    hidden = MANTELLA_EXE.with_name(MANTELLA_EXE.name + HIDDEN_SUFFIX)
+    if not hidden.exists():
+        return False
+    if MANTELLA_EXE.exists():   # an update reinstalled it: the hidden one is the old copy
+        hidden.unlink()
+        return False
+    hidden.rename(MANTELLA_EXE)
+    log("brought Mantella.exe back: this PC runs the AI voices")
+    return True
+
+
+def cmd_show_backend(a) -> int:
+    try:
+        show_backend()
+    except OSError as e:
+        print(f"Could not bring Mantella.exe back: {e}")
+        return 1
+    print("Mantella.exe is ready on this PC" if MANTELLA_EXE.exists() else "Mantella is not installed on this PC")
+    return 0
+
+
 def hide_backend() -> None:
-    if not KIT_INFO.exists():
-        log("this is the Mantella PC (not the friend's kit folder): Mantella.exe left alone")
-        return
     hidden = MANTELLA_EXE.with_name(MANTELLA_EXE.name + HIDDEN_SUFFIX)
     if MANTELLA_EXE.exists():
         if hidden.exists():
             hidden.unlink()
         MANTELLA_EXE.rename(hidden)
-        log("hid Mantella.exe on this PC (only the host runs the backend; outside the co-op fingerprint)")
+        log("hid Mantella.exe on this PC (the other PC runs the voices; outside the co-op fingerprint)")
 
 
 def cmd_hide_backend(a) -> int:
     """Friend, before every game start: an update that reinstalls Mantella brings Mantella.exe back.
 
-    The friend's PC is known by its kit folder, not by whether it runs a Skyrim Together server: when the friend hosts
-    the session, Mantella still runs on the other PC only.
+    The friend's PC is known by its kit folder, not by whether it runs a Skyrim Together server. Its launcher runs
+    show-backend instead while that PC hosts with the voices set up.
     """
     if not KIT_INFO.exists():
         print("This is the PC that runs Mantella (there is no kit folder here), so it needs Mantella.exe: left alone.")
@@ -1046,7 +1071,31 @@ def ollama_models() -> dict[str, dict]:
     return {m["name"]: m for m in ollama_request("/api/tags", timeout=10).get("models", [])}
 
 
-def ensure_ollama_model() -> bool:
+def pull_base_model() -> bool:
+    """Download the base model through Ollama's API: the ollama command may not be on PATH right after its install."""
+    print(f"Downloading {OLLAMA_BASE_MODEL} (6.6 GB) through Ollama ...")
+    req = urllib.request.Request(OLLAMA + "/api/pull", data=json.dumps({"model": OLLAMA_BASE_MODEL}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    shown = -10
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            for raw in r:
+                msg = json.loads(raw)
+                if "error" in msg:
+                    print(f"Ollama could not download it: {msg['error']}")
+                    return False
+                total, now = msg.get("total") or 0, msg.get("completed") or 0
+                if total > 1e9 and 100 * now / total >= shown + 10:
+                    shown = int(100 * now / total)
+                    print(f"  {shown}%", flush=True)
+                if msg.get("status") == "success":
+                    return True
+    except (OSError, ValueError) as e:
+        print(f"The download stopped: {e}. Run setup-host --pull again: it continues where it stopped.")
+    return False
+
+
+def ensure_ollama_model(pull: bool = False) -> bool:
     try:
         models = ollama_models()
     except (OSError, ValueError) as e:
@@ -1056,21 +1105,23 @@ def ensure_ollama_model() -> bool:
         print(f"Ollama model {OLLAMA_MODEL}: present")
         return True
     if not any(n == OLLAMA_BASE_MODEL or n == OLLAMA_BASE_MODEL + ":latest" for n in models):
-        print(f"Ollama has no {OLLAMA_BASE_MODEL}. Run: ollama pull {OLLAMA_BASE_MODEL}")
-        return False
-    mf = PROJECT / ".work" / "Modelfile.mantella"
-    mf.parent.mkdir(parents=True, exist_ok=True)
-    mf.write_text(f"FROM {OLLAMA_BASE_MODEL}\nPARAMETER num_ctx {OLLAMA_CTX}\n", encoding="utf-8")
-    r = subprocess.run(["ollama", "create", OLLAMA_MODEL, "-f", str(mf)], capture_output=True, text=True)
-    if r.returncode != 0:
-        print(f"ollama create failed:\n{r.stdout}{r.stderr}")
+        if not pull:
+            print(f"Ollama has no {OLLAMA_BASE_MODEL}. Run setup-host --pull (a 6.6 GB download).")
+            return False
+        if not pull_base_model():
+            return False
+    try:
+        ollama_request("/api/create", {"model": OLLAMA_MODEL, "from": OLLAMA_BASE_MODEL,
+                                       "parameters": {"num_ctx": OLLAMA_CTX}, "stream": False})
+    except (OSError, ValueError) as e:
+        print(f"Ollama could not create {OLLAMA_MODEL}: {e}")
         return False
     print(f"Ollama model {OLLAMA_MODEL}: created ({OLLAMA_BASE_MODEL} with a {OLLAMA_CTX}-token context)")
     return True
 
 
 def cmd_setup_host(a) -> int:
-    ok = ensure_ollama_model()
+    ok = ensure_ollama_model(a.pull)
     p = mantella_config_path()
     p.parent.mkdir(parents=True, exist_ok=True)
     before = p.read_text(encoding="utf-8", errors="replace") if p.exists() else ""
@@ -1082,7 +1133,28 @@ def cmd_setup_host(a) -> int:
         print(f"Mantella config written: {p}")
     else:
         print(f"Mantella config already set: {p}")
+    if ok:
+        save_state({"ready": True}, VOICES_STATE)   # the launchers read this: hosting here now includes the voices
+        print("This PC can run the AI voices.")
     return 0 if ok else 1
+
+
+def reply_test(model: str) -> tuple[bool, str]:
+    """Load the model and time one short answer, as Mantella asks for it. The first one after a load is the slow one."""
+    try:
+        warm_up(model)
+        t0 = time.time()
+        out = ollama_request("/v1/chat/completions", {
+            "model": model, "max_tokens": 40, "reasoning_effort": "none",
+            "messages": [{"role": "user", "content": "You are an innkeeper in Skyrim. Greet a traveler in one short sentence."}]})
+        took = time.time() - t0
+        said = out["choices"][0]["message"]["content"].strip()
+        run = next((m for m in ollama_request("/api/ps").get("models", []) if m["name"].split(":")[0] == model.split(":")[0]), {})
+    except (OSError, ValueError, KeyError, IndexError) as e:
+        return False, f"the model did not answer: {e}"
+    share = 100 * run.get("size_vram", 0) / run["size"] if run.get("size") else 0
+    text = f"answered in {took:.1f} s, {share:.0f}% on the GPU, {run.get('size_vram', 0) / 1e9:.1f} GB of graphics memory: {said[:120]!r}"
+    return bool(said) and share > 99, text
 
 
 def cmd_check(a) -> int:
@@ -1093,9 +1165,11 @@ def cmd_check(a) -> int:
         problems += 1
         print("  PROBLEM " + msg)
 
-    print("Mantella host check")
+    print("Mantella voices check")
     if MANTELLA_EXE.exists():
         print(f"  ok      Mantella.exe present")
+    elif KIT_INFO.exists() and MANTELLA_EXE.with_name(MANTELLA_EXE.name + HIDDEN_SUFFIX).exists():
+        print("  ok      Mantella.exe present (hidden until this PC hosts)")
     else:
         bad(f"Mantella.exe missing or hidden: {MANTELLA_EXE}")
     for name in FILES:
@@ -1120,11 +1194,16 @@ def cmd_check(a) -> int:
         model = cfg.get("LLM", {}).get("model", OLLAMA_MODEL)
         if any(n == model or n.split(":")[0] == model for n in models):
             print(f"  ok      Ollama up, model {model} present")
+            if a.reply:
+                good, said = reply_test(model)
+                print(f"  ok      {said}") if good else bad(said)
         else:
             bad(f"Ollama has no model {model}: run setup-host")
     except (OSError, ValueError):
         bad(f"Ollama not reachable at {OLLAMA}")
-    if read_str_password() is None:
+    if read_str_password() is None and KIT_INFO.exists():
+        print("  note    no server on this PC yet: Start hosting makes it, with its password")
+    elif read_str_password() is None:
         bad(f"no Skyrim Together password in {STR_INI} (the mirror uses it as its shared secret)")
     try:
         import numpy  # noqa: F401
@@ -1148,9 +1227,11 @@ def cmd_check(a) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("setup-host", help="write Mantella's config.ini for co-op and create the Ollama model")
+    s = sub.add_parser("setup-host", help="voices PC: write Mantella's config.ini for co-op and create the Ollama model")
+    s.add_argument("--pull", action="store_true", help=f"download {OLLAMA_BASE_MODEL} (6.6 GB) if Ollama doesn't have it")
     s.set_defaults(fn=cmd_setup_host)
-    s = sub.add_parser("check", help="host: check Mantella, Ollama and the profile")
+    s = sub.add_parser("check", help="voices PC: check Mantella, Ollama and the profile")
+    s.add_argument("--reply", action="store_true", help="also load the model, time one answer and see that it fits the GPU")
     s.set_defaults(fn=cmd_check)
     s = sub.add_parser("host", help="host: push Mantella voice lines to the friend")
     s.add_argument("--port", type=int, default=PORT)
@@ -1181,6 +1262,8 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(fn=cmd_join)
     s = sub.add_parser("hide-backend", help="friend: hide this PC's Mantella.exe, so only the other PC runs it")
     s.set_defaults(fn=cmd_hide_backend)
+    s = sub.add_parser("show-backend", help="bring this PC's Mantella.exe back (it runs the voices)")
+    s.set_defaults(fn=cmd_show_backend)
     a = ap.parse_args(argv)
     return a.fn(a)
 

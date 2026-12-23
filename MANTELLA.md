@@ -1,11 +1,13 @@
 # Mantella: AI NPC conversations in co-op
 
 Mantella lets you talk to NPCs by voice and they answer with generated
-dialogue and generated voices. In this setup **the host's PC does all the
+dialogue and generated voices. In this setup **one PC does all the
 work**: the language model runs on the host's RTX 4090 through Ollama, and
 Mantella.exe makes the voices there. The friend's PC runs no AI. It receives
 each voiced line from the host, so **both players hear the same NPC say the
-same thing**, with subtitles and lip sync.
+same thing**, with subtitles and lip sync. The two PCs can swap roles for a
+session the friend hosts: see
+[When the friend's PC runs the voices](#when-the-friends-pc-runs-the-voices).
 
 ## How it works
 
@@ -53,14 +55,29 @@ the Skyrim Together server password when asked. `--save` remembers both, so
 later sessions are just `python -I tools\mantella_mirror.py join`. Leave the
 window open. It shows `got ...` for every line. Once it is set up, **Play** in the
 launcher starts it for you. The first run renames the
-friend's own `Mantella.exe` to `Mantella.exe.mohidden` on purpose: only the
-host runs the backend. That file is outside the co-op fingerprint. **Play** checks
+friend's own `Mantella.exe` to `Mantella.exe.mohidden` on purpose: only one
+PC runs the backend. That file is outside the co-op fingerprint. **Play** checks
 this every time, because an update that reinstalls Mantella brings the file back.
 
-**When the friend hosts the session** (COOP_GUIDE.md, "When player 2 hosts"),
-Mantella still runs on the 4090 PC, and only the relay's direction turns around: the
-friend's PC waits on TCP 10579 and the 4090 PC connects out to it. **Host this
-session** and **Join friend** start the right one on each side. By hand:
+## When the friend's PC runs the voices
+
+When the friend hosts the session (COOP_GUIDE.md, "When player 2 hosts"), their PC
+can run Mantella as well. The roles swap: `host` runs on the friend's PC and `join` on
+the usual host's. It needs a 16 GB graphics card and a one-time setup, which
+`CLAUDE.md` in the friend's folder walks their Claude through ("Hosting from this PC"):
+Ollama, then
+```powershell
+python -I tools\mantella_mirror.py setup-host --pull    # downloads the model, writes Mantella's config.ini
+python -I tools\mantella_mirror.py check --reply        # must end with "all good" and "100% on the GPU"
+```
+After that **Host this session** and **Join friend** start the right relay on each side.
+The friend then starts the conversations, with their microphone, and enters areas first
+to talk to someone there. While the usual host receives, their own `Mantella.exe` is
+hidden. It comes back when the game closes, and `host` brings it back too.
+
+**The friend hosts, but the voices aren't set up there:** Mantella stays on the 4090 PC, and
+only the relay's direction turns around: the friend's PC waits on TCP 10579 and the 4090
+PC connects out to it. The launchers do this by themselves too. By hand:
 ```powershell
 python -I tools\mantella_mirror.py join --listen                   # friend, on the PC running the server
 python -I tools\mantella_mirror.py host --to 203.0.113.7 --save    # 4090 PC: the friend's address; asks for their server password
@@ -69,7 +86,8 @@ Either relay can start first; it keeps trying.
 
 ## Talking to NPCs
 
-- **Only the party leader (the host) starts Mantella conversations.** Cast the
+- **Only the player whose PC runs Mantella starts conversations** (normally the
+  host, who is also the party leader). Cast the
   Mantella spell on an NPC, or pick *"I want to speak with you"* in vanilla
   dialogue. Speak into your mic. The NPC answers out loud for both of you.
 - The friend talks to the host over Discord, and the host relays. Mantella
@@ -149,9 +167,9 @@ Mantella's voice folder.
   model (and again if Ollama dropped it), so start the relay before the game.
 - **No NPC reply at all:** look at the Mantella.exe window on the host, and
   run `python -I tools\mantella_mirror.py check`. Ollama must be running.
-- **The host's `host` window says "Mantella.exe is hidden":** the host must
-  never run `join`. Rename `Mantella.exe.mohidden` back to `Mantella.exe` in
-  `MO2\mods\Mantella\SKSE\Plugins\MantellaSoftware`.
+- **Mantella.exe doesn't start, and there is only a `Mantella.exe.mohidden`:** this PC
+  was receiving the other one's voices. `python -I tools\mantella_mirror.py show-backend`
+  brings it back (`host` does too).
 - **Crash when a conversation starts:** Mantella's page has crash reports
   with Fuz Ro D'oh, which Alternate Perspective needs. Try a conversation in
   the Solo profile first.

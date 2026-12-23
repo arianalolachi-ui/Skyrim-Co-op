@@ -4,13 +4,14 @@ Opened by the "Skyrim Co-op" desktop shortcut or Launcher.cmd. There is one laun
 brings back the one that is running (also when it sits by the clock as an icon).
 
   Play            starts Mod Organizer's "Skyrim Together Reborn" (asks first if an update is waiting). First it hides
-                  this PC's Mantella.exe (only the other player's PC runs it) and starts the AI voice relay if it is set up
+                  this PC's Mantella.exe (brings it back when this PC hosts and runs the voices) and starts the AI voice relay if it is set up
   Update          opens the update window (tools\friend-setup-window.ps1 -Mode Update): installs anything new from
                   the host, then verifies; the launcher shows the result when that window closes. A kit without the
                   update window runs tools\update.ps1 in a console window instead.
   Host this session  tools\friend-host.ps1: runs the server on this PC when the usual host can't, and makes the invite
   AI voice relay  tools\mantella_mirror.py join: hear the host's AI NPC voices (keep it open while playing). While this
-                  PC runs the server it waits for the other PC instead (join --listen)
+                  PC runs the server it sends this PC's voices (host), or, if the voices aren't set up here
+                  (mantella_mirror.py setup-host), waits for the other PC's (join --listen)
   Open folder     the kit folder
   Send logs to host  tools\friend-send-logs.ps1: a zip of the logs on the Desktop, passwords taken out, copied for Discord
 
@@ -48,6 +49,8 @@ $UpdatePs1 = Join-Path $Root 'tools\update.ps1'
 $SetupWindowPs1 = Join-Path $Root 'tools\friend-setup-window.ps1'
 $SendLogsPs1 = Join-Path $Root 'tools\friend-send-logs.ps1'
 $HostPs1 = Join-Path $Root 'tools\friend-host.ps1'
+$VoicesState = Join-Path $Work 'mantella_voices.json'   # written by mantella_mirror.py setup-host: this PC can run the voices
+$OllamaApp = Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama app.exe'
 $ServerExe = Join-Path $Root 'Server\SkyrimTogetherServer.exe'
 $Skymod = Join-Path $Root 'tools\skymod.py'
 $LogsResult = Join-Path $Work 'send-logs-result.json'
@@ -160,11 +163,21 @@ $ui = @{ proc = $null; procKind = $null; procStart = $null; check = $null; check
 function Get-Game { return , @(Get-Process -Name $GameNames -ErrorAction SilentlyContinue | Where-Object { $GameExes -contains $_.Path }) }
 function Get-Relay {
     return , @(Get-CimInstance Win32_Process -Filter "Name LIKE 'python%'" -ErrorAction SilentlyContinue |
-        Where-Object { $_.CommandLine -match 'mantella_mirror\.py"?\s+join' })
+        Where-Object { $_.CommandLine -match 'mantella_mirror\.py"?\s+(join|host)(\s|$)' })
 }
 # The server, when this PC hosts the session (Host this session)
 function Get-Server { return , @(Get-Process -Name SkyrimTogetherServer -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $ServerExe }) }
-function Test-Listening($Relay) { return $Relay.CommandLine -match '\s--listen(\s|$)' }
+# What the voice relay does: 'host' sends this PC's voices, 'listen' waits for the other PC's, 'join' connects to them
+function Get-RelayKind($Relay) {
+    if ($Relay.CommandLine -match '\s--listen(\s|$)') { return 'listen' }
+    if ($Relay.CommandLine -match 'mantella_mirror\.py"?\s+host') { return 'host' }
+    return 'join'
+}
+function Get-WantedRelay {
+    if ((Get-Server).Count -eq 0) { return 'join' }
+    if (Test-Path -LiteralPath $VoicesState) { return 'host' }
+    return 'listen'
+}
 function Get-RelayPort {
     $m = Read-Json $MirrorState
     try { if ($m -and $m.port) { return [int]$m.port } } catch {}
@@ -448,8 +461,10 @@ function Initialize-Voice {
     if ($TestGameExe) { Write-AfterLog 'test: Mantella.exe and the voice relay left alone (-TestGameExe)'; return }
     $mirror = Join-Path $Root 'tools\mantella_mirror.py'
     $warn = $null
+    $want = Get-WantedRelay
+    $verb = 'hide'; if ($want -eq 'host') { $verb = 'show' }
     try {
-        $si = New-NoConsole (Get-Python) ('-I -X utf8 "{0}" hide-backend' -f $mirror)
+        $si = New-NoConsole (Get-Python) ('-I -X utf8 "{0}" {1}-backend' -f $mirror, $verb)
         $si.RedirectStandardOutput = $true
         $si.RedirectStandardError = $true
         $p = [System.Diagnostics.Process]::Start($si)
@@ -457,19 +472,18 @@ function Initialize-Voice {
         $out = $p.StandardOutput.ReadToEnd()
         [void]$p.WaitForExit(30000)
         Write-AfterLog ('before Play: ' + ($out + $err.Result).Trim())
-        if ($p.ExitCode -ne 0) { $warn = 'Could not hide this PC''s Mantella.exe (see .work\after-game.log).' }
+        if ($p.ExitCode -ne 0) { $warn = "Could not $verb this PC's Mantella.exe (see .work\after-game.log)." }
     } catch {
-        Write-AfterLog "before Play: hide-backend failed: $($_.Exception.Message)"
-        $warn = 'Could not hide this PC''s Mantella.exe (see .work\after-game.log).'
+        Write-AfterLog "before Play: $verb-backend failed: $($_.Exception.Message)"
+        $warn = "Could not $verb this PC's Mantella.exe (see .work\after-game.log)."
     }
     try {
-        $hosting = (Get-Server).Count -gt 0
         $right = 0
         foreach ($r in (Get-Relay)) {
-            if ([bool](Test-Listening $r) -eq $hosting) { $right++ }
-            else { Stop-Process -Id $r.ProcessId -Force; Write-AfterLog "before Play: stopped the voice relay (pid $($r.ProcessId)): it faced the other way" }
+            if ((Get-RelayKind $r) -eq $want) { $right++ }
+            else { Stop-Process -Id $r.ProcessId -Force; Write-AfterLog "before Play: stopped the voice relay (pid $($r.ProcessId)): this session needs '$want'" }
         }
-        if ($right -eq 0 -and ($hosting -or (Test-Path -LiteralPath $MirrorState))) { Start-Voice }
+        if ($right -eq 0 -and ($want -ne 'join' -or (Test-Path -LiteralPath $MirrorState))) { Start-Voice }
     } catch {
         Write-AfterLog "before Play: the voice relay did not start: $($_.Exception.Message)"
         $warn = 'The AI voice relay did not start: click AI voice relay.'
@@ -518,7 +532,14 @@ function Start-Voice {
     if ((Get-Relay).Count -gt 0) { $lblNote.Text = 'The AI voice relay is already running in its own window.'; return }
     $mirror = Join-Path $Root 'tools\mantella_mirror.py'
     $args2 = @('-I', "`"$mirror`"", 'join')
-    if ((Get-Server).Count -gt 0) { $args2 += '--listen' }   # this PC hosts: wait for the other player's Mantella
+    $want = Get-WantedRelay
+    if ($want -eq 'host') {   # this PC hosts, voices included
+        $args2 = @('-I', "`"$mirror`"", 'host')
+        if (@(Get-Process -Name 'ollama', 'ollama app' -ErrorAction SilentlyContinue).Count -eq 0 -and (Test-Path -LiteralPath $OllamaApp)) {
+            Start-Process -FilePath $OllamaApp -WorkingDirectory (Split-Path -Parent $OllamaApp)
+        }
+    }
+    elseif ($want -eq 'listen') { $args2 += '--listen' }   # this PC hosts: wait for the other player's Mantella
     elseif (-not (Test-Path -LiteralPath $MirrorState)) {
         Add-Type -AssemblyName Microsoft.VisualBasic
         $hostAddr = [Microsoft.VisualBasic.Interaction]::InputBox(
@@ -730,11 +751,13 @@ function Get-TrayLines {
     if ($l.serverOn) { $l.server = New-Line 'Server: running on this PC' 'ok' }
     else { $l.server = New-Line 'Server: stopped. Host this session starts it' 'warn' }   # shown only when this PC was hosting
     $relays = Get-Relay
-    $waiting = @($relays | Where-Object { Test-Listening $_ }).Count -gt 0
+    $kinds = @($relays | ForEach-Object { Get-RelayKind $_ })
+    $waiting = $kinds -contains 'listen' -or $kinds -contains 'host'   # the other PC connects to this one
     $l.relayRunning = $relays.Count -gt 0
     $port = $RelayPort; if (-not $waiting) { $port = Get-RelayPort }
     $l.connected = $l.relayRunning -and (Test-RelayConnected $port $waiting)
-    if ($l.connected) { $l.relay = New-Line 'AI voice relay: connected to the host' 'ok' }
+    if ($l.connected -and $waiting) { $l.relay = New-Line 'AI voice relay: connected to the other player' 'ok' }
+    elseif ($l.connected) { $l.relay = New-Line 'AI voice relay: connected to the host' 'ok' }
     elseif ($waiting) { $l.relay = New-Line 'AI voice relay: waiting for the other player' 'info' }
     elseif ($l.relayRunning) { $l.relay = New-Line 'AI voice relay: not connected to the host' 'warn' }
     elseif (Test-Path -LiteralPath $MirrorState) { $l.relay = New-Line 'AI voice relay: off (no AI NPC voices)' 'warn' }

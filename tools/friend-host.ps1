@@ -11,8 +11,9 @@ Start hosting does, in order:
   2. starts Server\SkyrimTogetherServer.exe and waits until it listens on UDP 10578.
   3. tools\upnp.ps1: asks the router to forward UDP+TCP 10578 (the server) and TCP 10579 (AI voices) to this PC, and
      reads the public address from the router.
-  4. turns the AI voice relay around (mantella_mirror.py join --listen): Mantella still runs on the other player's PC,
-     which connects to this one to send the voice lines.
+  4. the AI voices. If they are set up on this PC (CLAUDE.md, "Running the AI voices on this PC": Ollama, then
+     mantella_mirror.py setup-host --pull), it runs them: Ollama and mantella_mirror.py host, and the invite says so.
+     If not, Mantella stays on the other player's PC, and the relay here waits for it (join --listen).
 
 Without a window (for Claude, or by hand):
   powershell -ExecutionPolicy Bypass -File tools\friend-host.ps1 -Start     # the four steps; exit code 0 when hosting
@@ -35,6 +36,8 @@ $SyncPy = Join-Path $Root 'tools\server_sync.py'
 $UpnpPs1 = Join-Path $Root 'tools\upnp.ps1'
 $Mirror = Join-Path $Root 'tools\mantella_mirror.py'
 $Result = Join-Path $Work 'host-session.json'
+$VoicesState = Join-Path $Work 'mantella_voices.json'   # written by mantella_mirror.py setup-host
+$OllamaApp = Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama app.exe'
 $PsExe = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
 $StrExe = Join-Path $Root 'MO2\mods\Skyrim Together Reborn\SkyrimTogetherReborn\SkyrimTogether.exe'
 $Port = 10578
@@ -56,9 +59,15 @@ function Get-Python {
 function Get-Server { return , @(Get-Process -Name SkyrimTogetherServer -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $ServerExe }) }
 function Get-Relay {
     return , @(Get-CimInstance Win32_Process -Filter "Name LIKE 'python%'" -ErrorAction SilentlyContinue |
-        Where-Object { $_.CommandLine -match 'mantella_mirror\.py"?\s+join' })
+        Where-Object { $_.CommandLine -match 'mantella_mirror\.py"?\s+(join|host)(\s|$)' })
 }
-function Test-Listening($Relay) { return $Relay.CommandLine -match '\s--listen(\s|$)' }
+# The relays for hosting: 'host' sends this PC's voices, 'listen' waits for the other PC's
+function Get-RelayKind($Relay) {
+    if ($Relay.CommandLine -match '\s--listen(\s|$)') { return 'listen' }
+    if ($Relay.CommandLine -match 'mantella_mirror\.py"?\s+host') { return 'host' }
+    return 'join'
+}
+function Get-HostRelay { return , @((Get-Relay) | Where-Object { (Get-RelayKind $_) -ne 'join' }) }
 function Get-Password {
     try {
         foreach ($l in [IO.File]::ReadAllLines($ServerIni)) { if ($l -match '^\s*sPassword\s*=\s*(.*?)\s*$') { return $Matches[1] } }
@@ -96,7 +105,7 @@ function Test-ServerListening([int]$ProcessId) {
 
 # ------------------------------------------------------------------ start / stop / status
 function Start-Hosting {
-    $r = [ordered]@{ ok = $false; message = ''; address = ''; router = ''; routerNote = ''; relay = $false }
+    $r = [ordered]@{ ok = $false; message = ''; address = ''; router = ''; routerNote = ''; voices = 'other' }
     foreach ($f in $SyncPy, $UpnpPs1, $Mirror) {
         if (-not (Test-Path -LiteralPath $f)) { $r.message = "$(Split-Path -Leaf $f) is missing. Click Update in the Skyrim Co-op window first."; return $r }
     }
@@ -134,13 +143,22 @@ function Start-Hosting {
         $r.routerNote = "The router did not open the ports by itself. Turn on UPnP in the router, or forward UDP 10578 and TCP 10579 to this PC, then click Start hosting again. Or use ZeroTier: Co-op guide, Networking."
     }
 
-    # AI voices: the relay that connects to the other PC is no use while hosting; this one waits for that PC instead
-    $relays = Get-Relay
-    foreach ($x in $relays) { if (-not (Test-Listening $x)) { try { Stop-Process -Id $x.ProcessId -Force } catch {} } }
-    if (@($relays | Where-Object { Test-Listening $_ }).Count -eq 0) {
-        Start-Process -FilePath $py -WorkingDirectory $Root -ArgumentList @('-I', "`"$Mirror`"", 'join', '--listen')
+    # AI voices: from this PC when they are set up here, else from the other player's PC, which connects to this one
+    $want = 'listen'
+    if (Test-Path -LiteralPath $VoicesState) {
+        $want = 'host'
+        $r.voices = 'host'
+        if (@(Get-Process -Name 'ollama', 'ollama app' -ErrorAction SilentlyContinue).Count -eq 0 -and (Test-Path -LiteralPath $OllamaApp)) {
+            Start-Process -FilePath $OllamaApp -WorkingDirectory (Split-Path -Parent $OllamaApp)
+        }
     }
-    $r.relay = $true
+    $relays = Get-Relay
+    foreach ($x in $relays) { if ((Get-RelayKind $x) -ne $want) { try { Stop-Process -Id $x.ProcessId -Force } catch {} } }
+    if (@($relays | Where-Object { (Get-RelayKind $_) -eq $want }).Count -eq 0) {
+        $relayArgs = @('-I', "`"$Mirror`"", 'host')
+        if ($want -eq 'listen') { $relayArgs = @('-I', "`"$Mirror`"", 'join', '--listen') }
+        Start-Process -FilePath $py -WorkingDirectory $Root -ArgumentList $relayArgs
+    }
     $r.ok = $true
     $r.message = 'Hosting.'
     return $r
@@ -148,11 +166,11 @@ function Start-Hosting {
 
 function Stop-Hosting {
     foreach ($p in (Get-Server)) { try { Stop-Process -Id $p.Id -Force } catch {} }
-    foreach ($p in (Get-Relay)) { if (Test-Listening $p) { try { Stop-Process -Id $p.ProcessId -Force } catch {} } }
+    foreach ($p in (Get-HostRelay)) { try { Stop-Process -Id $p.ProcessId -Force } catch {} }
 }
 
 if ($Start) {
-    try { $r = Start-Hosting } catch { $r = [ordered]@{ ok = $false; message = $_.Exception.Message; address = ''; router = ''; routerNote = ''; relay = $false } }
+    try { $r = Start-Hosting } catch { $r = [ordered]@{ ok = $false; message = $_.Exception.Message; address = ''; router = ''; routerNote = ''; voices = 'other' } }
     if ($ResultFile) {
         New-Item -ItemType Directory -Force $Work | Out-Null
         [IO.File]::WriteAllText($ResultFile, ($r | ConvertTo-Json), $Utf8)
@@ -163,13 +181,16 @@ if ($Start) {
     if ($r.ok -and $r.address) { exit 0 }
     exit 1
 }
-if ($Stop) { Stop-Hosting; 'Stopped the server and the waiting voice relay.'; exit 0 }
+if ($Stop) { Stop-Hosting; 'Stopped the server and the voice relay.'; exit 0 }
 if ($Status) {
     $s = Get-Server
     if ($s.Count -gt 0) { "server:  running since $($s[0].StartTime.ToString('g'))" } else { 'server:  not running' }
     $last = Read-Json $Result
     if ($s.Count -gt 0 -and $last -and $last.address) { "address: $($last.address):$Port ($($last.router))" }
-    if (@((Get-Relay) | Where-Object { Test-Listening $_ }).Count -gt 0) { 'voices:  waiting for the Mantella PC, or connected to it' } else { 'voices:  no waiting relay' }
+    $kinds = @((Get-HostRelay) | ForEach-Object { Get-RelayKind $_ })
+    if ($kinds -contains 'host') { 'voices:  run on this PC' }
+    elseif ($kinds) { 'voices:  from the other player''s PC (not set up here)' }
+    else { 'voices:  no relay running' }
     exit 0
 }
 
@@ -288,14 +309,16 @@ function Show-State {
     elseif ($ui.note) { Set-Line $lblServer 'Server: could not start' $red }
     else { Set-Line $lblServer 'Server: not running' $gray }
 
-    if ($on -and -not $busy -and @((Get-Relay) | Where-Object { Test-Listening $_ }).Count -gt 0) {
+    $kinds = @((Get-HostRelay) | ForEach-Object { Get-RelayKind $_ })
+    if ($on -and -not $busy -and $kinds) {
+        $from = 'the other player''s PC'; if ($kinds -contains 'host') { $from = 'this PC' }
         $linked = $false
         try {
             $linked = @([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpConnections() |
                 Where-Object { $_.LocalEndPoint.Port -eq 10579 -and "$($_.State)" -eq 'Established' }).Count -gt 0
         } catch {}
-        if ($linked) { Set-Line $lblVoice 'AI voices: connected to the other player''s Mantella' $green }
-        else { Set-Line $lblVoice 'AI voices: waiting for the other player to click Join friend' $gray }
+        if ($linked) { Set-Line $lblVoice "AI voices: from $from, both players connected" $green }
+        else { Set-Line $lblVoice "AI voices: from $from. Waiting for the other player to click Join friend" $gray }
     } elseif ($on -and -not $busy) { Set-Line $lblVoice 'AI voices: the relay window is closed. Click AI voice relay in the Skyrim Co-op window.' $orange }
     else { Set-Line $lblVoice 'AI voices: start with the server' $gray }
 
@@ -305,6 +328,7 @@ function Show-State {
         elseif ($last.router -eq 'zerotier') { Set-Line $lblRouter 'Router: not needed, the invite uses your ZeroTier address. The other player must be on the same ZeroTier network.' $green }
         else { Set-Line $lblRouter "Router: $($last.routerNote)" $red }
         if ($last.address) { $invite = "Skyrim Co-op invite  Address: $($last.address):$Port  Password: $(Get-Password)" }
+        if ($invite -and $last.voices -eq 'host') { $invite += '  Voices: host' }   # their launcher then receives instead of sending
     } elseif ($on -and -not $busy) { Set-Line $lblRouter 'Router: not checked yet. Stop and start hosting to make a new invite.' $orange }
     elseif ($ui.note -and -not $busy) { Set-Line $lblRouter $ui.note $red }
     else { Set-Line $lblRouter 'Router: checked when you start hosting' $gray }
