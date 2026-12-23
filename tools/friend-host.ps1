@@ -131,7 +131,7 @@ function Start-Hosting {
     }
 
     $u = Invoke-Quiet $PsExe ('-NoLogo -NoProfile -ExecutionPolicy Bypass -File "{0}"' -f $UpnpPs1)
-    $ext = ''; if ($u.code -eq 0) { $ext = Get-RouterAddress }
+    $ext = ''; if ($u.code -eq 0) { if ($u.text -match 'external address: (\d+\.\d+\.\d+\.\d+)') { $ext = $Matches[1] } else { $ext = Get-RouterAddress } }
     $zt = Get-ZeroTierAddress
     if ($ext -and -not (Test-PrivateAddress $ext)) { $r.router = 'ok'; $r.address = $ext }
     elseif ($zt) { $r.router = 'zerotier'; $r.address = $zt }
@@ -165,6 +165,7 @@ function Start-Hosting {
 }
 
 function Stop-Hosting {
+    if ((Get-Server).Count -gt 0) { try { [void](Invoke-Quiet $PsExe ('-NoLogo -NoProfile -ExecutionPolicy Bypass -File "{0}" -Close' -f $UpnpPs1)) } catch {} }   # no open ports left behind
     foreach ($p in (Get-Server)) { try { Stop-Process -Id $p.Id -Force } catch {} }
     foreach ($p in (Get-HostRelay)) { try { Stop-Process -Id $p.ProcessId -Force } catch {} }
 }
